@@ -1313,11 +1313,38 @@
   function initWaitlist() {
     const form = $('#wl-form');
     if (!form) return;
-    const email = $('#wl-email', form), status = $('#wl-status', form), btn = $('button', form);
+    const email = $('#wl-email', form), status = $('#wl-status', form), btn = $('.wl-btn', form);
     const endpoint = (form.dataset.endpoint || '').trim();
     if (endpoint) form.action = endpoint;
     const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const reset = $('#wl-reset', form);
+    const KEY = 'herd-waitlist';
     const say = (state, msg) => { form.dataset.state = state; status.textContent = msg; };
+    // "b•••@farm.com": enough to recognise your own address, nothing more.
+    const mask = (v) => { const [u, d] = v.split('@'); return u.slice(0, 1) + '\u2022\u2022\u2022@' + d; };
+    const remember = (v) => { try { localStorage.setItem(KEY, JSON.stringify({ who: mask(v), at: Date.now() })); } catch (_) {} };
+    const recall = () => {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return null;
+        if (raw === '1') return { who: '' }; // saved by the first version, before the address was kept
+        const o = JSON.parse(raw);
+        return o && typeof o === 'object' ? o : null;
+      } catch (_) { return null; }
+    };
+    const joined = (on) => {
+      document.documentElement.classList.toggle('wl-joined', on);
+      if (reset) reset.hidden = !on;
+    };
+    // The confirmation happens in the visitor's inbox, so the page can't know
+    // whether they've clicked it. After a reload it says where they stand and
+    // offers a way back to the empty form instead of repeating "check your inbox".
+    const showJoined = (who) => {
+      say('done', who
+        ? 'You\u2019re on the waitlist as ' + who + '. We\u2019ll email you when a spot opens.'
+        : 'You\u2019re on the waitlist. We\u2019ll email you when a spot opens.');
+      joined(true);
+    };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1332,14 +1359,20 @@
         // Form providers rarely send CORS headers, so the response is opaque.
         // A network failure still throws, which is the case worth reporting.
         await fetch(endpoint, { method: 'POST', body, mode: 'no-cors' });
-        say('done', 'You\u2019re on the list. Check your inbox to confirm.');
-        try { localStorage.setItem('herd-waitlist', '1'); } catch (_) {}
+        remember(v);
+        say('done', 'Almost there. Open the email from Herd and tap the confirm link to keep your spot.');
+        joined(true);
       } catch (_) {
         say('error', 'Couldn\u2019t reach the waitlist. Check your connection and try again.');
       } finally { btn.disabled = false; }
     });
     email.addEventListener('input', () => { if (form.dataset.state === 'error') say('', ''); });
-    try { if (localStorage.getItem('herd-waitlist') === '1') say('done', 'You\u2019re already on the list. We\u2019ll email you when a spot opens.'); } catch (_) {}
+    if (reset) reset.addEventListener('click', () => {
+      try { localStorage.removeItem(KEY); } catch (_) {}
+      joined(false); say('', ''); email.value = ''; email.focus();
+    });
+    const saved = recall();
+    if (saved) showJoined(saved.who || '');
   }
 
   initNav();

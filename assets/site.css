@@ -685,6 +685,10 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
 .wl-form[data-state="done"] .wl-field, .wl-form[data-state="done"] .wl-note { display: none; }
 .wl-form[data-state="done"] .wl-status { margin-left: 0; font: 400 clamp(20px, 1.8vw, 28px)/1.25 var(--sans); letter-spacing: -.012em; }
 .wl-form[data-state="done"] .wl-status::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 14px; border-radius: 50%; background: var(--nominal); vertical-align: .12em; box-shadow: 0 0 0 6px rgba(182,240,60,.18); }
+.wl-reset { display: inline-block; margin-top: 18px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--rule-2); background: none; color: var(--fg-2); cursor: pointer; transition: color .3s, border-color .3s; }
+.wl-reset:hover, .wl-reset:focus-visible { color: var(--nominal); border-color: var(--nominal); }
+.wl-reset[hidden] { display: none; }
+.wl-joined .wl-float, .wl-joined .nav-cta-wl { display: none !important; }
 .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .wl-sink { position: absolute; width: 0; height: 0; border: 0; visibility: hidden; }
 
