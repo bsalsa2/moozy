@@ -1304,6 +1304,44 @@
     });
   }
 
+  /* ======================================================================
+     Waitlist: posts the form straight to the email provider (no server of
+     ours). The endpoint lives in data-endpoint on the form. We send it with
+     fetch so the visitor stays on the page; without JS the form still posts
+     into a hidden frame through its action attribute.
+     ====================================================================== */
+  function initWaitlist() {
+    const form = $('#wl-form');
+    if (!form) return;
+    const email = $('#wl-email', form), status = $('#wl-status', form), btn = $('button', form);
+    const endpoint = (form.dataset.endpoint || '').trim();
+    if (endpoint) form.action = endpoint;
+    const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const say = (state, msg) => { form.dataset.state = state; status.textContent = msg; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = email.value.trim();
+      if (form.elements.website && form.elements.website.value) return; // bot
+      if (!RE.test(v)) { say('error', 'That email doesn\u2019t look right. Check it and try again.'); email.focus(); return; }
+      if (!endpoint) { say('error', 'The waitlist isn\u2019t open yet. Check back soon.'); return; }
+      btn.disabled = true; say('busy', 'Adding you\u2026');
+      try {
+        const body = new FormData(form);
+        body.delete('website');
+        // Form providers rarely send CORS headers, so the response is opaque.
+        // A network failure still throws, which is the case worth reporting.
+        await fetch(endpoint, { method: 'POST', body, mode: 'no-cors' });
+        say('done', 'You\u2019re on the list. Check your inbox to confirm.');
+        try { localStorage.setItem('herd-waitlist', '1'); } catch (_) {}
+      } catch (_) {
+        say('error', 'Couldn\u2019t reach the waitlist. Check your connection and try again.');
+      } finally { btn.disabled = false; }
+    });
+    email.addEventListener('input', () => { if (form.dataset.state === 'error') say('', ''); });
+    try { if (localStorage.getItem('herd-waitlist') === '1') say('done', 'You\u2019re already on the list. We\u2019ll email you when a spot opens.'); } catch (_) {}
+  }
+
   initNav();
   initSheet();
   initReveal();
@@ -1317,4 +1355,5 @@
   initPrinciples();
   initLog();
   initClose();
+  initWaitlist();
 })();

@@ -64,6 +64,7 @@
   </div>
   </div>
   <button class="nav-sheet" id="sheet-open" type="button" aria-expanded="false" aria-controls="sheet"><span class="nsb-n" id="sheet-n" aria-hidden="true"></span><span>Sections</span></button>
+  <a class="nav-cta nav-cta-wl" href="#waitlist" aria-label="Join the waitlist"><span>Join waitlist</span><b aria-hidden="true">+</b></a>
   <a class="nav-cta" href="internal/" aria-label="Owner sign-in"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Owner sign-in</span></a>
 </header>
 
@@ -84,6 +85,7 @@
         <li><a href="#principles"><span>07</span>Principles</a></li>
         <li><a href="#log"><span>08</span>Field log</a></li>
     </ol>
+    <a class="sheet-cta sheet-cta-wl" href="#waitlist">Join the waitlist <b aria-hidden="true">+</b></a>
     <a class="sheet-cta" href="internal/"><svg aria-hidden="true"><use href="#i-lock"/></svg>Owner sign-in</a>
   </div>
 </div>
@@ -624,6 +626,33 @@
         <a class="pill" href="internal/"><span>Owner<br>sign-in</span><b aria-hidden="true">+</b></a>
       </div>
     </div>
+
+    <!-- Waitlist · posts straight to Buttondown (list: herd), no server of ours.
+         Empty data-endpoint and action to close it; the form then says the
+         waitlist isn't open yet. -->
+    <div class="wl" id="waitlist">
+      <div class="wl-glow" aria-hidden="true"></div>
+      <div class="wl-glass" data-reveal>
+        <div class="wl-copy">
+          <p class="micro wl-tag"><span class="dot dot-live" aria-hidden="true"></span>Early access &middot; opening in waves</p>
+          <h2 class="wl-title">Get the first invite.</h2>
+          <p class="body">Herd is in private use while the record and the sensor bridge settle. Leave an email and you&rsquo;ll hear the day a spot opens. One email when it&rsquo;s your turn, nothing in between.</p>
+        </div>
+        <form class="wl-form" id="wl-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/herd" data-endpoint="https://buttondown.com/api/emails/embed-subscribe/herd" target="wl-sink" novalidate>
+          <label class="sr-only" for="wl-email">Email address</label>
+          <div class="wl-field">
+            <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@farm.com" required aria-describedby="wl-note wl-status">
+            <button class="wl-btn" type="submit"><span>Join the waitlist</span><b aria-hidden="true">+</b></button>
+          </div>
+          <div class="wl-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="tag" value="waitlist">
+          <input type="hidden" name="embed" value="1">
+          <p class="micro wl-note" id="wl-note">Used only to tell you when Herd opens. Unsubscribe in one click.</p>
+          <p class="wl-status" id="wl-status" role="status" aria-live="polite"></p>
+        </form>
+        <iframe name="wl-sink" title="Waitlist submission" class="wl-sink" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -649,6 +678,7 @@
       <div>
         <p class="micro">Access</p>
         <ul>
+          <li><a href="#waitlist">Join the waitlist</a></li>
           <li><a class="foot-lock" href="internal/"><svg aria-hidden="true"><use href="#i-lock"/></svg>Internal &middot; owner only</a></li>
         </ul>
       </div>
