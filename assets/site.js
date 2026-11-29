@@ -1357,3 +1357,10 @@
   initClose();
   initWaitlist();
 })();
+
+/* Hide the floating waitlist pill while the waitlist form is on screen. */
+(function () {
+  var pill = document.querySelector('.wl-float'), wl = document.getElementById('waitlist');
+  if (!pill || !wl || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { pill.classList.toggle('is-hidden', es[0].isIntersecting); }).observe(wl);
+})();

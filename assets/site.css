@@ -769,3 +769,11 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
   .pill { min-height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet-panel, .sheet-scrim { transition: none; } }
+
+/* Phone: floating glass waitlist pill (header has no room for it) */
+.wl-float { display: none; }
+@media (max-width: 640px) {
+  .wl-float { position: fixed; z-index: 60; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 14px; height: 50px; padding: 0 22px; border: 1px solid rgba(242,241,236,.28); border-radius: 999px; background: rgba(20,30,24,.62); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); color: var(--paper); text-decoration: none; font: 500 12px/1 var(--mono); letter-spacing: .06em; white-space: nowrap; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .3s, transform .3s; }
+  .wl-float b { font: 300 18px/1 var(--mono); color: var(--nominal); }
+  .wl-float.is-hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+}
