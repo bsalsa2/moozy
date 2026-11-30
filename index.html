@@ -3,16 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Herd — Every animal, measured against itself</title>
-<meta name="description" content="Herd keeps a continuous lifecycle record for every animal and flags the day it drifts from its own baseline. Not a breed average. Not a herd norm.">
+<title>Moozy — Every animal, measured against itself</title>
+<meta name="description" content="Moozy keeps a continuous lifecycle record for every animal and flags the day it drifts from its own baseline. Not a breed average. Not a herd norm.">
 <meta name="theme-color" content="#07100B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Herd — Every animal, measured against itself">
+<meta property="og:title" content="Moozy — Every animal, measured against itself">
 <meta property="og:description" content="A continuous lifecycle record for every animal, judged against its own last 14 days, plus the environment it lives in.">
 <meta property="og:image" content="https://bsalsa2.github.io/herd/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bsalsa2.github.io/herd/">
+<meta name="robots" content="index,follow">
+<meta property="og:url" content="https://bsalsa2.github.io/herd/">
+<meta property="og:site_name" content="Moozy">
+<meta name="twitter:title" content="Moozy — Every animal, measured against itself">
+<meta name="twitter:description" content="A health record for every animal that flags the day it drifts from its own 14-day baseline. For pets and small farms.">
+<meta name="twitter:image" content="https://bsalsa2.github.io/herd/assets/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Moozy","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://bsalsa2.github.io/herd/","description":"Per-animal health records that flag when an animal drifts from its own 14-day baseline in energy, activity and appetite, plus living-space monitoring for temperature, humidity, CO2, ammonia and heat stress. Presets for 9 species from cats to cattle."}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,9 +56,9 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav" data-tone="dark">
-  <a class="brand" href="#top" aria-label="Herd, back to top">
+  <a class="brand" href="#top" aria-label="Moozy, back to top">
     <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
-    <span class="brand-txt">Herd Lifecycle<br>&amp; Environment Records</span>
+    <span class="brand-txt">Moozy Lifecycle<br>&amp; Environment Records</span>
   </a>
   <div class="nav-mid">
   <nav class="nav-index" aria-label="Sections">
@@ -95,14 +103,14 @@
 <!-- 000 · HERO ============================================================ -->
 <section class="hero" id="top" data-tone="dark" data-name="Intro">
   <canvas class="hero-canvas" aria-hidden="true"></canvas>
-  <svg class="hero-word-static" viewBox="0 0 934 377" aria-hidden="true"><text x="-15.6" y="367.4">herd</text></svg>
+  <svg class="hero-word-static" viewBox="0 0 1440 480" aria-hidden="true"><text x="-15.6" y="367.4">moozy</text></svg>
   <div class="hero-marks" aria-hidden="true"><i class="sq"></i><i>+</i><i>+</i><i>+</i></div>
   <div class="hero-meta micro" aria-hidden="true">
     <span><i class="dot dot-live"></i>Simulated field</span>
     <span id="hm-count">— subjects</span>
     <span id="hm-state">—</span>
   </div>
-  <h1 class="hero-tag"><span class="sr-only">Herd. </span><span class="hero-tag-txt">Every animal, measured against itself.</span><span class="hatch" aria-hidden="true"></span></h1>
+  <h1 class="hero-tag"><span class="sr-only">Moozy. </span><span class="hero-tag-txt">Every animal, measured against itself.</span><span class="hatch" aria-hidden="true"></span></h1>
   <div class="probe probe-track" id="probe-track" aria-hidden="true"></div>
   <div class="probe probe-hover" id="probe-hover" aria-hidden="true"></div>
   <p class="hero-hint micro" aria-hidden="true"><span class="hint-desk">Hover the field to inspect any animal</span><span class="hint-touch">Tap the field to inspect any animal</span></p>
@@ -124,8 +132,8 @@
       <p class="headline problem-headline" data-reveal>The herd average is hiding the animal that&rsquo;s sick.</p>
       <div class="problem-copy" data-reveal>
         <span class="pulse" aria-hidden="true"></span>
-        <p class="caps">And Herd is the record that finds it.</p>
-        <p class="body">Breed charts and herd averages describe a population. Illness happens to an individual. A Bernese who has always walked less than the chart says isn&rsquo;t sick, and a poodle who drops to the chart&rsquo;s average might be. Herd keeps a continuous lifecycle record for each animal, learns what normal looks like for that one animal, and flags the day it drifts.</p>
+        <p class="caps">And Moozy is the record that finds it.</p>
+        <p class="body">Breed charts and herd averages describe a population. Illness happens to an individual. A Bernese who has always walked less than the chart says isn&rsquo;t sick, and a poodle who drops to the chart&rsquo;s average might be. Moozy keeps a continuous lifecycle record for each animal, learns what normal looks like for that one animal, and flags the day it drifts.</p>
         <a class="pill" href="#baseline"><span>How the baseline<br>works</span><b aria-hidden="true">+</b></a>
       </div>
     </div>
@@ -222,7 +230,7 @@
       <p class="headline" data-reveal>Every flag comes with a reason you can read.</p>
       <div class="signals-foot-r" data-reveal>
         <p class="body">Each deviation carries a short, exact note, like <span class="mono-in">Much less active than usual &middot; &minus;42%</span>. Percentages are rounded before thresholds are applied, so the number in a note always agrees with the level it produced. Low intake flags from day one; energy and activity checks start once the window holds three entries.</p>
-        <p class="micro demo-src">The preview above runs Herd&rsquo;s own rules on HRD-0002&rsquo;s sample record.</p>
+        <p class="micro demo-src">The preview above runs Moozy&rsquo;s own rules on HRD-0002&rsquo;s sample record.</p>
       </div>
     </div>
   </div>
@@ -521,7 +529,7 @@
 <section class="sec-principles" id="principles" data-tone="light" data-name="Principles">
   <div class="pr-pin">
     <div class="wrap pr-head">
-      <h2 class="headline">What Herd won&rsquo;t compromise on</h2>
+      <h2 class="headline">What Moozy won&rsquo;t compromise on</h2>
       <span class="micro pr-hint">Keep going &rarr;</span>
     </div>
     <div class="pr-track" id="pr-track" role="region" aria-label="Principles" tabindex="0">
@@ -529,31 +537,31 @@
         <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 01/05 ]</span></div>
         <blockquote><p><em>An entry is never part of its own baseline.</em> Today is compared with the days before it, so a bad day can&rsquo;t quietly lower the bar it is judged against.</p></blockquote>
         <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/baseline.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Herd &middot; Baseline engine ]</span>
+        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Baseline engine ]</span>
       </article>
       <article class="pr-card">
         <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 02/05 ]</span></div>
         <blockquote><p><em>The number in a note always agrees with the level it produced.</em> Percentages are rounded before thresholds are applied. A drop of 29.6% reads &minus;30%, and it flags.</p></blockquote>
         <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/baseline.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Herd &middot; Signals ]</span>
+        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Signals ]</span>
       </article>
       <article class="pr-card">
         <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 03/05 ]</span></div>
-        <blockquote><p><em>A shared space must suit every resident.</em> Herd takes the highest minimum and the lowest maximum, names the animal whose limit binds, and calls a conflict when no range works.</p></blockquote>
+        <blockquote><p><em>A shared space must suit every resident.</em> Moozy takes the highest minimum and the lowest maximum, names the animal whose limit binds, and calls a conflict when no range works.</p></blockquote>
         <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/environment.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Herd &middot; Environment ]</span>
+        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Environment ]</span>
       </article>
       <article class="pr-card">
         <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 04/05 ]</span></div>
         <blockquote><p><em>Status is never colour alone.</em> Nominal, Watch and Flag are always written out, charts read with the arrow keys, and every control is reachable from the keyboard.</p></blockquote>
         <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>README &middot; Accessibility</p>
-        <span class="pr-side micro" aria-hidden="true">[ Herd &middot; Interface ]</span>
+        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Interface ]</span>
       </article>
       <article class="pr-card">
         <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 05/05 ]</span></div>
         <blockquote><p><em>Nothing is sent anywhere.</em> Records live in the browser that made them. Export is the backup, and sensor access tokens are never included in it.</p></blockquote>
         <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/store.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Herd &middot; Data ]</span>
+        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Data ]</span>
       </article>
     </div>
     <div class="wrap pr-progress" aria-hidden="true"><i id="pr-bar"></i></div>
@@ -620,7 +628,7 @@
       <p class="display close-line close-last" data-drift="-1">For the one that&rsquo;s off today.</p>
     </div>
     <div class="close-foot">
-      <p class="lead" data-reveal>Herd is built for people who know their animals by name, and want a record that does too.</p>
+      <p class="lead" data-reveal>Moozy is built for people who know their animals by name, and want a record that does too.</p>
       <div class="close-ctas" data-reveal>
         <a class="pill" href="#signals"><span>See a flag<br>being raised</span><b aria-hidden="true">+</b></a>
         <a class="pill" href="internal/"><span>Owner<br>sign-in</span><b aria-hidden="true">+</b></a>
@@ -636,7 +644,7 @@
         <div class="wl-copy">
           <p class="micro wl-tag"><span class="dot dot-live" aria-hidden="true"></span>Early access &middot; opening in waves</p>
           <h2 class="wl-title">Get the first invite.</h2>
-          <p class="body">Herd is in private use while the record and the sensor bridge settle. Leave an email and you&rsquo;ll hear the day a spot opens. One email when it&rsquo;s your turn, nothing in between.</p>
+          <p class="body">Moozy is in private use while the record and the sensor bridge settle. Leave an email and you&rsquo;ll hear the day a spot opens. One email when it&rsquo;s your turn, nothing in between.</p>
         </div>
         <form class="wl-form" id="wl-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/herd" data-endpoint="https://buttondown.com/api/emails/embed-subscribe/herd" target="wl-sink" novalidate>
           <label class="sr-only" for="wl-email">Email address</label>
@@ -647,7 +655,7 @@
           <div class="wl-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="tag" value="waitlist">
           <input type="hidden" name="embed" value="1">
-          <p class="micro wl-note" id="wl-note">Used only to tell you when Herd opens. Unsubscribe in one click.</p>
+          <p class="micro wl-note" id="wl-note">Used only to tell you when Moozy opens. Unsubscribe in one click.</p>
           <p class="wl-status" id="wl-status" role="status" aria-live="polite"></p>
           <button class="wl-reset micro" id="wl-reset" type="button" hidden>Use a different email</button>
         </form>
@@ -661,7 +669,7 @@
 
 <footer class="foot" data-tone="dark" data-name="Colophon">
   <div class="wrap">
-    <svg class="foot-word" viewBox="0 0 934 377" aria-hidden="true"><text x="-15.6" y="367.4">herd</text></svg>
+    <svg class="foot-word" viewBox="0 0 1440 480" aria-hidden="true"><text x="-15.6" y="367.4">moozy</text></svg>
     <div class="foot-grid">
       <div>
         <p class="micro">Explore</p>
@@ -680,16 +688,18 @@
         <p class="micro">Access</p>
         <ul>
           <li><a href="#waitlist">Join the waitlist</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
           <li><a class="foot-lock" href="internal/"><svg aria-hidden="true"><use href="#i-lock"/></svg>Internal &middot; owner only</a></li>
         </ul>
       </div>
       <div>
         <p class="micro">Credits</p>
+        <p class="small">Moozy is a record-keeping tool, not veterinary advice. If an animal seems unwell, contact a vet.</p>
         <p class="small">Animal silhouettes from PhyloPic, dedicated to the public domain (CC0 1.0) by Mozillian, Andy Wilson, Katy Lawler, Steven Traver, Margot Michaud and Ferran Sayol.</p>
       </div>
     </div>
     <div class="foot-base micro">
-      <span>&copy; 2026 Herd</span>
+      <span>&copy; 2026 Moozy</span>
       <span>Records stay in your browser</span>
       <a href="#top">Back to top &uarr;</a>
     </div>

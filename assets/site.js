@@ -1,7 +1,7 @@
-/* Herd · public site
+/* Moozy · public site
    No framework, no dependencies. Each block below is one part of the page:
    nav, index, reveal, hero (aerial herd + thermal wordmark), problem dot plot,
-   signals demo (Herd's real baseline rules), environment field + instruments,
+   signals demo (Moozy's real baseline rules), environment field + instruments,
    species index, principles, field log thumbnails, closing lines. */
 (() => {
   'use strict';
@@ -380,12 +380,12 @@
       return c;
     }
 
-    /* The wordmark: a mask of "herd" plus the buffers for the thermal view. */
+    /* The wordmark: a mask of "moozy" plus the buffers for the thermal view. */
     function buildWord() {
       const m = document.createElement('canvas').getContext('2d');
       const ls = (fs) => { if ('letterSpacing' in m) m.letterSpacing = (-0.04 * fs).toFixed(2) + 'px'; };
       m.font = `700 200px ${FONT}`; ls(200);
-      const mt = m.measureText('herd');
+      const mt = m.measureText('moozy');
       const inkW = mt.actualBoundingBoxLeft + mt.actualBoundingBoxRight;
       const asc = mt.actualBoundingBoxAscent, desc = Math.max(0, mt.actualBoundingBoxDescent);
       let fs = ((W - 2 * gutter) / inkW) * 200;
@@ -400,7 +400,7 @@
       mg.font = `700 ${fs}px ${FONT}`;
       if ('letterSpacing' in mg) mg.letterSpacing = (-0.04 * fs).toFixed(2) + 'px';
       mg.fillStyle = '#fff';
-      mg.fillText('herd', mt.actualBoundingBoxLeft * k + 1, asc * k + 1);
+      mg.fillText('moozy', mt.actualBoundingBoxLeft * k + 1, asc * k + 1);
       maskData = { data: mg.getImageData(0, 0, mask.width, mask.height).data, w: mask.width, h: mask.height };
       // scanlines, like a thermal camera
       mg.globalCompositeOperation = 'destination-out';
@@ -858,7 +858,7 @@
   }
 
   /* ======================================================================
-     03 · Signals: Herd's baseline rules, run live on HRD-0002's record.
+     03 · Signals: Moozy's baseline rules, run live on HRD-0002's record.
      Same thresholds, rounding and wording as assets/js/baseline.js.
      ====================================================================== */
   function initDemo() {
@@ -1108,7 +1108,7 @@
           : `Allowed <b>${range(hi, lo)}</b>. The minimum is set by ${esc(names(minBy))}, the maximum by ${esc(names(maxBy))}.`;
       } else {
         const verb = (list, s, p) => (list.length > 1 || list[0].plural ? p : s);
-        out.innerHTML = `<b class="bad">Conflict.</b> ${esc(names(minBy))} ${verb(minBy, 'needs', 'need')} at least ${deg(hi)}; ${esc(names(maxBy))} ${verb(maxBy, 'tolerates', 'tolerate')} at most ${deg(lo)}. No range works, so Herd says so instead of guessing.`;
+        out.innerHTML = `<b class="bad">Conflict.</b> ${esc(names(minBy))} ${verb(minBy, 'needs', 'need')} at least ${deg(hi)}; ${esc(names(maxBy))} ${verb(maxBy, 'tolerates', 'tolerate')} at most ${deg(lo)}. No range works, so Moozy says so instead of guessing.`;
       }
     }
     inputs.forEach((i) => i.addEventListener('change', draw));
@@ -1223,7 +1223,7 @@
         });
         s += '<rect x="24" y="104" width="164" height="5" rx="2.5" fill="rgba(242,241,236,.18)"/><rect x="24" y="104" width="62" height="5" rx="2.5" fill="#F2F1EC"/><circle cx="86" cy="106.5" r="7" fill="#F2F1EC" stroke="#0D1712" stroke-width="3"/>';
         s += '<rect x="214" y="34" width="86" height="132" fill="#1A0E10" stroke="#FF4B2B" stroke-opacity=".5"/><rect x="214" y="34" width="3" height="132" fill="#FF4B2B"/>';
-        s += '<text x="226" y="58" font-family="Martian Mono, monospace" font-size="8" fill="rgba(242,241,236,.5)">WHAT HERD SEES</text>';
+        s += '<text x="226" y="58" font-family="Martian Mono, monospace" font-size="8" fill="rgba(242,241,236,.5)">WHAT MOOZY SEES</text>';
         s += '<text x="226" y="84" font-family="Host Grotesk, sans-serif" font-size="12" fill="#F2F1EC">A big change</text><text x="226" y="100" font-family="Host Grotesk, sans-serif" font-size="12" fill="#F2F1EC">for Dog 2.</text>';
         s += '<circle cx="229" cy="124" r="3" fill="#FF4B2B"/><rect x="237" y="121" width="50" height="5" fill="rgba(242,241,236,.4)"/><circle cx="229" cy="142" r="3" fill="#FFB01F"/><rect x="237" y="139" width="40" height="5" fill="rgba(242,241,236,.4)"/>';
         s += '<text x="24" y="150" font-family="Martian Mono, monospace" font-size="9" fill="rgba(242,241,236,.55)">HOW WAS DOG 2 TODAY?</text>';
@@ -1360,7 +1360,7 @@
         // A network failure still throws, which is the case worth reporting.
         await fetch(endpoint, { method: 'POST', body, mode: 'no-cors' });
         remember(v);
-        say('done', 'Almost there. Open the email from Herd and tap the confirm link to keep your spot.');
+        say('done', 'Almost there. Open the email from Moozy and tap the confirm link to keep your spot.');
         joined(true);
       } catch (_) {
         say('error', 'Couldn\u2019t reach the waitlist. Check your connection and try again.');
