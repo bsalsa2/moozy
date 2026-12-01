@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moozy — Every animal, measured against itself</title>
-<meta name="description" content="Moozy keeps a continuous lifecycle record for every animal and flags the day it drifts from its own baseline. Not a breed average. Not a herd norm.">
+<title>Moozy — AI eyes on every animal, for wildlife rescue and rewilding</title>
+<meta name="description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
 <meta name="theme-color" content="#07100B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Moozy — Every animal, measured against itself">
-<meta property="og:description" content="A continuous lifecycle record for every animal, judged against its own last 14 days, plus the environment it lives in.">
+<meta property="og:title" content="Moozy — AI eyes on every animal, for wildlife rescue and rewilding">
+<meta property="og:description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
 <meta property="og:image" content="https://bsalsa2.github.io/moozy/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,20 +17,21 @@
 <meta name="robots" content="index,follow">
 <meta property="og:url" content="https://bsalsa2.github.io/moozy/">
 <meta property="og:site_name" content="Moozy">
-<meta name="twitter:title" content="Moozy — Every animal, measured against itself">
-<meta name="twitter:description" content="A health record for every animal that flags the day it drifts from its own 14-day baseline. For pets and small farms.">
+<meta name="twitter:title" content="Moozy — AI eyes on every animal, for wildlife rescue and rewilding">
+<meta name="twitter:description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
 <meta name="twitter:image" content="https://bsalsa2.github.io/moozy/assets/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Moozy","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://bsalsa2.github.io/moozy/","description":"Per-animal health records that flag when an animal drifts from its own 14-day baseline in energy, activity and appetite, plus living-space monitoring for temperature, humidity, CO2, ammonia and heat stress. Presets for 9 species from cats to cattle."}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..500&family=Martian+Mono:wdth,wght@75..112.5,200..600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=64939652">
+<link rel="stylesheet" href="assets/site.css?v=d8c1a6fb">
 <script>document.documentElement.classList.add('js');</script>
 <script data-goatcounter="https://bsalsa02.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Privacy-friendly analytics (GoatCounter, no cookies). Tracks waitlist clicks and signups. */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#waitlist"]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-waitlist-'+(a.className.split(' ')[0]||'link'),title:'Waitlist click',event:true});}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pilot]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-pilot-'+a.getAttribute('data-pilot'),title:'Pilot click',event:true});}});
 document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-form'&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'waitlist-signup',title:'Waitlist signup',event:true});}},true);
 </script>
 </head>
@@ -64,13 +65,13 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
 <header class="nav" id="nav" data-tone="dark">
   <a class="brand" href="#top" aria-label="Moozy, back to top">
     <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
-    <span class="brand-txt">moozy<small>Animal records</small></span>
+    <span class="brand-txt">moozy<small>Wildlife AI</small></span>
   </a>
   <div class="nav-mid">
   <nav class="nav-index" aria-label="Sections">
-    <div class="nav-col"><a href="#problem"><i>01</i>The problem</a><a href="#baseline"><i>02</i>Baseline</a></div>
-    <div class="nav-col"><a href="#signals"><i>03</i>Signals</a><a href="#environment"><i>04</i>Environment</a></div>
-    <div class="nav-col"><a href="#species"><i>05</i>Species guide</a><a href="#sensors"><i>06</i>Sensors</a></div>
+    <div class="nav-col"><a href="#mission"><i>01</i>Mission</a><a href="#roadmap"><i>02</i>The path</a></div>
+    <div class="nav-col"><a href="#pilot"><i>03</i>Free pilot</a><a href="#problem"><i>04</i>Today&rsquo;s app</a></div>
+    <div class="nav-col"><a href="#signals"><i>05</i>Signals</a><a href="#environment"><i>06</i>Environment</a></div>
     <div class="nav-col"><a href="#principles"><i>07</i>Principles</a><a href="#log"><i>08</i>Field log</a></div>
   </nav>
   <div class="nav-status" aria-hidden="true">
@@ -90,13 +91,13 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       <div class="sheet-head"><p class="micro" id="sheet-t">Jump to a section</p><button class="sheet-x" type="button" data-close aria-label="Close">&times;</button></div>
     </div>
     <ol class="sheet-list">
-        <li><a href="#problem"><span>01</span>The problem</a></li>
-        <li><a href="#baseline"><span>02</span>Baseline</a></li>
-        <li><a href="#signals"><span>03</span>Signals</a></li>
-        <li><a href="#environment"><span>04</span>Environment</a></li>
-        <li><a href="#species"><span>05</span>Species guide</a></li>
-        <li><a href="#sensors"><span>06</span>Sensors</a></li>
-        <li><a href="#principles"><span>07</span>Principles</a></li>
+        <li><a href="#mission"><span>01</span>Mission</a></li>
+        <li><a href="#roadmap"><span>02</span>The path</a></li>
+        <li><a href="#pilot"><span>03</span>Free pilot</a></li>
+        <li><a href="#problem"><span>04</span>Today&rsquo;s app</a></li>
+        <li><a href="#signals"><span>05</span>Signals</a></li>
+        <li><a href="#environment"><span>06</span>Environment</a></li>
+        <li><a href="#species"><span>07</span>Species guide</a></li>
         <li><a href="#log"><span>08</span>Field log</a></li>
     </ol>
     <a class="sheet-cta sheet-cta-wl" href="#waitlist">Join the waitlist <b aria-hidden="true">+</b></a>
@@ -116,11 +117,81 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
     <span id="hm-count">— subjects</span>
     <span id="hm-state">—</span>
   </div>
-  <h1 class="hero-tag"><span class="sr-only">Moozy. </span><span class="hero-tag-txt">Every animal, measured against itself.</span><span class="hatch" aria-hidden="true"></span></h1>
+  <h1 class="hero-tag"><span class="sr-only">Moozy. </span><span class="hero-tag-txt">AI eyes on every animal, 24/7.</span><span class="hatch" aria-hidden="true"></span></h1>
+  <div class="hero-pitch">
+    <p class="hero-pitch-txt">An autonomous network of cameras and drones that learns each animal&rsquo;s normal behavior, for wildlife rescue, conservation and rewilding.</p>
+    <div class="hero-ctas">
+      <a class="hero-btn hero-btn-main" href="#pilot" data-pilot="hero">Wildlife centers: free pilot <b aria-hidden="true">&rarr;</b></a>
+      <a class="hero-btn" href="#mission">See the mission</a>
+    </div>
+  </div>
   <div class="probe probe-track" id="probe-track" aria-hidden="true"></div>
   <div class="probe probe-hover" id="probe-hover" aria-hidden="true"></div>
   <p class="hero-hint micro" aria-hidden="true"><span class="hint-desk">Hover the field to inspect any animal</span><span class="hint-touch">Tap the field to inspect any animal</span></p>
-  <a class="hero-scroll micro" href="#problem" aria-label="Scroll to the first section"><span>Scroll</span><i aria-hidden="true"></i></a>
+  <a class="hero-scroll micro" href="#mission" aria-label="Scroll to the first section"><span>Scroll</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- 0A · MISSION ========================================================= -->
+<section class="sec sec-mission" id="mission" data-tone="dark" data-name="Mission">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">The mission</span><span class="hatch" aria-hidden="true"></span><span class="sec-name">Why Moozy exists</span></div>
+    <div class="mission">
+      <h2 class="display mission-word" data-split><span>Watch</span><span>over the</span><span>wild.</span></h2>
+      <div class="mission-copy">
+        <p class="lead" data-reveal>Animals hide pain. In a rehab ward or a release site, the first sign of trouble is a small change in behavior, and nobody can watch every animal around the clock.</p>
+        <p class="body" data-reveal>Moozy is building a fully autonomous monitoring system: AI cameras and drones that track each animal&rsquo;s behavior 24/7, learn what normal looks like for that one animal, and alert a person the moment something drifts. From the first night in intake to months after release.</p>
+        <ul class="mission-stats" data-reveal>
+          <li><b class="num">24/7</b><span class="micro">Eyes on every animal, without more staff</span></li>
+          <li><b class="num">1:1</b><span class="micro">Each animal judged against its own normal</span></li>
+          <li><b class="num">0</b><span class="micro">Cost for wildlife centers in the pilot</span></li>
+        </ul>
+        <p class="mission-honest small" data-reveal><b>Where we are today:</b> the cameras and drones are the destination, not the product yet. What works right now is step one, a one-tap daily check-in app that builds each animal&rsquo;s baseline. That baseline is what the AI will learn from.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 0B · ROADMAP ========================================================= -->
+<section class="sec sec-roadmap" id="roadmap" data-tone="light" data-name="The path">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">The path</span><span class="hatch" aria-hidden="true"></span><span class="sec-name">Four phases</span></div>
+    <h2 class="headline roadmap-title" data-reveal>From a one-tap check-in to an autonomous watch over the wild.</h2>
+    <ol class="phases">
+      <li class="phase is-live" data-reveal>
+        <p class="micro phase-n">Phase 01 <span class="phase-badge">Live now</span></p>
+        <h3>One-tap check-ins</h3>
+        <p class="small">Normal, Off or Worried, once a day per animal. Moozy builds each animal&rsquo;s own baseline and flags the day it drifts. Free to pilot today.</p>
+      </li>
+      <li class="phase" data-reveal>
+        <p class="micro phase-n">Phase 02 <span class="phase-badge">Next</span></p>
+        <h3>AI cameras on farms</h3>
+        <p class="small">Low-cost cameras score activity, posture and feeding automatically, so the baseline fills itself in. No daily logging needed.</p>
+      </li>
+      <li class="phase" data-reveal>
+        <p class="micro phase-n">Phase 03 <span class="phase-badge">Building toward</span></p>
+        <h3>24/7 wildlife rehab</h3>
+        <p class="small">Continuous monitoring from intake to release. Overnight alerts for the patient that stops eating or starts pacing, and evidence for the release decision.</p>
+      </li>
+      <li class="phase" data-reveal>
+        <p class="micro phase-n">Phase 04 <span class="phase-badge">The vision</span></p>
+        <h3>Autonomous rewilding</h3>
+        <p class="small">Drones and camera networks at release sites follow released animals, track how they settle, and call in help when one is struggling.</p>
+      </li>
+    </ol>
+
+    <div class="pilot" id="pilot" data-reveal>
+      <div class="pilot-copy">
+        <p class="micro pilot-tag"><span class="dot dot-live" aria-hidden="true"></span>For wildlife centers &middot; free pilot</p>
+        <h2 class="pilot-title">Run a free pilot at your center.</h2>
+        <p class="body">We&rsquo;re looking for 5 to 10 wildlife rehab centers and sanctuaries to shape Moozy with us. Free for nonprofits. Your team logs patients with one tap, and you get a direct line to the founder and a say in what the cameras learn to see first.</p>
+      </div>
+      <div class="pilot-act">
+        <a class="pilot-btn" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="roadmap">Email us about a pilot <b aria-hidden="true">&rarr;</b></a>
+        <p class="micro pilot-mail">trymoozy@gmail.com &middot; reply within a day</p>
+        <a class="pilot-alt micro" href="#waitlist">Not a center? Join the waitlist</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 001 · PROBLEM ========================================================= -->
@@ -128,7 +199,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
   <div class="rails" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="sec-head">
-      <span class="pips" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="sec-name">The problem</span>
+      <span class="pips" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="sec-name">Phase 01 &middot; today&rsquo;s app</span>
     </div>
     <div class="problem">
       <figure class="dotplot" id="dotplot">
@@ -629,14 +700,14 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       <span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sec-name">For every animal</span>
     </div>
     <div class="close-lines">
-      <p class="display close-line" data-drift="-1">For the dog.</p>
-      <p class="display close-line" data-drift="1">For the herd.</p>
+      <p class="display close-line" data-drift="-1">For the herd.</p>
+      <p class="display close-line" data-drift="1">For the wild.</p>
       <p class="display close-line close-last" data-drift="-1">For the one that&rsquo;s off today.</p>
     </div>
     <div class="close-foot">
-      <p class="lead" data-reveal>Moozy is built for people who know their animals by name, and want a record that does too.</p>
+      <p class="lead" data-reveal>Moozy starts with the people who know their animals by name, and grows into eyes that never close for the animals nobody can watch alone.</p>
       <div class="close-ctas" data-reveal>
-        <a class="pill" href="#signals"><span>See a flag<br>being raised</span><b aria-hidden="true">+</b></a>
+        <a class="pill" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="close"><span>Free pilot for<br>wildlife centers</span><b aria-hidden="true">+</b></a>
         <a class="pill" href="internal/"><span>Owner<br>sign-in</span><b aria-hidden="true">+</b></a>
       </div>
     </div>
@@ -650,7 +721,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
         <div class="wl-copy">
           <p class="micro wl-tag"><span class="dot dot-live" aria-hidden="true"></span>Early access &middot; opening in waves</p>
           <h2 class="wl-title">Get the first invite.</h2>
-          <p class="body">Moozy is in private use while the record and the sensor bridge settle. Leave an email and you&rsquo;ll hear the day a spot opens. One email when it&rsquo;s your turn, nothing in between.</p>
+          <p class="body">Moozy is in private pilots while the check-in app and the first camera work settle. Leave an email and you&rsquo;ll hear the day a spot opens, plus the big milestones on the way to cameras and drones. One email when it&rsquo;s your turn, nothing in between.</p>
         </div>
         <form class="wl-form" id="wl-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/herd" data-endpoint="https://buttondown.com/api/emails/embed-subscribe/herd" target="wl-sink" novalidate>
           <label class="sr-only" for="wl-email">Email address</label>
@@ -680,7 +751,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       <div>
         <p class="micro">Explore</p>
         <ul>
-          <li><a href="#problem">The problem</a></li><li><a href="#baseline">Baseline</a></li><li><a href="#signals">Signals</a></li>
+          <li><a href="#mission">Mission</a></li><li><a href="#roadmap">The path</a></li><li><a href="#pilot">Free pilot</a></li><li><a href="#problem">The problem</a></li><li><a href="#baseline">Baseline</a></li><li><a href="#signals">Signals</a></li>
           <li><a href="#environment">Environment</a></li><li><a href="#species">Species guide</a></li><li><a href="#sensors">Sensors</a></li>
         </ul>
       </div>
