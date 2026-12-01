@@ -132,7 +132,7 @@ legend { padding: 0; }
 .nav.is-compact::before { opacity: 1; }
 .brand { display: flex; align-items: center; gap: 14px; padding-left: var(--gutter); padding-right: 28px; text-decoration: none; flex: none; }
 .mark { width: 40px; height: 40px; fill: currentColor; color: var(--fg); transition: transform .8s var(--ease); }
-.brand:hover .mark { transform: rotate(-60deg); }
+.brand:hover .mark { transform: scale(1.06); }
 .brand-txt { font-size: 13px; line-height: 1.15; color: var(--fg-2); }
 .nav-mid { display: grid; margin-left: auto; }
 .nav-mid > * { grid-area: 1 / 1; }
