@@ -384,20 +384,21 @@
     function buildWord() {
       const m = document.createElement('canvas').getContext('2d');
       const ls = (fs) => { if ('letterSpacing' in m) m.letterSpacing = (-0.04 * fs).toFixed(2) + 'px'; };
-      m.font = `700 200px ${FONT}`; ls(200);
+      m.font = `400 200px ${FONT}`; ls(200);
       const mt = m.measureText('moozy');
-      const inkW = mt.actualBoundingBoxLeft + mt.actualBoundingBoxRight;
+      const wordW = mt.actualBoundingBoxLeft + mt.actualBoundingBoxRight;
+      const inkW = wordW + 200 * 0.2; // room for the logo's dot
       const asc = mt.actualBoundingBoxAscent, desc = Math.max(0, mt.actualBoundingBoxDescent);
       let fs = ((W - 2 * gutter) / inkW) * 200;
       fs = Math.min(fs, ((H * (W < 700 ? 0.3 : 0.6)) / asc) * 200);
       const k = fs / 200;
-      const w = Math.ceil(inkW * k) + 2, h = Math.ceil((asc + desc) * k) + 2;
-      const x = Math.round(gutter), y = Math.round(H - gutter * 0.6 - h);
+      const w = Math.ceil(wordW * k) + 2, h = Math.ceil((asc + desc) * k) + 2;
+      const x = Math.round(gutter), y = Math.round(H - (W < 700 ? 112 : gutter * 0.6) - h);
       const mask = document.createElement('canvas');
       mask.width = Math.round(w * DPR); mask.height = Math.round(h * DPR);
       const mg = mask.getContext('2d');
       mg.scale(DPR, DPR);
-      mg.font = `700 ${fs}px ${FONT}`;
+      mg.font = `400 ${fs}px ${FONT}`;
       if ('letterSpacing' in mg) mg.letterSpacing = (-0.04 * fs).toFixed(2) + 'px';
       mg.fillStyle = '#fff';
       mg.fillText('moozy', mt.actualBoundingBoxLeft * k + 1, asc * k + 1);
@@ -414,7 +415,7 @@
         const gx = (x + i * cs) / (240 * S), gy = (y + j * cs) / (240 * S);
         base[j * tw + i] = 0.33 + 0.17 * noise(gx, gy, 4) + 0.05 * noise(gx * 4 + 7, gy * 4 + 3, 2);
       }
-      word = { x, y, w, h, cs, tw, th, base, mask };
+      word = { x, y, w, h, cs, tw, th, base, mask, dot: { x: x + w + fs * 0.085, y: y + fs * 0.06, r: fs * 0.042 } };
       small = document.createElement('canvas'); small.width = tw; small.height = th;
       smallCtx = small.getContext('2d'); smallImg = smallCtx.createImageData(tw, th);
       thermal = document.createElement('canvas'); thermal.width = mask.width; thermal.height = mask.height;
@@ -466,7 +467,7 @@
         const a = {
           x: g.x + gauss(R) * 210 * S, y: g.y + gauss(R) * 110 * S,
           h: R() * TAU, want: R() * TAU, sp: 0, len: (22 + R() * 8) * S,
-          coat: pickCoat(R), id: 'HRD-0' + ids[i], g: gi,
+          coat: pickCoat(R), id: 'MZY-0' + ids[i], g: gi,
           state: 'graze', timer: R() * 6, bob: R() * TAU, ping: -9,
           delta: Math.round(gauss(R) * 9), level: 'nominal', lying: false,
         };
@@ -478,7 +479,7 @@
       // the flagged one: lying down, alone, inside the wordmark
       const len = 27 * S;
       const [sx, sy] = sickSpot(len);
-      sick = { x: sx, y: sy, h: -0.5, want: -0.5, sp: 0, len, coat: [30, 24, 20], id: 'HRD-0117', g: -1, state: 'lie', timer: 1e9, bob: 0, ping: -9, delta: -34, level: 'flag', lying: true, sick: true };
+      sick = { x: sx, y: sy, h: -0.5, want: -0.5, sp: 0, len, coat: [30, 24, 20], id: 'MZY-0117', g: -1, state: 'lie', timer: 1e9, bob: 0, ping: -9, delta: -34, level: 'flag', lying: true, sick: true };
       animals.push(sick);
       animals.forEach((a) => { const r = rng(parseInt(a.id.slice(4), 10) * 31); a.spark = spark(r, a.delta); });
       // keep herd animals off the flagged one's spot
@@ -624,6 +625,11 @@
       thermalCtx.globalCompositeOperation = 'destination-in';
       thermalCtx.drawImage(word.mask, 0, 0);
       ctx.drawImage(thermal, x, y, w, h);
+      // the logo's dot, in the brand gradient
+      const D = word.dot, gr = ctx.createLinearGradient(D.x - D.r, D.y - D.r, D.x + D.r, D.y + D.r);
+      gr.addColorStop(0, '#FFB46B'); gr.addColorStop(0.55, '#FF6A1F'); gr.addColorStop(1, '#C21C6F');
+      ctx.save(); ctx.shadowColor = 'rgba(255,106,31,.55)'; ctx.shadowBlur = D.r * 0.9;
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(D.x, D.y, D.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
 
     function brackets(x, y, s, col, alpha) {
@@ -714,6 +720,7 @@
       let bx = x + s + 28, by = y - h - s * 0.6;
       if (bx + w > W - 12) bx = x - s - 28 - w;
       if (by < 70) by = y + s + 10;
+      if (W < 700 && word) by = Math.min(by, word.y - h - 14);
       bx = clamp(bx, 8, W - w - 8);
       el.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
       return { x: bx, y: by, w, h };
@@ -798,7 +805,7 @@
       sec.classList.add('is-live');
       start();
     };
-    const fontReady = document.fonts && document.fonts.load ? document.fonts.load(`700 100px ${FONT}`) : Promise.resolve();
+    const fontReady = document.fonts && document.fonts.load ? document.fonts.load(`400 100px ${FONT}`) : Promise.resolve();
     Promise.race([fontReady, new Promise((r) => setTimeout(r, 2500))]).then(go, go);
     RM.addEventListener && RM.addEventListener('change', () => { stop(); start(); });
   }
@@ -823,7 +830,7 @@
       }
     }
     svgEl('line', { class: 'dp-axis', x1: X0 - 12, x2: cx(20) + 12, y1: POP_Y + 12, y2: POP_Y + 12 }, svg);
-    // her 13 entries in the 14-day window (HRD-0002 sample record)
+    // her 13 entries in the 14-day window (MZY-0002 sample record)
     const HER = [110, 95, 120, 92, 68, 94, 105, 100, 115, 98, 108, 96, 104];
     const stack = {};
     HER.forEach((v, i) => {
@@ -843,7 +850,7 @@
     const lab = (x, y, s, cls = 'dp-lab', anchor = 'start') => { const e = svgEl('text', { class: cls, x, y, 'text-anchor': anchor }, svg); e.textContent = s; return e; };
     lab(X0 - 12, 26, 'Illustrative breed spread');
     lab(X0 - 12, 26 + LH, 'Activity, min / day');
-    lab(X0 - 12, HER_Y + 58, 'HRD-0002 · her 14-day window, 13 entries');
+    lab(X0 - 12, HER_Y + 58, 'MZY-0002 · her 14-day window, 13 entries');
     // today: 48 min. Typical for the breed, far below her own normal.
     const T = 48, tx = xv(T);
     const pct = Math.round(((T - mean) / mean) * 100);
@@ -858,7 +865,7 @@
   }
 
   /* ======================================================================
-     03 · Signals: Moozy's baseline rules, run live on HRD-0002's record.
+     03 · Signals: Moozy's baseline rules, run live on MZY-0002's record.
      Same thresholds, rounding and wording as assets/js/baseline.js.
      ====================================================================== */
   function initDemo() {
