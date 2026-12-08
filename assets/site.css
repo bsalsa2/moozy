@@ -509,6 +509,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
 .foot-grid li { padding: 4px 0; font-size: 14.5px; }
 .foot-grid a { text-decoration: none; color: var(--fg); transition: color .25s; }
 .foot-grid a:hover, .foot-grid a:focus-visible { color: var(--nominal); }
+.foot-grid a { overflow-wrap: anywhere; }
 .foot-grid .plain li { color: var(--fg-2); }
 .foot-lock { display: inline-flex; align-items: center; gap: 9px; }
 .foot-lock svg { width: 10px; height: 12px; }
@@ -805,6 +806,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
 .mission-stats .micro { color: var(--fg-3); }
 .mission-honest { max-width: 56ch; padding: 16px 18px; border-left: 2px solid #FF6A1F; background: rgba(242,241,236,.05); }
 .mission-honest b { color: var(--paper); font-weight: 500; }
+.mission-goal { border-left-color: var(--nominal); }
 
 .sec-roadmap { background: linear-gradient(180deg, var(--paper) 0%, #F6E3CF 100%); }
 .roadmap-title { max-width: 22ch; margin-bottom: clamp(36px, 5vw, 72px); }

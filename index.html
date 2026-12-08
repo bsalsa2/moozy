@@ -25,13 +25,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..500&family=Martian+Mono:wdth,wght@75..112.5,200..600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=d8c1a6fb">
+<link rel="stylesheet" href="assets/site.css?v=5c2e91a0">
 <script>document.documentElement.classList.add('js');</script>
 <script data-goatcounter="https://bsalsa02.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Privacy-friendly analytics (GoatCounter, no cookies). Tracks waitlist clicks and signups. */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#waitlist"]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-waitlist-'+(a.className.split(' ')[0]||'link'),title:'Waitlist click',event:true});}});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pilot]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-pilot-'+a.getAttribute('data-pilot'),title:'Pilot click',event:true});}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="sponsors.html"]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-sponsor-'+(a.className.split(' ')[0]||'link'),title:'Sponsor click',event:true});}});
 document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-form'&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'waitlist-signup',title:'Waitlist signup',event:true});}},true);
 </script>
 </head>
@@ -56,6 +57,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       <stop offset="0" stop-color="#B98CFF"/><stop offset=".55" stop-color="#FF8FB1"/><stop offset="1" stop-color="#FFB46B"/>
     </linearGradient>
     <symbol id="i-mark" viewBox="290 300 540 480"><path d="M330 720 V520 a95 95 0 0 1 190 0 V720 M520 520 a95 95 0 0 1 190 0 V720" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round"/><circle cx="780" cy="420" r="36" fill="#FF6A1F"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 14 12"><path d="M7 11.5 1.6 6.4A3.2 3.2 0 0 1 7 2.3a3.2 3.2 0 0 1 5.4 4.1Z" fill="currentColor"/></symbol>
     <symbol id="i-lock" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1" fill="currentColor"/><path d="M3.2 6V4.2a2.8 2.8 0 0 1 5.6 0V6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   </defs>
 </svg>
@@ -72,7 +74,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
     <div class="nav-col"><a href="#mission"><i>01</i>Mission</a><a href="#roadmap"><i>02</i>The path</a></div>
     <div class="nav-col"><a href="#pilot"><i>03</i>Free pilot</a><a href="#problem"><i>04</i>Today&rsquo;s app</a></div>
     <div class="nav-col"><a href="#signals"><i>05</i>Signals</a><a href="#environment"><i>06</i>Environment</a></div>
-    <div class="nav-col"><a href="#principles"><i>07</i>Principles</a><a href="#log"><i>08</i>Field log</a></div>
+    <div class="nav-col"><a href="#principles"><i>07</i>Principles</a><a href="sponsors.html"><i>08</i>Sponsors</a></div>
   </nav>
   <div class="nav-status" aria-hidden="true">
     <div class="nav-cell"><small>You are in</small><span id="nav-section">Intro</span></div>
@@ -80,7 +82,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
   </div>
   <button class="nav-sheet" id="sheet-open" type="button" aria-expanded="false" aria-controls="sheet"><span class="nsb-n" id="sheet-n" aria-hidden="true"></span><span>Sections</span></button>
   <a class="nav-cta nav-cta-wl" href="#waitlist" aria-label="Join the waitlist"><span>Join waitlist</span><b aria-hidden="true">+</b></a>
-  <a class="nav-cta" href="internal/" aria-label="Owner sign-in"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Owner sign-in</span></a>
+  <a class="nav-cta" href="sponsors.html" aria-label="Sponsor Moozy"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>Sponsor</span></a>
 </header>
 
 <div class="sheet" id="sheet" hidden>
@@ -98,10 +100,10 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
         <li><a href="#signals"><span>05</span>Signals</a></li>
         <li><a href="#environment"><span>06</span>Environment</a></li>
         <li><a href="#species"><span>07</span>Species guide</a></li>
-        <li><a href="#log"><span>08</span>Field log</a></li>
+        <li><a href="sponsors.html"><span>08</span>Sponsor Moozy</a></li>
     </ol>
     <a class="sheet-cta sheet-cta-wl" href="#waitlist">Join the waitlist <b aria-hidden="true">+</b></a>
-    <a class="sheet-cta" href="internal/"><svg aria-hidden="true"><use href="#i-lock"/></svg>Owner sign-in</a>
+    <a class="sheet-cta" href="sponsors.html"><svg aria-hidden="true"><use href="#i-heart"/></svg>Sponsor Moozy</a>
   </div>
 </div>
 
@@ -145,6 +147,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
           <li><b class="num">1:1</b><span class="micro">Each animal judged against its own normal</span></li>
           <li><b class="num">0</b><span class="micro">Cost for wildlife centers in the pilot</span></li>
         </ul>
+        <p class="mission-honest mission-goal small" data-reveal><b>The long-term goal:</b> a network of Moozy conservation centers, one for each endangered species, that breed animals and return them to the wild, with every animal watched over by its own baseline.</p>
         <p class="mission-honest small" data-reveal><b>Where we are today:</b> the cameras and drones are the destination, not the product yet. What works right now is step one, a one-tap daily check-in app that builds each animal&rsquo;s baseline. That baseline is what the AI will learn from.</p>
       </div>
     </div>
@@ -175,7 +178,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       <li class="phase" data-reveal>
         <p class="micro phase-n">Phase 04 <span class="phase-badge">The vision</span></p>
         <h3>Autonomous rewilding</h3>
-        <p class="small">Drones and camera networks at release sites follow released animals, track how they settle, and call in help when one is struggling.</p>
+        <p class="small">Drones and camera networks at release sites follow released animals, track how they settle, and call in help when one is struggling. Then Moozy&rsquo;s own conservation centers, breeding endangered species for release.</p>
       </li>
     </ol>
 
@@ -189,6 +192,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
         <a class="pilot-btn" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="roadmap">Email us about a pilot <b aria-hidden="true">&rarr;</b></a>
         <p class="micro pilot-mail">trymoozy@gmail.com &middot; reply within a day</p>
         <a class="pilot-alt micro" href="#waitlist">Not a center? Join the waitlist</a>
+        <a class="pilot-alt micro" href="sponsors.html">Want to back Moozy? Become a sponsor</a>
       </div>
     </div>
   </div>
@@ -645,54 +649,6 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
   </div>
 </section>
 
-<!-- 008 · FIELD LOG ======================================================= -->
-<section class="sec sec-log" id="log" data-tone="dark" data-name="Field log">
-  <div class="wrap">
-    <div class="log-head">
-      <h2 class="headline">Field log</h2>
-      <span class="micro">Recent releases</span>
-    </div>
-    <div class="log">
-      <article class="log-card" data-reveal>
-        <div class="log-meta micro"><span>11/22/2026</span><span>Check-in</span></div>
-        <h3>Make logging a plain-language check-in</h3>
-        <div class="log-thumb" data-kind="checkin" aria-hidden="true"></div>
-        <span class="micro log-sha">6ad1f1a</span>
-      </article>
-      <article class="log-card" data-reveal>
-        <div class="log-meta micro"><span>11/22/2026</span><span>Release</span></div>
-        <h3>Open the public site and move the records app behind /internal</h3>
-        <div class="log-thumb" data-kind="release" aria-hidden="true"></div>
-        <span class="micro log-sha">Public site</span>
-      </article>
-      <article class="log-card" data-reveal>
-        <div class="log-meta micro"><span>11/20/2026</span><span>Security</span></div>
-        <h3>Add a password lock for GitHub Pages</h3>
-        <div class="log-thumb" data-kind="lock" aria-hidden="true"></div>
-        <span class="micro log-sha">3ace3d9</span>
-      </article>
-      <article class="log-card" data-reveal>
-        <div class="log-meta micro"><span>11/20/2026</span><span>Environment</span></div>
-        <h3>Add environment hub with sensor controls and per-animal panel</h3>
-        <div class="log-thumb" data-kind="env" aria-hidden="true"></div>
-        <span class="micro log-sha">0726891</span>
-      </article>
-      <article class="log-card" data-reveal>
-        <div class="log-meta micro"><span>11/20/2026</span><span>Species</span></div>
-        <h3>Add species presets and shared-space needs engine</h3>
-        <div class="log-thumb" data-kind="species" aria-hidden="true"></div>
-        <span class="micro log-sha">000b070</span>
-      </article>
-      <article class="log-card" data-reveal>
-        <div class="log-meta micro"><span>11/20/2026</span><span>Baseline</span></div>
-        <h3>Add per-subject baseline engine</h3>
-        <div class="log-thumb" data-kind="baseline" aria-hidden="true"></div>
-        <span class="micro log-sha">927fd38</span>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- 009 · CLOSE =========================================================== -->
 <section class="sec sec-close" id="close" data-tone="dark" data-name="For every animal">
   <div class="wrap">
@@ -708,7 +664,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       <p class="lead" data-reveal>Moozy starts with the people who know their animals by name, and grows into eyes that never close for the animals nobody can watch alone.</p>
       <div class="close-ctas" data-reveal>
         <a class="pill" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="close"><span>Free pilot for<br>wildlife centers</span><b aria-hidden="true">+</b></a>
-        <a class="pill" href="internal/"><span>Owner<br>sign-in</span><b aria-hidden="true">+</b></a>
+        <a class="pill" href="sponsors.html"><span>Sponsor<br>Moozy</span><b aria-hidden="true">+</b></a>
       </div>
     </div>
 
@@ -726,7 +682,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
         <form class="wl-form" id="wl-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/herd" data-endpoint="https://buttondown.com/api/emails/embed-subscribe/herd" target="wl-sink" novalidate>
           <label class="sr-only" for="wl-email">Email address</label>
           <div class="wl-field">
-            <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@farm.com" required aria-describedby="wl-note wl-status">
+            <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.org" required aria-describedby="wl-note wl-status">
             <button class="wl-btn" type="submit"><span>Join the waitlist</span><b aria-hidden="true">+</b></button>
           </div>
           <div class="wl-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -762,9 +718,11 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
         </ul>
       </div>
       <div>
-        <p class="micro">Access</p>
+        <p class="micro">Get involved</p>
         <ul>
           <li><a href="#waitlist">Join the waitlist</a></li>
+          <li><a href="sponsors.html">Sponsor Moozy</a></li>
+          <li><a href="mailto:trymoozy@gmail.com">trymoozy@gmail.com</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a class="foot-lock" href="internal/"><svg aria-hidden="true"><use href="#i-lock"/></svg>Internal &middot; owner only</a></li>
         </ul>
