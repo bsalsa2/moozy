@@ -846,3 +846,31 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
   .pilot-btn { width: 100%; justify-content: center; }
   .pilot-act { justify-items: stretch; }
 }
+
+/* ---------- Phones: a shorter, calmer page --------------------------------
+   On a phone the page ran to about 18 screens, with farm-sensor detail
+   (environment instruments, species table, sensors, principles carousel)
+   burying the pitch, the pilot and the sponsor ask. Phones get the story;
+   the technical sections stay on larger screens. */
+@media (max-width: 640px) {
+  .sec-env, .sec-species, .sec-sensors, .sec-principles { display: none; }
+  .sheet-list li:has(a[href="#environment"]),
+  .sheet-list li:has(a[href="#species"]),
+  .foot-grid li:has(a[href="#environment"]),
+  .foot-grid li:has(a[href="#species"]),
+  .foot-grid li:has(a[href="#sensors"]) { display: none; }
+
+  /* Hero: the floating data card sat on top of the wordmark and the hint
+     talked about hovering. */
+  .probe, .hero-hint { display: none; }
+
+  /* Grid lines ran straight through paragraphs. */
+  .rails { display: none; }
+
+  /* The floating waitlist button covered the bottom of every screen. The
+     header menu and the closing section both still lead to the waitlist. */
+  .wl-float { display: none !important; }
+
+  /* Closing lines slid sideways out of the margin. */
+  [data-drift] { transform: none !important; }
+}
