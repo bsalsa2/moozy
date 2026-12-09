@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..500&family=Martian+Mono:wdth,wght@75..112.5,200..600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=7d3a1b52">
+<link rel="stylesheet" href="assets/site.css?v=c176bd60">
 <script>document.documentElement.classList.add('js');</script>
 <script data-goatcounter="https://bsalsa02.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -110,27 +110,22 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
 <main id="main">
 
 <!-- 000 · HERO ============================================================ -->
-<section class="hero" id="top" data-tone="dark" data-name="Intro">
-  <canvas class="hero-canvas" aria-hidden="true"></canvas>
-  <svg class="hero-word-static" viewBox="0 0 1440 480" aria-hidden="true"><text x="-15.6" y="367.4">moozy</text></svg>
-  <div class="hero-marks" aria-hidden="true"><i class="sq"></i><i>+</i><i>+</i><i>+</i></div>
-  <div class="hero-meta micro" aria-hidden="true">
-    <span><i class="dot dot-live"></i>Simulated field</span>
-    <span id="hm-count">— subjects</span>
-    <span id="hm-state">—</span>
-  </div>
-  <h1 class="hero-tag"><span class="sr-only">Moozy. </span><span class="hero-tag-txt">AI eyes on every animal, 24/7.</span><span class="hatch" aria-hidden="true"></span></h1>
-  <div class="hero-pitch">
-    <p class="hero-pitch-txt">An autonomous network of cameras and drones that learns each animal&rsquo;s normal behavior, for wildlife rescue, conservation and rewilding.</p>
-    <div class="hero-ctas">
-      <a class="hero-btn hero-btn-main" href="#pilot" data-pilot="hero">Wildlife centers: free pilot <b aria-hidden="true">&rarr;</b></a>
-      <a class="hero-btn" href="#mission">See the mission</a>
+<section class="hero hero-v2" id="top" data-tone="dark" data-name="Intro">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="sec-head hero-head">
+      <span class="micro hero-kicker"><span class="dot dot-live" aria-hidden="true"></span>Wildlife AI &middot; early access</span>
+      <span class="sec-name">For rescue, conservation and rewilding</span>
+    </div>
+    <h1 class="display hero-title" data-split><span>AI eyes on</span><span>every animal.</span><span>Day and night.</span></h1>
+    <div class="hero-foot">
+      <p class="lead hero-lead" data-reveal>Moozy is building cameras and drones that learn what normal looks like for each animal, and alert a person the moment one drifts from it.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="pill pill-solid" href="#pilot" data-pilot="hero"><span>Free pilot for<br>wildlife centers</span><b aria-hidden="true">+</b></a>
+        <a class="pill" href="sponsors.html"><span>Sponsor<br>Moozy</span><b aria-hidden="true">+</b></a>
+      </div>
     </div>
   </div>
-  <div class="probe probe-track" id="probe-track" aria-hidden="true"></div>
-  <div class="probe probe-hover" id="probe-hover" aria-hidden="true"></div>
-  <p class="hero-hint micro" aria-hidden="true"><span class="hint-desk">Hover the field to inspect any animal</span><span class="hint-touch">Tap the field to inspect any animal</span></p>
-  <a class="hero-scroll micro" href="#mission" aria-label="Scroll to the first section"><span>Scroll</span><i aria-hidden="true"></i></a>
 </section>
 
 <!-- 0A · MISSION ========================================================= -->
@@ -225,9 +220,9 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
 <section class="sec sec-baseline" id="baseline" data-tone="light" data-name="Baseline">
   <div class="wrap">
     <div class="stats" data-reveal>
-      <div class="stats-lead"><span class="pulse" aria-hidden="true"></span><p>Every animal is judged by four numbers;</p></div>
-      <div class="stat"><b class="num" data-count="14">14</b><span>days in every baseline window</span></div>
-      <div class="stat"><b class="num" data-count="3">3</b><span>entries before a baseline calibrates</span></div>
+      <div class="stats-lead"><span class="pulse" aria-hidden="true"></span><p>Every animal is judged by four numbers:</p></div>
+      <div class="stat"><small aria-hidden="true">&nbsp;</small><b class="num" data-count="14">14</b><span>days in every baseline window</span></div>
+      <div class="stat"><small aria-hidden="true">&nbsp;</small><b class="num" data-count="3">3</b><span>entries before a baseline calibrates</span></div>
       <div class="stat"><small>Watch at</small><b class="num">&minus;20%</b><span>below its own mean</span></div>
       <div class="stat"><small>Flag at</small><b class="num">&minus;30%</b><span>below its own mean</span></div>
     </div>
@@ -251,7 +246,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       <div class="rails rails-in" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="caps-lg" data-reveal>The answer is</p>
       <h2 class="display answer-word" data-split><span>Individual,</span></h2>
-      <p class="lead answer-lead" data-reveal>a continuous, day-by-day lifecycle record that compares every entry with the same animal&rsquo;s previous 14 days, and says exactly why it raised a flag. Energy, activity, intake, wake time, behaviour and anomalies, logged in under a minute.</p>
+      <p class="lead answer-lead" data-reveal>a continuous, day-by-day lifecycle record that compares every entry with the same animal&rsquo;s previous 14 days, and says exactly why it raised a flag. Energy, activity, intake, wake time, behavior and anomalies, logged in under a minute.</p>
       <a class="pill pill-wide" href="#signals" data-reveal><span>Try the live preview<br>on a real record</span><b aria-hidden="true">+</b></a>
     </div>
   </div>
@@ -634,7 +629,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
       </article>
       <article class="pr-card">
         <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 04/05 ]</span></div>
-        <blockquote><p><em>Status is never colour alone.</em> Nominal, Watch and Flag are always written out, charts read with the arrow keys, and every control is reachable from the keyboard.</p></blockquote>
+        <blockquote><p><em>Status is never color alone.</em> Nominal, Watch and Flag are always written out, charts read with the arrow keys, and every control is reachable from the keyboard.</p></blockquote>
         <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>README &middot; Accessibility</p>
         <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Interface ]</span>
       </article>
@@ -741,7 +736,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
   </div>
 </footer>
 
-<script src="assets/site.js?v=9499b2e3" defer></script>
+<script src="assets/site.js?v=c176bd61" defer></script>
 <a class="wl-float" href="#waitlist" aria-label="Join the waitlist"><span>Join the waitlist</span><b aria-hidden="true">+</b></a>
 </body>
 </html>

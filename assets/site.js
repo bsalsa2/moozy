@@ -98,7 +98,7 @@
       if (behind && nav.dataset.tone !== behind.dataset.tone) nav.dataset.tone = behind.dataset.tone;
       if (below && out.textContent !== below.dataset.name) out.textContent = below.dataset.name;
       let idx = -1;
-      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= navH + 8) idx = i; });
+      targets.forEach((t, i) => { if (!t) return; const r = t.getBoundingClientRect(); if (r.height > 0 && r.top <= navH + 8) idx = i; });
       if (idx !== active) {
         active = idx;
         sheetLinks.forEach((l, i) => { if (i === idx) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
@@ -255,7 +255,6 @@
     const targets = $$('[data-reveal], [data-split], .species-row, .dotplot, .sp, [data-count], .stats');
     const onIn = (el) => {
       if (el.hasAttribute('data-count')) countUp(el);
-      if (el.classList.contains('stats')) $$('.stat b:not([data-count])', el).forEach(scramble);
     };
     if (!('IntersectionObserver' in window)) { targets.forEach((t) => { t.classList.add('in'); }); return; }
     const io = new IntersectionObserver((entries) => {
