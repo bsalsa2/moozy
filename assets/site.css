@@ -899,8 +899,10 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
   .hero-foot { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .hero-v2 { padding-top: calc(var(--nav-h) + 40px); }
+  .hero-v2 { min-height: 0; padding-top: calc(var(--nav-h) + 72px); }
   .hero-head .sec-name { display: none; }
+  .hero-title { font-size: clamp(36px, 10.6vw, 64px); }
+  .hero-foot { margin-top: 36px; }
   .hero-actions .pill { flex: 1 1 200px; }
 }
 
