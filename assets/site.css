@@ -881,10 +881,10 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
    mono display type, a lilac first line, pill actions. */
 .hero-v2 { height: auto; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden;
   padding: calc(var(--nav-h) + 56px) 0 clamp(48px, 7vw, 96px);
-  background: linear-gradient(180deg, var(--night) 0%, #110A22 46%, #2A0F52 100%); color: var(--paper); }
+  background: linear-gradient(180deg, var(--night) 0%, #110A22 38%, #2A0F52 78%, #170A2C 93%, var(--night) 100%); color: var(--paper); }
 .hero-glow { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(55% 45% at 82% 100%, rgba(185,140,255,.24), transparent 70%),
-              radial-gradient(38% 38% at 6% 96%, rgba(255,106,31,.10), transparent 70%); }
+  background: radial-gradient(55% 45% at 82% 84%, rgba(185,140,255,.24), transparent 70%),
+              radial-gradient(38% 38% at 6% 82%, rgba(255,106,31,.10), transparent 70%); }
 .hero-in { z-index: 1; }
 .hero-kicker { color: var(--fg-2); }
 .hero-title { margin: 0; font-size: clamp(44px, 8.6vw, 156px); line-height: .94; color: var(--paper); }
