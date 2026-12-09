@@ -8,7 +8,9 @@ Item,Part,Qty,Unit price (USD),Total (USD),Store,Link,What it does
 7,STEMMA QT to male header cable 150mm (Adafruit 4209),1,0.95,0.95,DigiKey,https://www.digikey.com/en/products/detail/adafruit-industries-llc/4209/1528-4209-ND/10230003,Connects the SHT45 to the XIAO without soldering the sensor
 8,PG7 nylon cable gland (Bud NG-9511),2,1.90,3.80,DigiKey,https://www.digikey.com/en/products/detail/bud-industries/NG-9511/439539,Seals where the solar and sensor wires leave the case
 9,microSD card 32GB Class 10,1,34.95,34.95,SparkFun,https://www.sparkfun.com/microsd-card-32gb-class-10.html,Saves photos when Wi-Fi is down
-10,Polymaker PolyLite PETG filament 1.75mm 1kg,1,19.99,19.99,B&H,https://www.bhphotovideo.com/c/product/1809122-REG/polymaker_pb01005_polylite_petg_1_75mm_1000g.html,Prints the weatherproof case and mount
-,Parts total,,,138.63,,,
+10,Adafruit SAC305 lead-free solder 0.5mm 50g (1930),1,27.50,27.50,Adafruit,https://www.adafruit.com/product/1930,Solders the headers and the solar panel wires
+11,Adafruit 22AWG hook-up wire kit (1311),1,15.95,15.95,DigiKey,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1311/6198255,"Wires between the panel, charger, PIR and board"
+12,3D-printed case and mount via JLC3DP print service (estimate until the CAD is done),1,30.00,30.00,JLC3DP,https://jlc3dp.com/,Prints the weatherproof case since I do not have a printer
+,Parts total,,,192.09,,,
 ,Shipping and tax (estimate),,,20.00,,,
-,Grant requested,,,158.63,,,
+,Grant requested,,,212.09,,,
