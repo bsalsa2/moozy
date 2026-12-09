@@ -874,3 +874,39 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
   /* Closing lines slid sideways out of the margin. */
   [data-drift] { transform: none !important; }
 }
+
+/* ---------- Hero, v2 (2026-12-09) ----------------------------------------
+   The aerial field with the thermal wordmark read as generated. The hero now
+   speaks the same language as the closing section: night into violet, the
+   mono display type, a lilac first line, pill actions. */
+.hero-v2 { height: auto; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden;
+  padding: calc(var(--nav-h) + 56px) 0 clamp(48px, 7vw, 96px);
+  background: linear-gradient(180deg, var(--night) 0%, #110A22 46%, #2A0F52 100%); color: var(--paper); }
+.hero-glow { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 45% at 82% 100%, rgba(185,140,255,.24), transparent 70%),
+              radial-gradient(38% 38% at 6% 96%, rgba(255,106,31,.10), transparent 70%); }
+.hero-in { z-index: 1; }
+.hero-kicker { color: var(--fg-2); }
+.hero-title { margin: 0; font-size: clamp(44px, 9.2vw, 168px); color: var(--paper); }
+.hero-title > span:first-child { color: var(--lilac); }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 80px); align-items: end;
+  margin-top: clamp(40px, 6vw, 88px); padding-top: 28px; border-top: 1px solid var(--rule); }
+.hero-lead { max-width: 32ch; color: var(--paper); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill-solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.pill-solid:hover, .pill-solid:focus-visible { background: var(--nominal); color: var(--ink); border-color: var(--nominal); }
+@media (max-width: 860px) {
+  .hero-foot { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hero-v2 { padding-top: calc(var(--nav-h) + 40px); }
+  .hero-head .sec-name { display: none; }
+  .hero-actions .pill { flex: 1 1 200px; }
+}
+
+/* ---------- Small fixes (2026-12-09) ------------------------------------- */
+/* Decorative grid lines ran through paragraphs and headings. */
+.rails { display: none; }
+/* "Average is a blind spot" ran into the chart's axis. */
+.dotplot { grid-column: 1 / 7; }
+.problem-word { font-size: clamp(46px, 6.6vw, 120px); }

@@ -255,7 +255,6 @@
     const targets = $$('[data-reveal], [data-split], .species-row, .dotplot, .sp, [data-count], .stats');
     const onIn = (el) => {
       if (el.hasAttribute('data-count')) countUp(el);
-      if (el.classList.contains('stats')) $$('.stat b:not([data-count])', el).forEach(scramble);
     };
     if (!('IntersectionObserver' in window)) { targets.forEach((t) => { t.classList.add('in'); }); return; }
     const io = new IntersectionObserver((entries) => {
