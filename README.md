@@ -36,9 +36,17 @@ conservation and rewilding projects.
 Moozy is in early access. [Join the waitlist](https://bsalsa2.github.io/moozy/#waitlist)
 to get in first.
 
+## Hardware: Moozy camera node
+
+The first Moozy hardware: a solar camera that wakes when an animal moves,
+takes a photo, logs temperature and humidity, and sends it to the app.
+Design notes and wiring are in [`hardware/camera-node/`](hardware/camera-node/),
+the parts list is [`BOM.csv`](BOM.csv), and the build log is
+[`JOURNAL.md`](JOURNAL.md).
+
 ## About this repository
 
-This repo only serves the public website through GitHub Pages. The app's source
+This repo serves the public website through GitHub Pages and holds the open hardware files above. The app's source
 code is private, and the hosted app is password-locked during early access.
 
 ---
