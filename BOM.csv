@@ -11,6 +11,5 @@ Item,Part,Qty,Unit price (USD),Total (USD),Store,Link,What it does
 10,Adafruit SAC305 lead-free solder 0.5mm 50g (1930),1,27.50,27.50,Adafruit,https://www.adafruit.com/product/1930,Solders the headers and the solar panel wires
 11,Adafruit 22AWG hook-up wire kit (1311),1,15.95,15.95,DigiKey,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1311/6198255,"Wires between the panel, charger, PIR and board"
 12,3D-printed case and mount via JLC3DP print service (estimate until the CAD is done),1,30.00,30.00,JLC3DP,https://jlc3dp.com/,Prints the weatherproof case since I do not have a printer
-,Parts total,,,192.09,,,
-,Shipping and tax (estimate),,,20.00,,,
-,Grant requested,,,212.09,,,
+13,Shipping and tax (estimate),1,20.00,20.00,,,"Shipping from DigiKey, SparkFun, Adafruit and JLC3DP"
+,Total,,,212.09,,,
