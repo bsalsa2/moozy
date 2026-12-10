@@ -37,10 +37,17 @@ D8 to D10 are used by the Sense board's microSD slot, so they stay free.
 
 ## Case
 
-A 3D-printed PETG case with a window for the camera and the PIR lens, a slot
-for the microSD card, and a strap mount for a fence post or tree. CAD files go
-in [`cad/`](cad/). I don't have a 3D printer, so the case gets printed at a
-makerspace if one is free, or by a print service paid from the grant.
+A 3D-printed PETG case with holes for the camera and the PIR lens, two cable
+glands in the floor, four screw posts for the lid, a pocket on the lid for the
+solar panel, and strap loops on the back for a fence post or tree. I don't
+have a 3D printer, so the case gets printed at a makerspace if one is free, or
+by a print service paid from the grant.
+
+![Exploded view of the case and electronics](images/assembly-exploded.png)
+
+The STEP assembly, source CAD and print files are in [`cad/`](cad/). The case
+CAD was made with help from an AI assistant; [`cad/README.md`](cad/README.md)
+says how.
 
 ## No custom PCB
 

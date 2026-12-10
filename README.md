@@ -44,6 +44,8 @@ Design notes and wiring are in [`hardware/camera-node/`](hardware/camera-node/),
 the parts list is [`BOM.csv`](BOM.csv), and the build log is
 [`JOURNAL.md`](JOURNAL.md).
 
+![Moozy camera node case, exploded view](hardware/camera-node/images/assembly-exploded.png)
+
 ## About this repository
 
 This repo serves the public website through GitHub Pages and holds the open hardware files above. The app's source
