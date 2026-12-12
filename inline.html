@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moozy — AI eyes on every animal, for wildlife rescue and rewilding</title>
+<meta name="description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moozy — AI eyes on every animal, for wildlife rescue and rewilding">
+<meta property="og:description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
+<meta property="og:image" content="https://bsalsa2.github.io/moozy/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bsalsa2.github.io/moozy/">
+<meta name="robots" content="index,follow">
+<meta property="og:url" content="https://bsalsa2.github.io/moozy/">
+<meta property="og:site_name" content="Moozy">
+<meta name="twitter:title" content="Moozy — AI eyes on every animal, for wildlife rescue and rewilding">
+<meta name="twitter:description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
+<meta name="twitter:image" content="https://bsalsa2.github.io/moozy/assets/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Moozy","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://bsalsa2.github.io/moozy/","description":"Per-animal health records that flag when an animal drifts from its own 14-day baseline in energy, activity and appetite, plus living-space monitoring for temperature, humidity, CO2, ammonia and heat stress. Presets for 9 species from cats to cattle."}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>/* Moozy · public site
+   One stylesheet for the landing page, sponsors and the field test.
+   Principles: the system font, size-specific tracking, generous space,
+   translucent chrome, feedback on press, light and dark, reduced motion. */
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-2: #f5f5f7;
+  --card: #f5f5f7;
+  --card-on-2: #ffffff;
+  --fg: #1d1d1f;
+  --fg-2: #6e6e73;
+  --fg-3: #86868b;
+  --line: rgba(0, 0, 0, .1);
+  --line-2: rgba(0, 0, 0, .16);
+  --link: #0a6e45;
+  --accent: #c93400;          /* brand orange, text-safe on white */
+  --dot: #ff6a1f;             /* the orange dot in the mark */
+  --nominal: #248a3d;
+  --watch: #b25000;
+  --flag: #d70015;
+  --nav-bg: rgba(255, 255, 255, .72);
+  --scrim: rgba(0, 0, 0, .28);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 28px rgba(0, 0, 0, .06);
+
+  --dark-bg: #000000;
+  --dark-card: #1c1c1e;
+  --dark-fg: #f5f5f7;
+  --dark-fg-2: #a1a1a6;
+  --dark-line: rgba(255, 255, 255, .14);
+  --dark-nominal: #30d158;
+  --dark-watch: #ff9f0a;
+  --dark-flag: #ff453a;
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --w: 1120px;
+  --pad: clamp(20px, 5vw, 40px);
+  --r-lg: 28px;
+  --r-md: 18px;
+  --nav-h: 52px;
+  --ease: cubic-bezier(.22, 1, .36, 1);   /* settles without overshoot */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-2: #101012;
+    --card: #1c1c1e;
+    --card-on-2: #1c1c1e;
+    --fg: #f5f5f7;
+    --fg-2: #a1a1a6;
+    --fg-3: #86868b;
+    --line: rgba(255, 255, 255, .12);
+    --line-2: rgba(255, 255, 255, .2);
+    --link: #4fd18b;
+    --accent: #ff8a3d;
+    --nominal: #30d158;
+    --watch: #ff9f0a;
+    --flag: #ff453a;
+    --nav-bg: rgba(22, 22, 23, .72);
+    --scrim: rgba(0, 0, 0, .5);
+    --shadow: none;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.0625rem/1.5 var(--sans);   /* 17px */
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  overflow-x: clip;
+}
+img, svg, video { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+::selection { background: rgba(255, 106, 31, .25); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; transition: top .2s var(--ease); }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: calc(var(--w) + var(--pad) * 2); margin: 0 auto; padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left)); }
+.mono { font-family: var(--mono); letter-spacing: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Type ----------
+   Tracking tightens as size grows; leading tightens with it. */
+.t-hero { font-size: clamp(2.75rem, 1.6rem + 5.6vw, 6rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; }
+.t-xl   { font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
+.t-h2   { font-size: clamp(2rem, 1.35rem + 2.8vw, 3.5rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 700; }
+.t-h3   { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.2; letter-spacing: -.015em; font-weight: 600; }
+.t-lead { font-size: clamp(1.1875rem, 1.05rem + .6vw, 1.5rem); line-height: 1.38; letter-spacing: -.015em; font-weight: 500; color: var(--fg-2); }
+.t-lead strong, .t-lead b { color: var(--fg); font-weight: 600; }
+.t-body { font-size: 1.0625rem; line-height: 1.55; color: var(--fg-2); }
+.t-small { font-size: .9375rem; line-height: 1.5; color: var(--fg-2); letter-spacing: -.005em; }
+.t-fine { font-size: .8125rem; line-height: 1.45; color: var(--fg-3); letter-spacing: 0; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 1.0625rem; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: var(--accent); }
+.gray { color: var(--fg-2); }
+
+/* Live dot */
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nominal); flex: none; }
+.dot-live { color: rgba(36, 138, 61, .4); animation: live 2.4s ease-out infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 currentColor; } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+
+/* ---------- Buttons & links ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0;
+  background: var(--fg); color: var(--bg);
+  font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.1;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: transform .45s var(--ease), background-color .2s, color .2s, opacity .2s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.btn:hover { opacity: .86; }
+.btn:active { transform: scale(.97); transition: transform .1s ease-out; }
+.btn-sm { min-height: 34px; padding: 0 15px; font-size: .875rem; }
+.btn-ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-ghost:hover { opacity: 1; background: var(--bg-2); }
+.btn-light { background: #f5f5f7; color: #1d1d1f; }
+.btn svg { width: 14px; height: 12px; }
+.link {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--link); font-weight: 500; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; transition: opacity .2s;
+}
+.link::after { content: "\203A"; font-size: 1.25em; line-height: 1; transform: translateY(-.04em); transition: transform .35s var(--ease); }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link:hover::after { transform: translate(3px, -.04em); }
+.link:active { opacity: .6; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+
+/* ---------- Navigation: a translucent layer, content scrolls under ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--nav-h);
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  transition: box-shadow .3s;
+}
+.nav.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+.nav-in { display: flex; align-items: center; gap: 20px; height: 100%; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--fg); margin-right: auto; -webkit-tap-highlight-color: transparent; }
+.brand .mark { width: 24px; height: 22px; }
+.brand-txt { font-size: 1.1875rem; font-weight: 700; letter-spacing: -.03em; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a { padding: 6px 10px; border-radius: 8px; font-size: .8125rem; color: var(--fg); opacity: .8; text-decoration: none; letter-spacing: -.005em; transition: opacity .2s; }
+.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
+.nav-links a[aria-current] { font-weight: 600; }
+.nav-menu { display: none; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+.nav-menu span { display: block; width: 18px; height: 1.5px; margin: 0 auto; background: var(--fg); border-radius: 2px; transition: transform .4s var(--ease); }
+.nav-menu span + span { margin-top: 6px; }
+.nav-menu[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.nav-menu[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.nav-sub { display: flex; align-items: center; gap: 10px; }
+
+/* Phone menu: grows down from the bar and folds back up into it */
+.menu {
+  position: fixed; inset: var(--nav-h) 0 auto 0; z-index: 49;
+  max-height: calc(100dvh - var(--nav-h)); overflow: auto;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  padding: 8px 0 28px;
+  transform-origin: top center;
+  transform: translateY(-8px) scaleY(.96);
+  opacity: 0; visibility: hidden;
+  transition: transform .42s var(--ease), opacity .3s var(--ease), visibility 0s .42s;
+}
+.menu.on { transform: none; opacity: 1; visibility: visible; transition: transform .42s var(--ease), opacity .25s var(--ease), visibility 0s; }
+.menu-scrim { position: fixed; inset: 0; z-index: 48; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.menu-scrim.on { opacity: 1; visibility: visible; transition: opacity .3s, visibility 0s; }
+.menu ul a { display: block; padding: 9px 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -.025em; text-decoration: none; color: var(--fg); }
+.menu ul a:active { opacity: .55; }
+.menu .actions { margin-top: 20px; }
+.menu-li { opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .45s var(--ease); }
+.menu.on .menu-li { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 25ms + 60ms); }
+
+@media (max-width: 900px) {
+  .nav-links, .nav-sub .btn-ghost { display: none; }
+  .nav-menu { display: block; }
+}
+@media (min-width: 901px) { .menu, .menu-scrim { display: none; } }
+
+/* ---------- Sections ---------- */
+.sec { padding: clamp(80px, 11vw, 150px) 0; }
+.sec-alt { background: var(--bg-2); }
+.sec-alt .card { background: var(--card-on-2); }
+.head { max-width: 46rem; }
+.head-c { margin: 0 auto; text-align: center; }
+.head .eyebrow + * { margin-top: 12px; }
+.head > * + .t-lead, .head > * + .t-body { margin-top: 20px; }
+.card { background: var(--card); border-radius: var(--r-lg); }
+
+/* Reveal: content settles in once, on its way into view */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .rv { transform: none; transition: opacity .3s ease; }
+  .dot-live { animation: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(56px, 9vw, 112px) 0 clamp(64px, 9vw, 120px); text-align: center; overflow: hidden; }
+.hero .eyebrow { justify-content: center; }
+.hero h1 { margin: 18px auto 0; max-width: 13ch; }
+.hero h1 .gray { display: block; }
+.hero .t-lead { margin: 26px auto 0; max-width: 31em; }
+.hero .actions { justify-content: center; margin-top: 34px; }
+.hero-for { margin-top: 14px; font-size: .9375rem; color: var(--fg-3); }
+.shot { position: relative; display: block; margin: clamp(48px, 7vw, 88px) auto 0; max-width: 1040px; border-radius: clamp(18px, 3vw, 32px); overflow: hidden; background: #000; text-decoration: none; color: #fff; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .45); -webkit-tap-highlight-color: transparent; transition: transform .6s var(--ease); }
+.shot:active { transform: scale(.99); transition-duration: .12s; }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.shot-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 64px clamp(16px, 3vw, 28px) clamp(14px, 2.4vw, 24px); background: linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, 0)); text-align: left; }
+.shot-cap p { font-size: clamp(.9375rem, .85rem + .4vw, 1.1875rem); line-height: 1.35; font-weight: 600; letter-spacing: -.015em; max-width: 30em; }
+.shot-cap p span { display: block; font-weight: 400; color: rgba(255, 255, 255, .72); }
+.shot-play { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); transition: transform .45s var(--ease), background-color .2s; }
+.shot-play svg { width: 16px; height: 18px; margin-left: 3px; }
+.shot:hover .shot-play { transform: scale(1.06); background: rgba(255, 255, 255, .3); }
+@media (max-width: 600px) {
+  .shot-cap { padding-top: 40px; }
+  .shot-play { width: 40px; height: 40px; }
+  .shot-cap p span { display: none; }
+}
+
+/* ---------- Mission ---------- */
+.mission-body { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 6vw, 96px); margin-top: clamp(40px, 6vw, 72px); align-items: start; }
+.mission-body .t-lead { color: var(--fg); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(48px, 7vw, 88px); }
+.stat { padding: clamp(22px, 3vw, 34px); }
+.stat b { display: block; font-size: clamp(2.5rem, 1.8rem + 3vw, 4rem); line-height: 1; letter-spacing: -.04em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 14px; font-size: 1rem; line-height: 1.4; color: var(--fg-2); max-width: 15em; }
+.notes2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.note { padding: clamp(22px, 3vw, 34px); font-size: 1.0625rem; line-height: 1.5; color: var(--fg-2); }
+.note b { display: block; margin-bottom: 8px; color: var(--fg); font-weight: 600; font-size: 1.1875rem; letter-spacing: -.015em; }
+@media (max-width: 760px) {
+  .mission-body, .notes2 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .stats .stat { display: flex; align-items: center; gap: 20px; }
+  .stats .stat b { min-width: 3.2ch; }
+  .stats .stat span { margin-top: 0; }
+}
+
+/* ---------- Galleries: rows of cards that scroll sideways on phones ---------- */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: clamp(40px, 6vw, 64px); }
+.phase { display: flex; flex-direction: column; padding: 28px 26px 30px; min-height: 300px; }
+.phase-n { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .875rem; font-weight: 600; color: var(--fg-3); }
+.badge-s { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: 0; background: var(--bg-2); color: var(--fg-2); white-space: nowrap; }
+.phase.is-live .badge-s { color: var(--nominal); }
+.phase h3 { margin-top: auto; padding-top: 48px; }
+.phase p { margin-top: 10px; }
+.scroller { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding: 4px var(--pad) 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.scroller::-webkit-scrollbar { display: none; }
+.scroller > * { scroll-snap-align: start; }
+@media (max-width: 980px) {
+  .gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding: 4px var(--pad) 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery > * { flex: 0 0 min(78vw, 320px); scroll-snap-align: start; }
+}
+.gal-ctl { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.gal-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(128, 128, 128, .16); color: var(--fg); cursor: pointer; transition: opacity .2s, transform .1s ease-out; -webkit-tap-highlight-color: transparent; }
+.gal-btn:active { transform: scale(.92); }
+.gal-btn:disabled { opacity: .35; cursor: default; }
+.gal-btn svg { width: 9px; height: 14px; }
+@media (min-width: 981px) { .gal-ctl-auto { display: none; } }
+
+/* Free pilot: a dark panel */
+.pilot { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: end; margin-top: clamp(56px, 8vw, 96px); padding: clamp(28px, 5vw, 64px); border-radius: var(--r-lg); background: #1d1d1f; color: var(--dark-fg); }
+@media (prefers-color-scheme: dark) { .pilot { background: var(--dark-card); } }
+.pilot .eyebrow { color: #ff8a3d; }
+.pilot .dot { background: var(--dark-nominal); }
+.pilot .dot-live { color: rgba(48, 209, 88, .45); }
+.pilot h2 { margin-top: 14px; }
+.pilot .t-body { margin-top: 18px; color: var(--dark-fg-2); max-width: 34em; }
+.pilot-act { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pilot-mail { font-size: .9375rem; color: var(--dark-fg-2); }
+.pilot-alt { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--dark-line); width: 100%; }
+.pilot .link { color: #6ee7a8; }
+@media (max-width: 820px) { .pilot { grid-template-columns: 1fr; align-items: start; } }
+
+/* ---------- Today's app ---------- */
+.problem { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 6vw, 88px); align-items: center; margin-top: clamp(40px, 6vw, 72px); }
+.dotplot { padding: clamp(14px, 2.5vw, 28px); }
+.dotplot svg { width: 100%; height: auto; overflow: visible; }
+.problem-copy strong { display: block; font-size: 1.3125rem; line-height: 1.3; letter-spacing: -.015em; font-weight: 600; color: var(--fg); }
+.problem-copy .t-body { margin-top: 14px; }
+.problem-copy .link { margin-top: 22px; }
+@media (max-width: 860px) { .problem { grid-template-columns: 1fr; } }
+
+/* dot plot marks */
+.dp-pop { fill: var(--fg-3); }
+.dp-her { fill: var(--fg); }
+.dp-flag { fill: var(--flag); }
+.dp-axis { stroke: var(--line-2); stroke-width: 1; }
+.dp-mean { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.dp-guide { stroke: var(--flag); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.dp-ring { fill: none; stroke: var(--flag); stroke-width: 1.4; }
+.dp-tick, .dp-lab { font: 500 13px var(--sans); fill: var(--fg-2); letter-spacing: 0; }
+.dp-lab-strong { fill: var(--fg); font-weight: 600; }
+.dp-big { font: 700 30px var(--sans); letter-spacing: -.03em; }
+.js .dp-a { opacity: 0; transition: opacity .5s var(--ease); transition-delay: var(--d, 0s); }
+.js .dotplot.in .dp-a { opacity: 1; }
+.js .dotplot.in .dp-pop.dp-a { opacity: .35; }
+.js .dp-late { opacity: 0; transition: opacity .6s var(--ease) 1.9s; }
+.js .dotplot.in .dp-late { opacity: 1; }
+@media (max-width: 640px) { .dp-tick, .dp-lab { font-size: 20px; } .dp-big { font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .js .dp-a, .js .dp-late { transition: none; } }
+
+/* ---------- Baseline ---------- */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: clamp(32px, 5vw, 56px); }
+.nums .stat small { display: block; margin-bottom: 8px; font-size: .875rem; font-weight: 600; color: var(--fg-3); min-height: 1.3em; }
+@media (max-width: 860px) { .nums { grid-template-columns: 1fr 1fr; } }
+.one { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: clamp(72px, 10vw, 128px); }
+.one-1 { display: grid; place-items: center; width: clamp(120px, 18vw, 200px); aspect-ratio: 1; border-radius: 50%; background: var(--card-on-2); font-size: clamp(3.5rem, 2rem + 6vw, 6.5rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; box-shadow: var(--shadow); }
+.one-body .t-xl { font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); }
+.one-body strong { display: block; margin-top: 18px; font-weight: 600; letter-spacing: -.01em; }
+.one-body .t-small { margin-top: 4px; }
+.species-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.species-row li { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--card-on-2); color: var(--fg); box-shadow: var(--shadow); }
+.species-row svg { width: 34px; height: 26px; fill: currentColor; }
+@media (max-width: 640px) { .one { grid-template-columns: 1fr; } .species-row { gap: 8px; } .species-row li { width: 46px; height: 46px; border-radius: 13px; } .species-row svg { width: 28px; height: 22px; } }
+.answer { margin-top: clamp(80px, 11vw, 140px); text-align: center; }
+.answer .t-lead { margin: 22px auto 0; max-width: 34em; }
+.answer .link { margin-top: 26px; }
+.answer-pre { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -.02em; color: var(--fg-2); }
+
+/* ---------- Signals: always dark, like a product shot ---------- */
+.sec-dark { background: var(--dark-bg); color: var(--dark-fg); --fg: var(--dark-fg); --fg-2: var(--dark-fg-2); --fg-3: #86868b; --line: var(--dark-line); --line-2: rgba(255, 255, 255, .22); --card: var(--dark-card); --link: #6ee7a8; --accent: #ff8a3d; --nominal: var(--dark-nominal); --watch: var(--dark-watch); --flag: var(--dark-flag); --shadow: none; color-scheme: dark; }
+.words { display: flex; justify-content: center; gap: clamp(14px, 4vw, 48px); margin-top: clamp(32px, 5vw, 56px); font-size: clamp(1.75rem, 1rem + 3.4vw, 3.75rem); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.words span { color: rgba(255, 255, 255, .16); transition: color .5s var(--ease); }
+.words span.on[data-level="nominal"] { color: var(--nominal); }
+.words span.on[data-level="watch"] { color: var(--watch); }
+.words span.on[data-level="flag"] { color: var(--flag); }
+.demo { margin: clamp(28px, 4vw, 48px) auto 0; max-width: 940px; padding: clamp(18px, 3vw, 32px); border-radius: var(--r-lg); background: var(--dark-card); }
+.demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: .875rem; color: var(--fg-2); }
+.demo-head b { color: var(--fg); font-weight: 600; }
+.demo-live { display: inline-flex; align-items: center; gap: 8px; }
+.demo-live .dot-live { color: rgba(48, 209, 88, .45); }
+.demo-chart { width: 100%; height: auto; margin-top: 18px; touch-action: pan-y; overflow: visible; }
+.dc-grid { stroke: rgba(255, 255, 255, .08); }
+.dc-tick { font: 500 12px var(--sans); fill: var(--fg-3); letter-spacing: 0; }
+.dc-lab { font: 600 12px var(--sans); letter-spacing: 0; }
+.dc-band { fill: rgba(255, 255, 255, .06); }
+.dc-mean { stroke: rgba(255, 255, 255, .5); stroke-dasharray: 3 4; }
+.dc-watch { stroke: var(--watch); stroke-dasharray: 3 4; opacity: .7; }
+.dc-flag { stroke: var(--flag); stroke-dasharray: 3 4; opacity: .7; }
+.dc-line { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 1.6; stroke-linejoin: round; }
+.dc-pt { fill: var(--dark-card); stroke: rgba(255, 255, 255, .85); stroke-width: 1.6; }
+.dc-today-line { stroke-width: 1.6; stroke-dasharray: 2 4; }
+.dc-halo { opacity: .18; cursor: grab; }
+.dc-today { fill: var(--dark-card); stroke-width: 3; cursor: grab; }
+@media (max-width: 640px) { .dc-tick, .dc-lab { font-size: 19px; } }
+.demo-controls { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; margin-top: 18px; }
+.ctl { padding: 14px 16px 16px; border-radius: var(--r-md); background: rgba(255, 255, 255, .06); }
+.ctl-top, .ctl legend { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; font-size: .875rem; color: var(--fg-2); }
+.ctl output, .ctl .lw { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctl legend { float: left; margin-bottom: 10px; }
+.seg-row { clear: both; display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+.seg-row label { flex: 1; position: relative; }
+.seg-row input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg-row span { display: grid; place-items: center; min-height: 34px; border-radius: 9px; font-size: .9375rem; font-weight: 500; color: var(--fg-2); transition: background-color .25s, color .25s, transform .1s ease-out; }
+.seg-row input:checked + span { background: rgba(255, 255, 255, .92); color: #1d1d1f; font-weight: 600; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.seg-row input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 1px; }
+.seg-row label:active span { transform: scale(.96); }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 10px 0 0; background: transparent; cursor: pointer; --p: 50%; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--fg) var(--p), rgba(128, 128, 128, .3) var(--p)); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--fg) var(--p), rgba(128, 128, 128, .3) var(--p)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, .3), 0 0 0 .5px rgba(0, 0, 0, .12); transition: transform .2s var(--ease); }
+input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+.demo-result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: .875rem; font-weight: 600; letter-spacing: 0; background: rgba(128, 128, 128, .14); }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge[data-level="nominal"] { color: var(--nominal); }
+.badge[data-level="watch"] { color: var(--watch); }
+.badge[data-level="flag"] { color: var(--flag); }
+.notes { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 1rem; font-weight: 500; }
+.notes li[data-level="watch"] { color: var(--watch); }
+.notes li[data-level="flag"] { color: var(--flag); }
+.demo-vs { flex-basis: 100%; font-size: .875rem; color: var(--fg-3); }
+.sig-foot { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); margin: clamp(48px, 7vw, 80px) auto 0; max-width: 940px; }
+.sig-foot .t-fine { margin-top: 14px; }
+.mono-in { font-family: var(--mono); font-size: .88em; letter-spacing: 0; color: var(--fg); }
+@media (max-width: 760px) {
+  .demo-controls { grid-template-columns: 1fr; }
+  .sig-foot { grid-template-columns: 1fr; }
+}
+
+/* ---------- Environment ---------- */
+.env-copy { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); margin-top: clamp(28px, 4vw, 44px); }
+.env-copy .t-lead { color: var(--fg); }
+.instruments { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-top: clamp(40px, 6vw, 64px); }
+.inst { padding: clamp(20px, 3vw, 32px); }
+.inst-head { display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; color: var(--fg-3); }
+.inst-head span:first-child { color: var(--fg); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chips legend { width: 100%; margin-bottom: 10px; font-size: .875rem; color: var(--fg-2); }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; font-size: .875rem; font-weight: 500; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); transition: background-color .2s, color .2s, transform .1s ease-out; }
+.chip input:checked + span { background: var(--fg); color: var(--bg); box-shadow: none; }
+.chip input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
+.chip:active span { transform: scale(.96); }
+.res-chart { width: 100%; height: auto; margin-top: 22px; }
+.rc-grid { stroke: var(--line); }
+.rc-axis { stroke: var(--line-2); }
+.rc-tick, .rc-name, .rc-ok-lab { font: 500 12px var(--sans); fill: var(--fg-2); letter-spacing: 0; }
+.rc-name { fill: var(--fg); }
+.rc-ok-lab { fill: var(--nominal); font-weight: 600; }
+.rc-ok { fill: var(--nominal); fill-opacity: .14; }
+.rc-bad { fill: url(#hatch-flag); }
+.rc-bar { fill: var(--fg-3); opacity: .55; }
+.rc-bar-bind { fill: var(--fg); opacity: 1; }
+.res-out { margin-top: 14px; font-size: 1rem; color: var(--fg-2); }
+.res-out b { color: var(--fg); }
+.res-out .bad { color: var(--flag); }
+.thi-read { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
+.thi-num { font-size: clamp(3rem, 2rem + 3vw, 4.5rem); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.thi-side { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .875rem; color: var(--fg-2); }
+.thi-gauge { position: relative; margin: 22px 0 6px; }
+.thi-zones { display: grid; grid-template-columns: 18fr 4fr 18fr; gap: 3px; height: 8px; }
+.thi-zones i { border-radius: 4px; }
+.z-n { background: var(--nominal); opacity: .75; }
+.z-w { background: var(--watch); }
+.z-f { background: var(--flag); }
+.thi-needle { position: absolute; top: -5px; left: var(--x, 50%); width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--fg); box-shadow: 0 0 0 2px var(--card-on-2); transition: left .35s var(--ease); }
+.thi-ticks { position: relative; height: 18px; margin-top: 6px; font-size: .75rem; color: var(--fg-3); }
+.thi-ticks span { position: absolute; transform: translateX(-50%); }
+.thi-ticks span:nth-child(1) { left: 0; transform: none; }
+.thi-ticks span:nth-child(2) { left: 45%; }
+.thi-ticks span:nth-child(3) { left: 55%; }
+.thi-ticks span:nth-child(4) { right: 0; transform: none; }
+.inst .ctl { margin-top: 14px; background: var(--bg-2); }
+.sec-alt .inst .ctl { background: var(--bg-2); }
+.inst .ctl label { display: flex; justify-content: space-between; font-size: .875rem; color: var(--fg-2); }
+.thi-formula { margin-top: 14px; }
+.checks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 12px; }
+.checks > div { padding: 20px; border-radius: var(--r-md); background: var(--card); }
+.checks dt { font-size: .875rem; font-weight: 600; margin-bottom: 8px; }
+.checks dd { font-size: .875rem; line-height: 1.45; color: var(--fg-2); }
+.checks dd b { color: var(--fg); font-weight: 600; }
+@media (max-width: 980px) { .instruments, .env-copy { grid-template-columns: 1fr; } .checks { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Species guide ---------- */
+.species-head { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(24px, 5vw, 72px); align-items: end; }
+.sp { margin-top: clamp(32px, 5vw, 56px); border-radius: var(--r-lg); background: var(--card-on-2); overflow: hidden; }
+.sp-row { display: grid; grid-template-columns: 52px 40px 1.6fr 1.6fr .9fr .8fr 1.25fr 24px; align-items: center; gap: 14px; width: 100%; padding: 16px 24px; border: 0; background: none; text-align: left; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sp-item { border-top: 1px solid var(--line); }
+.sp-th { cursor: default; padding-top: 18px; padding-bottom: 12px; font-size: .75rem; font-weight: 600; color: var(--fg-3); }
+.sp-code { font-family: var(--mono); font-size: .8125rem; color: var(--fg-3); letter-spacing: 0; }
+.sp-ico { width: 38px; height: 28px; color: var(--fg); fill: currentColor; }
+.sp-name { font-weight: 600; letter-spacing: -.01em; }
+.sp-name em { display: block; font-weight: 400; font-size: .875rem; color: var(--fg-3); }
+.sp-bar { position: relative; height: 6px; border-radius: 3px; background: var(--bg-2); }
+.sp-bar i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100%); right: calc((1 - var(--b)) * 100%); border-radius: 3px; background: var(--fg); }
+.sp-scale { display: flex; justify-content: space-between; }
+.sp-scale i { font-style: normal; }
+.sp-t, .sp-h, .sp-c { font-variant-numeric: tabular-nums; font-size: .9375rem; }
+.sp-c small { color: var(--fg-3); }
+.sp-plus { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bg-2); color: var(--fg-2); font-weight: 500; transition: transform .45s var(--ease); }
+.sp-item.open .sp-plus { transform: rotate(45deg); }
+.sp-row:hover .sp-plus { color: var(--fg); }
+.sp-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.sp-item.open .sp-detail { grid-template-rows: 1fr; }
+.sp-detail-in { overflow: hidden; padding: 0 24px 0 130px; }
+.sp-item.open .sp-detail-in { padding-bottom: 20px; }
+.sp-note { font-size: 1rem; color: var(--fg); }
+.sp-src { margin-top: 6px; font-size: .8125rem; color: var(--fg-3); }
+.sp-mini { display: none; }
+.sp-foot { margin-top: 16px; }
+@media (max-width: 980px) {
+  .species-head { grid-template-columns: 1fr; }
+  .sp-row { grid-template-columns: 40px 1fr auto 24px; padding: 14px 18px; }
+  .sp-code, .sp-bar, .sp-h, .sp-c, .sp-th { display: none; }
+  .sp-detail-in { padding-left: 72px; padding-right: 18px; }
+  .sp-mini { display: grid; grid-template-columns: repeat(4, auto); gap: 6px 16px; margin-top: 10px; font-size: .8125rem; color: var(--fg-2); }
+  .sp-mini dt { color: var(--fg-3); }
+}
+
+/* ---------- Sensors ---------- */
+.sensors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: clamp(40px, 6vw, 64px); }
+.sensor { display: flex; flex-direction: column; padding: 26px 24px 28px; }
+.sensor-n { font-family: var(--mono); font-size: .8125rem; color: var(--fg-3); letter-spacing: 0; }
+.sensor h3 { margin-top: 36px; }
+.sensor .t-small { margin-top: 10px; }
+.spec { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .8125rem; line-height: 1.45; color: var(--fg-3); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.facts > div { padding: 24px; border-radius: var(--r-md); background: var(--card); }
+.facts dt { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.facts dt small { font-size: .5em; letter-spacing: 0; color: var(--fg-3); }
+.facts dd { margin-top: 10px; font-size: .9375rem; color: var(--fg-2); }
+@media (max-width: 980px) { .sensors, .facts { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Principles ---------- */
+.pr-track { display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 12px; margin-top: clamp(40px, 6vw, 64px); }
+.pr-card { display: flex; flex-direction: column; min-height: 340px; padding: 30px 28px; }
+.pr-meta { display: flex; justify-content: space-between; gap: 12px; font-size: .8125rem; font-weight: 600; color: var(--fg-3); }
+.pr-card blockquote { margin-top: 36px; font-size: 1.1875rem; line-height: 1.42; letter-spacing: -.015em; color: var(--fg-2); }
+.pr-card blockquote em { font-style: normal; font-weight: 600; color: var(--fg); }
+.pr-src { margin-top: auto; padding-top: 24px; font-family: var(--mono); font-size: .75rem; letter-spacing: 0; color: var(--fg-3); }
+
+/* ---------- Close & waitlist ---------- */
+.close { text-align: center; }
+.close-lines p { font-size: clamp(2.5rem, 1.4rem + 5vw, 5.5rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 700; color: var(--fg-3); }
+.close-lines p:last-child { color: var(--fg); }
+.close .t-lead { margin: 30px auto 0; max-width: 32em; }
+.close .actions { justify-content: center; margin-top: 32px; }
+.wl { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; margin-top: clamp(72px, 10vw, 128px); padding: clamp(28px, 5vw, 56px); text-align: left; }
+.wl h2 { margin-top: 12px; }
+.wl .t-body { margin-top: 16px; }
+.wl-form { position: relative; }
+.wl-field { display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); transition: box-shadow .2s; }
+.wl-field:focus-within { box-shadow: inset 0 0 0 2px var(--link); }
+.wl-field input { flex: 1; min-width: 0; padding: 0 16px; border: 0; background: transparent; font-size: 1.0625rem; outline: none; }
+.wl-field input::placeholder { color: var(--fg-3); }
+.wl-field .btn { min-height: 44px; }
+.wl-hp { position: absolute; left: -9999px; }
+.wl-note { margin-top: 12px; padding: 0 8px; }
+.wl-status { margin-top: 8px; padding: 0 8px; font-size: .9375rem; font-weight: 500; min-height: 1.4em; }
+.wl-status:empty { display: none; }
+.wl-form[data-state="error"] .wl-status { color: var(--flag); }
+.wl-form[data-state="done"] .wl-status { color: var(--nominal); }
+.wl-reset { margin: 4px 8px 0; padding: 0; border: 0; background: none; color: var(--link); font-size: .875rem; cursor: pointer; }
+.wl-sink { display: none; }
+.wl-joined .wl-field { opacity: .5; pointer-events: none; }
+@media (max-width: 820px) { .wl { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .wl-field { flex-direction: column; border-radius: 22px; } .wl-field input { min-height: 44px; } }
+
+/* ---------- Footer ---------- */
+.foot { padding: 40px 0 28px; background: var(--bg-2); font-size: .8125rem; line-height: 1.5; color: var(--fg-2); letter-spacing: 0; }
+.foot-top { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.foot-grid { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 28px; padding: 24px 0; }
+.foot h3 { font-size: .8125rem; font-weight: 600; color: var(--fg); margin-bottom: 10px; letter-spacing: 0; }
+.foot li + li { margin-top: 8px; }
+.foot a { color: var(--fg-2); text-decoration: none; }
+.foot a:hover { color: var(--fg); text-decoration: underline; }
+.foot-grid p + p { margin-top: 8px; }
+.foot-lock { display: inline-flex; align-items: center; gap: 6px; }
+.foot-lock svg { width: 10px; height: 12px; }
+.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--fg-3); }
+.foot-mini { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Phones: keep the page short ----------
+   The deep detail (instruments, species table, sensors) lives in the app;
+   on a phone the page tells the story and gets out of the way. */
+@media (max-width: 640px) {
+  .sec { padding: 72px 0; }
+  .phone-hide { display: none !important; }
+}
+
+/* ---------- Sub pages (sponsors, field test) ---------- */
+.page-hero { padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 72px); }
+.page-hero h1 { margin-top: 14px; max-width: 15ch; }
+.page-hero .t-lead { margin-top: 22px; max-width: 32em; }
+.page-hero .t-body { margin-top: 16px; max-width: 36em; }
+.page-hero .actions { margin-top: 32px; }
+.sub-sec { padding: clamp(64px, 9vw, 120px) 0; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(32px, 5vw, 56px); }
+.cards3 > li { padding: 28px 26px 30px; }
+.cards3 .k { font-size: .875rem; font-weight: 600; color: var(--fg-3); }
+.cards3 h3 { margin-top: 28px; }
+.cards3 .t-small { margin-top: 10px; }
+.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.ticks { display: grid; gap: 16px; }
+.ticks li { position: relative; padding-left: 32px; font-size: 1.1875rem; line-height: 1.4; letter-spacing: -.015em; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .18em; width: 20px; height: 20px; border-radius: 50%; background: var(--nominal); }
+.ticks li::after { content: ""; position: absolute; left: 6px; top: calc(.18em + 6px); width: 8px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+.sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(32px, 5vw, 56px); }
+.sp-slot, .sp-logo { display: grid; place-items: center; min-height: 150px; padding: 20px; border-radius: var(--r-md); color: var(--fg-3); font-size: .875rem; text-align: center; text-decoration: none; }
+.sp-slot { border: 1.5px dashed var(--line-2); }
+.sp-logo { background: var(--card); }
+.sp-slot-cta { border: 0; background: var(--fg); color: var(--bg); -webkit-tap-highlight-color: transparent; transition: transform .45s var(--ease), opacity .2s; }
+.sp-slot-cta:hover { opacity: .88; }
+.sp-slot-cta:active { transform: scale(.98); transition-duration: .1s; }
+.sp-slot-cta strong { display: block; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.015em; }
+.sp-slot-cta span span { display: block; margin-top: 4px; opacity: .7; }
+.sp-logo img { max-height: 64px; width: auto; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(32px, 5vw, 56px); counter-reset: step; }
+.steps li { padding: 26px; border-radius: var(--r-md); background: var(--card); counter-increment: step; font-size: 1.0625rem; line-height: 1.5; color: var(--fg-2); }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 22px; border-radius: 50%; background: var(--fg); color: var(--bg); font-weight: 600; font-size: .9375rem; }
+.steps b { color: var(--fg); font-weight: 600; }
+.steps a { color: var(--link); text-decoration: none; }
+.after-steps { margin-top: 32px; }
+@media (max-width: 820px) { .cards3, .split, .steps { grid-template-columns: 1fr; } .sp-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Field test */
+.ft-video { margin-top: clamp(32px, 5vw, 56px); border-radius: clamp(18px, 3vw, 28px); overflow: hidden; background: #000; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .45); }
+.ft-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.ft-cap { margin-top: 12px; }
+.ft-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(32px, 5vw, 56px); }
+.ft-num { padding: clamp(22px, 3vw, 34px); }
+.ft-num b { display: block; font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.ft-num b small { font-size: .42em; letter-spacing: -.01em; color: var(--fg-3); }
+.ft-num p { margin-top: 14px; font-size: 1rem; line-height: 1.45; color: var(--fg-2); max-width: 22em; }
+.ft-table { width: 100%; margin-top: 12px; border-collapse: separate; border-spacing: 0; border-radius: var(--r-lg); background: var(--card); overflow: hidden; font-size: 1rem; }
+.ft-table th, .ft-table td { padding: 14px 22px; text-align: left; }
+.ft-table td { border-top: 1px solid var(--line); }
+.ft-table th { font-size: .75rem; font-weight: 600; color: var(--fg-3); }
+.ft-table td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ft-bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--nominal); vertical-align: middle; }
+.ft-bar.miss { background: var(--line-2); margin: 0 12px 0 2px; }
+.ft-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: clamp(32px, 5vw, 56px); counter-reset: step; }
+.ft-steps li { display: flex; flex-direction: column; padding: 26px 24px; border-radius: var(--r-md); background: var(--card); counter-increment: step; }
+.ft-steps li::before { content: "0" counter(step); font-family: var(--mono); font-size: .8125rem; color: var(--fg-3); letter-spacing: 0; }
+.ft-steps h3 { margin-top: 28px; }
+.ft-steps p { margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--fg-2); }
+.ft-steps .who { margin-top: auto; padding-top: 16px; font-size: .8125rem; font-weight: 600; color: var(--nominal); }
+.ft-steps .who.open { color: var(--accent); }
+.ft-list { display: grid; gap: 16px; }
+.ft-list li { position: relative; padding-left: 22px; font-size: 1.0625rem; line-height: 1.5; color: var(--fg-2); }
+.ft-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--watch); }
+.ft-credits { margin-top: 28px; max-width: 70ch; }
+@media (max-width: 860px) { .ft-nums { grid-template-columns: 1fr; } .ft-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .ft-steps { grid-template-columns: 1fr; } .ft-table th:nth-child(3), .ft-table td:nth-child(3) { display: none; } .ft-table th, .ft-table td { padding: 12px 16px; } }
+
+/* Simple top bar for sub pages */
+.sub-links { display: flex; align-items: center; gap: 18px; }
+.sub-links .link { font-size: .875rem; }
+@media (max-width: 520px) { .sub-back { display: none; } }
+
+/* Reduced transparency and higher contrast: frostier, solid chrome */
+@media (prefers-reduced-transparency: reduce) {
+  .nav, .menu { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .shot-play { background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .nav, .menu { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 0 var(--fg); }
+  .card, .ctl, .checks > div, .facts > div, .steps li, .ft-steps li { box-shadow: inset 0 0 0 1px var(--line-2); }
+  .gray, .t-lead, .t-body, .t-small { color: var(--fg); }
+}
+</style>
+<script>/* Reveal effects only when the script runs; if it never loads, show everything. */document.documentElement.classList.add('js');setTimeout(function(){if(!window.__moozy)document.documentElement.classList.remove('js');},2500);</script>
+<script data-goatcounter="https://bsalsa02.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Privacy-friendly analytics (GoatCounter, no cookies). Tracks waitlist clicks and signups. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#waitlist"]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-waitlist-'+(a.className.split(' ')[0]||'link'),title:'Waitlist click',event:true});}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pilot]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-pilot-'+a.getAttribute('data-pilot'),title:'Pilot click',event:true});}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="sponsors.html"]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'click-sponsor-'+(a.className.split(' ')[0]||'link'),title:'Sponsor click',event:true});}});
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-form'&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'waitlist-signup',title:'Waitlist signup',event:true});}},true);
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="sp-cattle" viewBox="59 41 1385 947"><g transform="translate(0.000000,1022.000000) scale(0.100000,-0.100000)"><path d="M12274 9523 c-16 -48 -66 -148 -95 -189 -56 -81 -143 -158 -292 -257 -229 -152 -284 -232 -259 -378 6 -36 14 -73 18 -82 13 -34 -19 -16 -84 47 -201 192 -380 243 -585 166 -80 -30 -127 -78 -127 -131 0 -80 46 -137 205 -257 55 -41 110 -84 123 -95 l22 -21 -124 -37 c-153 -46 -190 -53 -386 -79 -575 -74 -745 -68 -1170 43 -330 86 -601 69 -925 -58 -163 -63 -227 -75 -403 -75 -166 1 -220 6 -772 84 -927 130 -980 131 -2105 45 -443 -34 -562 -40 -725 -36 -215 5 -226 7 -880 140 l-305 62 -240 0 c-268 -1 -410 -15 -840 -86 -477 -79 -675 -156 -845 -332 -61 -64 -115 -181 -155 -343 -124 -499 -159 -886 -116 -1259 11 -99 25 -256 31 -350 11 -198 12 -819 1 -1115 -11 -278 -26 -317 -186 -491 -114 -124 -166 -241 -185 -413 -13 -115 -3 -220 41 -440 16 -83 34 -199 40 -258 5 -59 14 -119 19 -134 l11 -27 45 44 c55 54 81 94 110 173 l23 61 0 -47 c1 -27 5 -48 10 -48 4 0 16 21 26 48 10 26 44 99 76 162 122 242 160 454 128 711 -9 76 -7 115 20 330 85 690 91 759 101 1342 5 286 11 521 14 524 6 6 12 -29 31 -187 9 -69 42 -291 75 -495 97 -608 94 -578 95 -895 0 -327 0 -326 -91 -535 -156 -358 -234 -548 -258 -623 -34 -107 -34 -205 -2 -372 40 -202 47 -330 36 -665 -7 -221 -20 -403 -50 -690 -22 -214 -40 -412 -40 -438 0 -58 16 -91 83 -171 66 -80 83 -120 101 -243 24 -160 74 -243 183 -300 102 -55 163 -68 308 -67 159 1 218 16 223 57 3 26 4 26 28 11 44 -30 134 6 134 53 0 68 -87 213 -215 358 -174 198 -202 264 -216 510 -15 289 -13 767 5 887 40 277 134 532 275 746 33 50 65 92 70 92 12 0 146 -263 200 -393 74 -179 128 -374 200 -719 34 -166 39 -203 50 -438 13 -243 18 -257 175 -419 67 -69 149 -163 184 -208 34 -45 75 -91 90 -102 46 -32 153 -43 388 -39 257 4 256 3 229 94 -41 143 -134 265 -308 404 -76 61 -144 145 -188 232 -85 168 -171 645 -189 1047 -10 221 -14 631 -6 631 11 0 152 -54 160 -61 4 -4 10 -55 11 -113 2 -61 9 -117 17 -133 11 -24 20 -28 64 -31 37 -2 54 1 64 13 8 9 18 66 25 130 10 97 15 119 35 140 32 34 83 42 141 22 26 -10 53 -17 61 -17 27 0 49 -37 72 -126 14 -51 31 -93 42 -101 26 -19 78 -16 104 5 21 17 23 25 20 113 -4 143 -3 152 22 172 13 10 64 44 113 76 155 101 242 207 291 355 15 45 28 82 29 84 2 2 76 -30 166 -71 309 -141 568 -235 844 -307 322 -84 548 -113 885 -113 354 -1 551 26 907 127 105 30 226 62 267 70 94 20 254 20 343 1 142 -30 292 -97 311 -140 33 -71 62 -297 62 -479 0 -116 4 -144 34 -260 53 -201 61 -276 60 -606 -1 -389 -17 -520 -93 -765 -85 -269 -86 -292 -22 -370 43 -53 75 -142 89 -251 12 -86 48 -163 105 -222 106 -110 247 -142 473 -108 89 13 134 28 134 45 0 5 17 8 38 8 45 -1 92 27 92 56 0 23 -113 220 -162 284 -18 23 -52 64 -75 93 -24 29 -49 74 -58 103 -21 69 -49 490 -48 712 0 138 6 208 22 300 31 173 44 207 110 278 121 130 146 208 207 642 32 228 39 253 49 170 18 -157 51 -338 95 -525 27 -113 55 -239 61 -280 17 -100 16 -627 0 -830 -24 -280 -21 -292 96 -408 57 -57 94 -105 137 -182 104 -184 132 -203 316 -208 128 -4 344 18 383 40 16 8 19 17 14 57 -3 25 -15 73 -28 106 -22 60 -47 88 -210 240 -109 102 -172 215 -203 367 -32 156 -46 587 -25 794 13 132 21 156 92 281 59 105 89 190 162 464 26 96 54 182 63 191 8 10 49 36 91 59 126 68 211 129 304 218 142 137 201 226 312 471 77 171 126 252 263 435 58 77 120 172 137 210 48 102 101 275 151 487 66 283 86 325 239 514 248 307 404 417 590 417 39 0 156 -1 260 -2 199 -2 233 2 480 54 186 39 286 35 520 -20 166 -38 250 -43 310 -16 64 28 77 41 137 129 27 40 68 85 90 100 61 41 128 103 144 134 22 42 44 162 51 270 5 78 3 106 -11 142 -21 56 -85 115 -168 157 -145 73 -206 126 -480 421 -189 203 -221 253 -290 448 -62 176 -132 278 -351 510 -81 85 -146 158 -144 161 1 3 29 29 62 56 72 59 126 135 157 218 29 78 31 249 5 308 -10 20 -19 37 -22 37 -3 0 -27 -44 -54 -97 -82 -165 -151 -242 -268 -302 -52 -26 -59 -26 -136 0 -83 28 -183 28 -262 0 -94 -34 -104 -36 -70 -10 64 48 143 137 167 189 57 122 60 248 8 359 -31 65 -37 71 -46 44z"/></g></symbol>
+<symbol id="sp-horse" viewBox="-31 -31 1597 925"><g transform="translate(0.000000,863.000000) scale(0.100000,-0.100000)"><path d="M9042 8617 c-6 -7 -20 -38 -32 -70 -12 -31 -25 -57 -29 -57 -4 0 -36 -25 -72 -56 -96 -83 -109 -89 -209 -84 -47 3 -191 4 -320 4 -280 -1 -428 -16 -855 -85 -170 -27 -381 -59 -470 -69 -88 -11 -243 -31 -345 -45 -250 -33 -583 -62 -885 -76 -404 -19 -1601 0 -2008 31 -227 18 -576 17 -692 -2 -55 -9 -174 -28 -265 -42 -91 -14 -208 -33 -260 -41 -176 -29 -449 -134 -680 -263 -229 -128 -315 -197 -683 -550 -248 -236 -387 -384 -416 -439 -6 -12 -11 -33 -11 -46 0 -15 -32 -68 -79 -133 -91 -124 -156 -241 -167 -299 -6 -37 -55 -138 -184 -385 -27 -52 -50 -108 -50 -125 0 -16 -25 -84 -56 -150 -79 -171 -114 -261 -114 -296 0 -25 5 -30 29 -35 l29 -6 -24 -71 c-13 -39 -24 -80 -24 -92 0 -43 47 -60 81 -29 15 13 14 5 -7 -63 -13 -43 -29 -105 -35 -138 -6 -33 -32 -112 -59 -175 -26 -63 -53 -134 -60 -157 -24 -79 11 -128 70 -98 16 9 30 11 30 5 0 -5 -18 -101 -39 -212 -22 -112 -43 -233 -47 -269 -6 -64 -6 -67 20 -84 35 -23 34 -39 -13 -253 -89 -399 -117 -590 -108 -730 5 -92 22 -122 65 -122 20 0 23 -4 19 -22 -19 -76 -28 -278 -25 -571 l3 -327 26 -23 c15 -12 29 -30 33 -40 3 -11 13 -147 21 -303 20 -384 42 -547 76 -565 27 -14 57 5 67 44 8 30 11 24 49 -93 43 -132 59 -154 94 -132 18 12 23 12 30 0 5 -7 9 -16 9 -20 0 -4 9 -12 20 -18 35 -19 58 -3 74 50 20 68 34 90 55 90 19 0 51 30 51 48 0 6 9 16 20 22 20 11 40 66 40 114 l0 29 21 -27 c24 -30 60 -34 85 -9 15 15 16 34 11 165 l-6 148 24 0 c15 0 31 10 41 25 14 22 15 44 9 165 l-7 141 26 -7 c36 -9 66 19 66 61 0 17 -14 114 -30 216 -20 121 -27 185 -20 187 24 8 38 57 30 102 -5 26 -4 54 2 69 6 18 6 51 -2 101 -7 41 -10 107 -8 145 3 61 6 71 26 80 38 17 46 63 32 204 -6 69 -13 199 -13 289 -2 160 -2 163 21 181 19 13 25 32 32 87 14 106 11 422 -5 584 -20 199 -20 190 14 190 50 0 56 19 56 175 0 126 2 145 19 164 17 18 18 31 12 108 -16 214 -18 377 -8 494 7 68 16 203 22 299 11 186 47 405 81 505 30 84 78 177 89 170 4 -3 18 -36 31 -73 31 -96 121 -295 284 -627 158 -325 189 -379 345 -601 l110 -156 0 -145 0 -145 -37 -72 c-64 -121 -190 -237 -421 -386 -107 -68 -205 -137 -218 -153 -55 -65 -56 -73 -65 -372 -25 -839 -24 -825 -80 -1151 -71 -421 -128 -691 -181 -854 -25 -79 -71 -171 -93 -190 -31 -26 -63 -95 -70 -151 -6 -47 -3 -65 20 -119 22 -52 29 -89 36 -190 9 -137 24 -199 75 -305 39 -82 161 -271 193 -300 36 -32 123 -27 186 10 123 71 180 168 237 398 23 94 45 151 107 275 79 158 187 430 211 531 9 38 11 90 6 170 -6 114 14 532 33 696 5 44 13 127 17 185 4 67 12 113 22 128 15 23 251 217 256 210 1 -2 46 -83 100 -180 140 -253 193 -398 309 -838 152 -574 177 -727 177 -1096 l0 -231 57 -59 c32 -32 81 -88 108 -124 39 -51 64 -72 114 -98 61 -30 65 -31 83 -15 17 15 23 15 71 2 36 -10 94 -13 187 -11 124 2 138 0 185 -22 38 -18 82 -27 180 -36 278 -27 573 12 650 85 19 18 35 42 35 54 0 61 -98 189 -266 347 -98 92 -186 190 -313 347 -97 120 -186 233 -199 250 -71 98 -199 371 -268 571 -80 235 -83 260 -95 794 l-9 473 40 237 c68 402 150 665 300 961 67 133 154 188 280 178 87 -8 311 -72 523 -152 227 -84 312 -108 503 -141 148 -26 178 -28 444 -28 279 0 290 0 535 37 138 21 327 53 420 72 325 64 867 115 1079 100 l106 -7 0 -26 c0 -15 -9 -67 -19 -117 -10 -49 -22 -133 -26 -185 -18 -263 -62 -408 -220 -730 -114 -231 -115 -236 -109 -288 5 -39 0 -75 -17 -142 l-23 -89 23 -32 c18 -24 22 -40 18 -70 -12 -93 -72 -236 -237 -569 l-177 -357 -8 -104 c-7 -116 5 -235 36 -334 23 -76 50 -112 91 -123 34 -8 36 -12 69 -85 14 -31 29 -49 45 -53 25 -7 30 -21 39 -129 10 -117 24 -163 55 -185 15 -11 42 -44 58 -73 17 -30 53 -78 80 -107 52 -57 38 -52 217 -90 63 -14 187 -5 370 25 189 32 243 51 273 95 20 30 23 43 17 85 -8 69 -66 189 -151 316 -71 105 -127 231 -160 359 -7 30 -21 135 -30 233 -17 177 -17 180 3 245 32 102 32 106 43 328 l9 207 100 196 c187 368 236 483 305 718 75 251 112 360 166 482 55 126 155 322 177 350 l20 24 38 -23 c50 -31 142 -107 232 -192 46 -42 101 -82 150 -107 88 -44 126 -80 172 -164 37 -65 60 -81 101 -72 24 5 34 1 56 -22 57 -61 148 -242 295 -586 54 -126 59 -145 58 -204 -2 -64 -1 -66 34 -97 44 -39 61 -73 127 -261 77 -221 108 -275 155 -275 14 0 31 -9 39 -23 19 -28 71 -231 81 -312 8 -66 28 -115 49 -115 21 0 45 -33 65 -92 10 -31 30 -73 44 -94 14 -22 51 -120 82 -219 70 -222 136 -362 205 -438 56 -62 79 -74 110 -57 17 9 27 6 60 -21 31 -25 45 -30 69 -26 20 4 33 2 38 -7 15 -25 81 -57 125 -60 34 -2 57 -13 110 -53 69 -53 179 -101 283 -124 37 -8 127 -14 235 -14 159 0 185 3 289 28 62 16 124 32 137 37 31 12 64 46 64 65 0 9 -86 105 -191 213 -105 108 -202 213 -214 232 -45 70 -317 318 -422 383 -47 30 -67 61 -221 354 -117 221 -253 457 -323 559 -27 39 -49 82 -49 96 0 38 -38 252 -61 343 -29 112 -120 339 -189 472 -82 156 -131 274 -185 448 -65 210 -118 420 -164 652 -22 109 -43 206 -47 216 -5 14 4 30 34 60 97 102 203 296 249 459 17 62 33 100 42 103 9 2 82 18 164 35 84 18 221 56 320 91 209 73 247 83 407 107 100 16 160 33 302 86 234 87 270 96 404 96 116 0 324 -30 373 -53 20 -10 31 -29 52 -92 58 -178 132 -301 248 -415 99 -98 182 -153 431 -290 208 -115 348 -198 430 -256 71 -50 140 -81 287 -130 75 -24 156 -57 181 -71 25 -15 93 -72 151 -127 129 -121 194 -164 302 -201 67 -22 108 -29 201 -33 112 -4 119 -3 161 21 41 24 47 25 108 15 144 -25 216 16 268 151 62 162 75 232 76 406 0 136 -3 164 -17 185 -10 14 -34 75 -54 135 -84 250 -152 369 -362 632 -172 216 -178 224 -305 468 -209 402 -238 453 -511 880 l-153 240 68 3 c55 2 72 7 93 27 28 26 33 54 15 84 -10 15 -8 22 10 40 38 38 24 99 -27 120 -26 11 -29 18 -30 54 0 23 -3 77 -7 120 -8 81 -24 107 -67 107 -10 0 -18 2 -18 4 0 3 14 40 32 83 35 87 49 180 28 193 -13 8 -117 -17 -184 -45 -21 -9 -39 -15 -41 -13 -1 2 -8 14 -14 26 -7 13 -29 31 -49 39 -20 8 -60 31 -88 49 -29 19 -74 42 -100 50 -27 9 -62 30 -78 46 l-29 30 -125 -3 -125 -4 -1 29 c-3 46 -30 59 -116 52 -41 -3 -90 -8 -107 -12 -29 -6 -34 -3 -42 20 -15 39 -49 41 -166 12 -129 -32 -143 -32 -156 -2 -19 41 -45 45 -159 26 -198 -33 -200 -33 -200 -6 0 12 -9 31 -20 41 -26 23 -101 16 -220 -20 -126 -39 -128 -39 -155 -21 -17 11 -25 26 -25 46 0 43 -29 56 -97 40 -42 -9 -61 -9 -83 0 -24 10 -38 9 -76 -4 -61 -21 -74 -20 -74 2 0 11 -9 27 -20 37 -19 17 -26 18 -67 7 -32 -9 -49 -10 -57 -2 -5 5 -33 10 -62 10 -35 0 -56 5 -65 16 -10 12 -25 15 -62 11 -37 -3 -53 0 -72 14 -14 12 -39 19 -64 19 -23 0 -53 7 -66 16 -17 11 -36 14 -57 10 -22 -4 -37 -1 -50 11 -11 10 -32 16 -49 15 -17 -1 -41 6 -59 20 -29 21 -31 21 -67 4 -34 -16 -37 -16 -46 -1 -5 9 -24 23 -43 31 -19 8 -34 18 -34 23 0 16 -36 22 -65 11 -20 -7 -31 -8 -39 0 -16 16 -51 12 -79 -10 l-26 -21 -21 21 c-11 11 -24 20 -29 20 -8 0 -37 -20 -101 -68 l-31 -24 22 46 c19 38 21 49 11 72 -16 34 -43 28 -123 -27 l-58 -39 15 36 c15 37 13 64 -5 64 -6 0 -26 -13 -44 -30 -19 -16 -37 -30 -40 -30 -2 0 -2 20 1 45 3 35 0 50 -13 65 -33 37 -75 25 -153 -42 -38 -32 -86 -37 -134 -12 -42 22 -70 11 -102 -36 -35 -52 -56 -53 -56 -1 0 67 -50 93 -96 50 l-22 -21 -7 30 c-9 44 -28 56 -79 49 -32 -5 -47 -2 -56 8 -21 25 -51 17 -92 -25 l-38 -41 0 79 c0 47 -5 83 -12 90 -16 16 -53 15 -66 -1z"/></g></symbol>
+<symbol id="sp-sheep" viewBox="14 31 1518 1155"><g transform="translate(0.000000,1215.000000) scale(0.100000,-0.100000)"><path d="M11823 11535 c-50 -36 -36 -147 37 -281 l38 -71 -97 -5 c-98 -5 -171 -27 -215 -66 -26 -23 -66 -111 -66 -144 0 -34 -8 -34 -55 -7 -46 27 -105 21 -177 -18 -79 -43 -117 -100 -142 -215 -5 -22 -16 -31 -59 -45 -38 -13 -69 -35 -115 -81 -50 -50 -74 -66 -121 -81 -75 -23 -113 -50 -153 -109 -39 -58 -56 -71 -88 -72 -14 0 -48 -11 -76 -24 -46 -21 -60 -35 -113 -105 l-17 -24 -66 27 c-147 58 -269 14 -333 -121 -9 -18 -20 -33 -26 -33 -5 0 -33 12 -62 26 -38 20 -67 27 -112 27 -70 0 -112 -17 -170 -74 -22 -21 -71 -52 -108 -69 l-69 -31 -59 21 c-70 24 -116 25 -183 5 -43 -13 -54 -13 -104 1 -67 20 -130 15 -205 -16 l-56 -23 -76 22 c-104 31 -171 18 -257 -51 -30 -24 -41 -21 -107 27 -54 39 -102 48 -183 34 -65 -12 -70 -11 -96 9 -58 46 -103 64 -181 68 -42 3 -111 15 -154 27 -69 18 -83 19 -130 8 -104 -24 -107 -24 -154 -1 -57 29 -130 30 -200 5 -51 -18 -52 -18 -108 3 -75 29 -137 28 -203 -3 -30 -14 -62 -25 -72 -25 -10 0 -42 11 -72 25 -63 29 -140 33 -196 9 -50 -21 -88 -20 -142 5 -54 25 -110 26 -174 5 -47 -16 -55 -16 -154 8 -45 10 -62 10 -128 -7 -73 -18 -77 -18 -145 -1 -92 24 -145 18 -218 -28 l-59 -36 -57 30 c-71 38 -142 40 -217 8 -56 -24 -49 -25 -258 38 -104 31 -153 33 -247 9 l-72 -19 -63 22 c-35 12 -81 22 -104 22 -38 0 -108 -29 -170 -69 -19 -13 -25 -12 -52 8 -89 63 -164 75 -255 40 -54 -21 -54 -21 -93 -1 -73 37 -144 52 -249 52 -114 0 -176 -15 -227 -54 -43 -32 -47 -32 -108 -1 -67 34 -124 41 -180 21 -59 -21 -89 -20 -141 4 -65 29 -147 27 -221 -7 -58 -26 -63 -26 -129 -15 -38 7 -82 12 -97 12 -44 -1 -114 -38 -158 -86 l-42 -44 -83 20 c-138 33 -171 28 -254 -36 -49 -38 -52 -39 -123 -36 -40 1 -91 -2 -113 -8 -46 -13 -117 -73 -144 -123 -17 -33 -21 -35 -84 -39 -117 -9 -191 -65 -232 -177 -22 -62 -25 -64 -94 -76 -21 -4 -51 -13 -66 -21 -42 -21 -101 -95 -119 -150 -18 -52 -27 -59 -113 -89 -27 -10 -63 -32 -82 -50 -31 -31 -42 -55 -76 -164 -11 -35 -23 -48 -59 -68 -93 -51 -132 -109 -145 -213 -3 -30 -16 -92 -27 -138 -20 -80 -20 -106 -2 -197 5 -28 1 -34 -47 -70 -115 -86 -123 -138 -72 -459 l15 -100 -28 -20 c-79 -56 -124 -136 -124 -218 0 -21 11 -71 25 -110 33 -94 32 -154 -2 -225 -34 -73 -35 -150 -3 -213 26 -52 198 -222 252 -251 56 -29 115 -34 187 -15 34 9 69 16 76 16 18 0 45 -89 45 -147 0 -24 -7 -60 -15 -80 -24 -58 -19 -118 16 -187 27 -53 31 -72 33 -146 1 -93 16 -136 65 -186 44 -45 50 -63 44 -137 -5 -61 -3 -73 26 -131 36 -74 37 -81 12 -138 -32 -75 -35 -118 -12 -186 27 -80 27 -85 -13 -138 -75 -98 -82 -173 -25 -278 16 -31 29 -61 29 -67 0 -7 -18 -32 -41 -56 -80 -87 -104 -197 -60 -279 25 -47 35 -60 83 -101 l37 -31 -51 -43 c-95 -80 -120 -180 -73 -294 14 -33 25 -70 25 -82 0 -12 -19 -43 -41 -70 -23 -26 -48 -62 -55 -80 -18 -43 -18 -140 1 -193 13 -38 13 -52 1 -111 -9 -46 -11 -82 -5 -113 12 -64 121 -275 172 -333 23 -26 48 -55 54 -63 10 -14 82 -250 185 -610 32 -115 32 -115 30 -315 -4 -271 15 -375 159 -898 l50 -182 -7 -121 c-5 -98 -3 -131 10 -179 30 -100 75 -191 104 -206 20 -11 78 -13 271 -11 142 1 260 7 279 13 72 24 62 83 -55 339 -116 254 -120 262 -170 322 -88 107 -130 226 -140 398 -8 147 40 1087 58 1137 5 15 24 26 62 37 76 22 128 63 163 130 16 31 32 56 36 56 3 0 16 -16 28 -35 31 -50 73 -82 136 -102 31 -10 62 -27 69 -38 7 -11 48 -146 90 -300 145 -529 216 -766 266 -893 89 -223 104 -316 73 -454 -23 -101 -15 -229 21 -335 44 -132 32 -127 318 -131 263 -4 303 2 336 45 28 34 26 62 -10 206 -57 227 -122 362 -234 487 -113 126 -129 177 -150 455 -8 110 -26 332 -40 493 -14 161 -25 335 -25 386 l0 94 50 37 c64 47 96 88 111 146 12 46 8 76 -27 196 -5 18 -2 23 13 23 11 0 48 14 81 31 70 35 111 85 134 164 15 48 15 49 69 60 110 23 162 69 199 177 24 67 29 75 70 96 48 25 104 74 123 107 6 11 18 49 27 84 16 63 18 66 75 100 32 20 74 56 93 81 25 32 42 45 58 44 153 -4 141 -1 189 -49 56 -58 98 -75 183 -75 61 0 77 -5 138 -37 65 -35 74 -37 144 -35 128 6 163 5 226 -3 71 -9 135 8 191 51 l34 26 38 -35 c51 -46 99 -61 175 -54 70 6 108 -6 167 -56 86 -74 212 -74 306 1 l38 30 35 -30 c83 -70 178 -94 260 -63 76 28 86 28 132 1 84 -49 191 -44 277 14 l43 28 42 -28 c108 -71 219 -64 322 23 l31 26 49 -35 c102 -74 166 -80 278 -28 l60 27 48 -27 c93 -52 214 -41 293 27 l39 34 76 -41 c68 -37 82 -41 145 -41 61 0 78 5 132 35 53 29 65 33 80 23 68 -47 70 -48 267 -45 177 1 191 3 243 27 l54 24 52 -27 c44 -22 64 -27 128 -26 l75 0 -13 -50 c-11 -41 -11 -73 -3 -161 19 -190 38 -230 143 -307 34 -26 79 -64 99 -85 32 -33 38 -47 47 -111 8 -59 17 -84 48 -129 59 -87 113 -143 169 -179 29 -19 55 -42 58 -51 3 -10 28 -144 56 -298 49 -268 100 -524 190 -960 46 -221 47 -262 15 -435 -12 -66 -15 -119 -11 -172 7 -95 43 -253 61 -272 18 -17 139 -25 415 -29 183 -2 209 0 243 17 21 10 43 28 49 39 23 44 6 145 -49 280 -38 93 -85 167 -189 290 -134 159 -139 175 -137 402 2 234 31 863 48 1035 l13 134 43 39 c56 49 97 67 154 67 53 0 78 -20 95 -77 35 -124 279 -1027 316 -1173 58 -224 66 -337 35 -484 -25 -116 -27 -216 -6 -304 18 -76 38 -117 61 -126 10 -4 142 -12 293 -18 243 -9 280 -9 313 5 43 18 58 57 58 152 0 115 -38 226 -180 524 -43 91 -94 209 -113 261 -93 250 -147 520 -146 730 0 140 23 420 36 445 16 29 62 69 109 95 74 40 101 121 106 325 2 78 -2 111 -16 151 -18 49 -18 54 -2 115 10 35 28 84 41 109 72 138 75 145 75 200 0 38 -8 72 -26 109 -25 54 -25 55 -6 80 36 50 54 95 62 157 4 35 21 89 36 121 26 52 29 68 29 158 0 72 5 108 16 130 9 17 26 62 37 101 12 39 31 83 42 97 50 63 62 140 35 217 -8 23 -15 44 -15 45 0 2 22 11 49 20 67 22 129 78 157 141 23 52 29 57 94 69 86 17 141 70 185 180 14 34 31 56 53 70 108 64 152 135 152 240 0 66 0 67 50 119 59 62 89 125 90 184 0 33 12 66 49 135 54 101 111 259 111 309 0 18 -5 57 -12 89 -17 83 8 172 69 242 66 77 77 103 77 177 -1 46 -8 82 -26 124 l-25 59 22 71 c75 234 78 245 71 325 -4 50 -1 102 8 152 8 41 20 124 26 185 6 60 20 140 32 177 25 83 21 155 -11 217 -12 23 -21 43 -19 45 2 1 23 16 48 32 61 42 91 75 120 136 22 46 32 56 88 82 101 49 149 108 167 207 4 21 12 42 19 47 20 16 351 61 453 61 54 0 168 -7 253 -16 168 -17 301 -13 397 12 215 56 353 243 353 479 0 107 -19 178 -85 310 -75 151 -126 215 -379 475 -330 339 -381 399 -396 462 -27 116 -80 174 -182 203 -44 12 -74 29 -107 60 -54 49 -91 70 -146 81 -26 5 -55 22 -85 50 -65 61 -103 74 -208 73 -118 -1 -243 25 -312 64 -52 30 -61 32 -157 32 -97 0 -103 1 -130 27 -55 53 -139 71 -214 47 -19 -7 -61 -32 -93 -57 -44 -34 -61 -42 -64 -32 -3 8 -28 38 -57 66 -41 40 -67 56 -121 74 -38 12 -130 46 -205 76 -152 60 -231 75 -266 49z m-9549 -8314 c-15 -33 -31 -61 -35 -61 -5 0 -9 16 -9 36 0 26 8 43 30 66 17 17 33 28 36 26 2 -3 -7 -33 -22 -67z"/></g></symbol>
+<symbol id="sp-goat" viewBox="-31 -31 1591 1597"><g transform="translate(1529,0) scale(-1,1)"><g transform="translate(0.000000,1536.000000) scale(0.100000,-0.100000)"><path d="M3740 15349 c-218 -27 -433 -88 -667 -190 -90 -40 -92 -40 -135 -26 -133 45 -364 49 -508 8 -390 -111 -734 -482 -1001 -1076 -37 -82 -73 -153 -81 -157 -7 -3 -52 -24 -100 -46 -53 -25 -102 -56 -128 -82 l-41 -41 -67 22 c-90 29 -239 99 -299 140 -93 63 -135 105 -275 272 -147 175 -208 227 -263 227 -59 0 -73 -50 -50 -165 34 -164 128 -370 258 -569 66 -101 108 -149 247 -286 91 -91 172 -173 179 -182 11 -14 5 -27 -40 -85 -70 -91 -86 -132 -110 -271 -28 -160 -27 -215 2 -282 22 -49 24 -69 24 -195 0 -174 4 -165 -191 -425 -206 -276 -262 -359 -336 -495 -74 -136 -103 -208 -113 -280 -4 -28 -16 -77 -27 -110 -24 -72 -20 -170 10 -237 23 -52 88 -113 131 -123 36 -8 35 -5 16 -41 -53 -102 45 -253 219 -339 100 -50 185 -63 279 -45 39 8 97 14 129 15 73 0 128 -36 172 -115 30 -53 31 -59 30 -175 0 -115 -2 -125 -43 -240 -23 -66 -60 -156 -82 -200 l-39 -80 104 106 c116 117 172 196 206 291 38 103 43 95 37 -57 l-5 -139 30 64 c66 145 122 299 149 408 31 125 47 154 74 132 25 -21 45 -65 46 -102 1 -31 2 -29 16 17 71 245 111 329 176 374 126 86 363 111 490 51 136 -64 498 -491 720 -851 80 -130 130 -228 197 -389 69 -167 214 -450 297 -582 132 -210 196 -291 343 -438 195 -194 272 -322 330 -548 35 -141 41 -181 50 -367 9 -198 35 -340 97 -545 89 -295 198 -542 345 -780 279 -452 587 -780 865 -922 l83 -41 30 -80 c55 -143 190 -549 234 -702 98 -338 122 -487 130 -810 10 -372 46 -647 111 -840 63 -190 92 -393 102 -715 8 -264 -7 -428 -53 -609 -66 -260 -61 -250 -202 -391 -146 -146 -210 -228 -257 -326 -55 -115 -55 -118 1 -169 168 -155 421 -181 713 -74 l57 20 -4 117 c-6 158 12 232 69 286 37 35 44 38 79 32 21 -3 45 -8 52 -11 27 -10 67 34 85 93 28 88 25 361 -5 507 -37 185 -77 694 -70 889 l3 89 38 -104 c49 -130 69 -211 96 -369 56 -342 67 -639 32 -931 -37 -319 -49 -349 -214 -527 -114 -123 -161 -198 -197 -321 -12 -40 -24 -80 -27 -87 -4 -10 18 -25 68 -48 251 -116 528 -95 759 57 l65 42 -3 100 c-3 121 3 135 83 189 67 46 105 102 105 156 0 19 -9 68 -20 108 -39 148 -104 645 -131 999 -6 84 -9 244 -6 355 l4 203 62 245 c106 418 111 446 121 710 11 271 40 443 111 648 22 64 44 133 50 152 5 19 14 166 19 325 14 451 25 603 44 623 3 2 35 -14 73 -36 386 -225 880 -400 1303 -462 426 -62 1195 -49 1755 31 483 68 791 159 1021 300 37 22 67 39 68 37 2 -2 22 -59 46 -128 23 -69 76 -209 116 -311 41 -103 81 -215 90 -250 25 -99 30 -422 9 -639 -63 -671 -171 -1187 -297 -1420 -93 -171 -146 -234 -324 -386 -186 -158 -241 -231 -259 -341 l-7 -43 112 0 111 0 -33 -60 c-39 -72 -40 -70 76 -96 123 -29 337 -27 433 4 65 20 75 27 92 61 28 54 95 252 115 341 26 111 47 173 64 193 14 15 26 17 77 12 61 -7 61 -7 93 29 54 62 66 100 64 206 -1 52 3 136 9 185 23 199 127 667 204 919 35 117 49 146 202 447 93 181 123 278 123 396 0 87 -12 132 -79 296 -22 54 -45 124 -51 155 -17 94 -11 437 15 847 14 215 25 438 25 497 l0 106 31 11 c46 16 141 13 196 -5 71 -24 150 -81 200 -143 103 -130 376 -759 575 -1326 94 -268 116 -359 153 -625 38 -266 62 -393 100 -521 54 -180 83 -448 92 -849 6 -312 -7 -571 -33 -626 -9 -18 -53 -75 -97 -126 -172 -196 -221 -290 -252 -480 l-6 -38 97 0 c87 0 96 -2 89 -17 -11 -31 -27 -114 -22 -119 3 -3 47 -12 98 -21 66 -10 136 -14 234 -10 134 4 145 6 270 49 l130 45 5 151 5 151 42 30 c45 33 77 84 88 142 4 22 -3 83 -19 165 -98 505 -159 1077 -160 1489 l-1 280 38 220 c44 256 55 377 38 455 -7 30 -34 102 -60 160 -81 177 -137 370 -185 648 -63 355 -74 610 -38 877 45 336 82 842 82 1119 0 284 47 476 281 1153 66 192 134 397 150 457 17 61 48 157 71 215 22 58 56 147 75 196 56 142 80 258 102 477 32 310 40 441 47 708 12 451 -26 746 -119 925 -42 81 -279 318 -356 357 -30 15 -56 26 -58 24 -2 -1 17 -74 42 -162 71 -246 105 -426 112 -591 9 -214 -16 -338 -157 -793 -44 -140 -87 -289 -96 -330 -13 -55 -25 -82 -46 -104 -27 -26 -33 -28 -87 -24 -79 6 -155 52 -235 143 -111 127 -299 306 -476 454 -227 190 -355 282 -515 371 -128 71 -170 99 -330 214 -157 114 -210 128 -470 127 -264 0 -471 -34 -657 -107 -147 -57 -331 -91 -723 -133 -422 -46 -873 -75 -1420 -92 -693 -22 -899 3 -1790 217 -1149 277 -1213 288 -1715 289 -319 0 -426 -9 -580 -46 -90 -22 -209 -73 -249 -106 l-25 -20 -165 132 c-190 151 -404 309 -530 392 -47 31 -135 89 -196 129 -340 224 -801 727 -963 1049 -71 143 -96 263 -112 550 -11 190 -15 214 -37 258 -11 23 -12 35 -3 60 66 190 -3 507 -175 794 -30 51 -55 98 -55 105 0 17 131 191 193 257 l47 50 68 -20 c37 -12 124 -45 193 -75 178 -76 205 -71 130 24 -34 43 -111 116 -205 194 l-29 25 93 62 c164 110 323 178 500 217 66 15 125 19 265 18 208 0 296 -15 507 -88 69 -24 132 -40 138 -36 23 14 -1 50 -73 111 -213 180 -459 298 -714 345 -105 19 -369 26 -473 13z m2860 -11189 c33 -184 46 -421 32 -586 -14 -170 -31 -273 -43 -252 -22 39 -34 208 -33 478 0 254 10 488 19 478 2 -2 13 -55 25 -118z"/></g></g></symbol>
+<symbol id="sp-pig" viewBox="32 21 1478 840"><g transform="translate(1536,0) scale(-1,1)"><g transform="translate(0.000000,920.000000) scale(0.100000,-0.100000)"><path d="M7360 8699 c-762 -40 -1377 -155 -2037 -380 -229 -78 -1192 -431 -1398 -512 -153 -60 -406 -184 -669 -326 -103 -56 -200 -107 -215 -112 -40 -16 -143 -12 -281 10 -123 19 -332 44 -480 56 -178 15 -351 38 -425 56 -97 25 -242 92 -309 144 -67 51 -82 42 -80 -51 2 -84 32 -173 115 -338 33 -65 59 -122 57 -127 -2 -5 -116 29 -253 76 -239 81 -323 101 -312 73 3 -7 26 -67 52 -133 59 -151 186 -415 260 -540 82 -141 193 -282 296 -379 50 -47 95 -86 100 -86 4 0 13 -15 19 -34 22 -69 -58 -323 -185 -581 -41 -85 -93 -174 -119 -205 -106 -127 -320 -287 -520 -387 -198 -99 -282 -121 -364 -92 -22 7 -36 7 -51 -1 -27 -14 -27 -52 -1 -162 24 -102 40 -273 40 -436 0 -68 5 -132 10 -143 7 -12 26 -21 51 -25 23 -4 68 -25 102 -49 140 -96 242 -132 540 -194 199 -41 229 -51 302 -101 179 -122 622 -260 1075 -334 296 -48 421 -57 755 -55 228 2 316 0 332 -9 36 -20 47 -83 88 -492 14 -140 35 -331 45 -425 26 -225 25 -315 -5 -479 -32 -171 -65 -275 -111 -351 -20 -33 -52 -84 -70 -113 -55 -90 -134 -331 -121 -367 7 -16 24 -17 245 -13 153 3 248 9 267 17 51 21 84 62 116 145 42 110 69 160 124 235 80 108 80 107 76 352 -3 274 13 362 101 558 l30 66 24 -45 c39 -74 53 -134 69 -295 8 -83 22 -196 30 -251 37 -244 11 -360 -135 -620 -43 -77 -83 -213 -78 -266 l3 -33 113 3 c152 3 388 34 436 57 62 30 73 55 105 245 7 40 27 95 52 144 52 99 57 152 34 316 -11 76 -15 149 -12 189 10 107 186 968 218 1066 66 200 104 241 214 231 33 -3 107 -17 165 -31 170 -42 705 -115 1210 -165 914 -91 1569 -111 1960 -61 641 83 1109 187 1675 371 279 91 279 91 304 73 12 -8 39 -49 60 -91 58 -116 320 -821 352 -948 40 -159 54 -334 40 -483 -16 -177 -35 -225 -154 -403 -116 -172 -220 -359 -215 -385 3 -15 19 -19 113 -24 179 -10 378 -10 436 1 84 16 99 37 149 210 20 67 28 80 85 135 34 33 68 71 75 84 7 14 41 167 76 340 34 174 79 370 100 436 87 284 95 320 101 415 3 70 1 108 -11 145 -8 27 -14 50 -13 52 2 1 92 -48 201 -110 271 -153 339 -222 371 -373 17 -84 49 -725 42 -849 -6 -110 -26 -178 -71 -242 -194 -273 -253 -380 -227 -406 8 -8 92 -15 250 -20 265 -9 297 -4 327 50 8 15 47 86 85 157 43 80 90 151 124 187 33 37 56 72 60 92 4 17 2 102 -4 188 -12 181 -3 292 33 401 13 40 56 166 95 279 39 114 78 240 87 280 25 116 20 241 -15 414 -56 280 -59 432 -10 578 25 76 55 130 153 277 140 209 326 621 416 920 54 182 100 389 159 730 73 418 74 430 68 634 -7 234 -46 442 -127 680 -16 50 -30 99 -30 110 0 12 37 65 82 119 l81 99 46 -7 c63 -8 125 13 202 68 136 97 194 173 218 285 14 66 15 196 1 187 -5 -3 -26 -38 -47 -78 -38 -72 -104 -160 -152 -204 -41 -37 -109 -75 -127 -71 -15 3 -13 7 8 33 85 101 112 279 59 383 -61 119 -209 184 -336 147 -72 -21 -153 -94 -192 -174 -25 -49 -28 -68 -28 -151 0 -83 4 -102 28 -155 15 -33 46 -84 69 -114 39 -52 40 -55 22 -68 -49 -37 -52 -36 -86 13 -189 274 -517 579 -839 782 -356 225 -792 403 -1349 553 -347 93 -679 151 -1061 185 -300 26 -2951 44 -3359 23z m6911 -1082 c56 -37 65 -63 45 -129 -10 -34 -28 -69 -47 -87 -41 -41 -113 -44 -156 -7 -24 21 -28 31 -27 74 2 54 23 102 62 145 32 34 76 36 123 4z"/></g></g></symbol>
+<symbol id="sp-chicken" viewBox="-31 -30 1453 1597"><g transform="translate(1391,0) scale(-1,1)"><g transform="translate(0.000000,1536.000000) scale(0.100000,-0.100000)"><path d="M1227 15339 c-26 -15 -53 -75 -77 -170 -12 -46 -43 -152 -70 -234 -27 -83 -52 -170 -56 -193 -4 -23 -10 -42 -15 -42 -17 0 -94 115 -158 235 -132 247 -194 334 -272 379 l-32 19 6 -94 c4 -62 23 -161 56 -289 49 -196 67 -310 48 -310 -6 0 -60 49 -121 108 -93 90 -220 192 -240 192 -3 0 -10 -17 -16 -38 -14 -52 6 -115 63 -201 24 -37 52 -81 61 -99 15 -28 15 -32 1 -32 -9 0 -47 16 -85 35 -38 19 -87 37 -109 41 -37 6 -40 5 -47 -20 -6 -26 -4 -51 12 -123 6 -29 4 -33 -15 -33 -12 0 -33 -11 -47 -26 -31 -30 -28 -61 12 -147 l24 -54 -32 -129 c-28 -112 -32 -147 -33 -259 0 -71 3 -142 8 -158 12 -44 72 -102 168 -163 49 -30 89 -59 88 -62 0 -4 -30 -21 -67 -39 -87 -42 -169 -115 -232 -209 -66 -100 -66 -114 3 -114 28 0 117 7 197 15 189 19 240 19 240 1 0 -50 -48 -157 -120 -265 -102 -155 -128 -207 -146 -295 -19 -88 -11 -171 22 -245 29 -64 67 -112 184 -236 48 -49 128 -138 179 -198 188 -220 282 -280 456 -292 39 -2 69 -8 68 -12 -1 -4 -24 -66 -51 -138 -173 -456 -322 -1077 -363 -1511 -14 -155 -7 -520 16 -719 31 -282 56 -459 81 -573 37 -169 36 -245 -4 -362 -79 -234 -83 -453 -11 -735 65 -255 207 -531 441 -858 179 -250 912 -1205 1085 -1413 331 -397 782 -758 1320 -1053 122 -68 126 -71 207 -172 223 -278 517 -513 1079 -859 121 -74 223 -142 227 -151 13 -24 30 -174 30 -264 -1 -228 -83 -568 -229 -946 -91 -237 -284 -687 -345 -806 -119 -231 -254 -405 -341 -439 -40 -15 -48 -15 -92 0 -26 8 -95 23 -153 32 -58 8 -138 29 -178 45 -84 33 -90 34 -127 15 -25 -13 -33 -13 -67 1 -80 32 -217 -23 -218 -89 0 -15 3 -15 40 -1 34 14 50 14 98 5 31 -7 106 -21 167 -33 117 -22 159 -38 174 -68 9 -17 4 -19 -72 -24 -45 -3 -134 -19 -198 -36 -64 -17 -158 -35 -210 -41 -110 -12 -126 -16 -158 -41 -17 -14 -33 -17 -60 -13 -45 7 -94 -12 -145 -56 -41 -37 -56 -60 -67 -107 -10 -47 13 -44 81 12 60 49 66 51 95 31 40 -27 79 -28 163 -1 69 22 98 25 190 24 116 -2 133 3 190 52 40 35 94 38 151 9 37 -18 81 -63 81 -81 0 -5 -11 -9 -24 -9 -78 0 -143 -61 -181 -170 l-14 -39 38 38 c60 60 186 91 244 60 19 -11 26 -6 72 44 27 30 60 60 71 66 13 6 54 8 107 4 l86 -6 55 56 c57 57 65 61 177 76 37 5 79 17 94 27 25 16 26 20 18 68 -11 71 -10 140 2 145 12 4 64 -142 65 -180 0 -19 6 -28 22 -32 29 -8 146 8 238 33 41 11 79 20 84 20 5 0 6 -22 2 -49 l-6 -49 129 33 c161 42 250 77 322 127 53 37 107 99 123 142 5 15 13 8 45 -40 59 -93 111 -116 165 -73 26 20 26 20 53 1 16 -11 43 -27 61 -36 l33 -17 -12 23 c-15 29 -84 117 -192 247 -128 153 -197 298 -197 415 0 102 0 101 95 114 93 12 152 38 185 79 l22 28 -99 6 c-110 6 -125 11 -147 44 -33 51 -34 45 138 825 57 261 115 527 127 590 l22 115 71 34 c99 47 191 143 281 294 68 114 71 117 105 117 49 0 95 31 122 82 20 37 23 57 22 148 0 58 -6 117 -12 132 -6 16 -7 30 -2 33 5 3 44 10 87 15 98 13 140 26 153 50 15 27 12 99 -5 156 -24 78 -23 80 50 100 61 16 68 16 100 1 20 -10 50 -40 74 -76 47 -69 54 -74 93 -73 91 2 98 135 18 354 l-29 78 29 15 c15 8 66 51 113 95 47 44 87 80 90 80 8 0 16 -59 32 -251 16 -192 31 -272 65 -338 22 -44 88 -103 110 -99 18 4 71 109 104 208 46 140 59 224 58 384 -1 174 1 181 85 255 39 34 75 81 108 139 28 48 57 87 65 87 20 0 73 -110 104 -218 48 -164 86 -536 86 -834 0 -51 4 -93 9 -93 22 0 100 71 146 133 52 69 51 69 69 13 4 -12 10 -16 16 -10 13 13 116 400 144 544 70 351 60 632 -27 850 -14 33 -22 60 -18 60 3 0 49 10 101 21 115 25 190 37 190 32 0 -2 -10 -32 -21 -66 -31 -90 -22 -179 41 -402 73 -260 78 -331 37 -520 -9 -38 -18 -85 -21 -103 -5 -31 -5 -32 17 -21 87 45 184 172 237 310 17 45 47 141 66 213 20 72 39 140 44 151 15 35 11 -231 -6 -342 -13 -92 -61 -297 -80 -348 -7 -16 -5 -16 25 0 47 24 103 86 139 154 18 32 59 141 92 241 33 99 64 188 70 198 8 12 10 -29 6 -158 -6 -173 -21 -311 -52 -463 -9 -43 -13 -81 -11 -84 10 -10 66 28 102 69 20 24 70 112 111 196 59 123 86 165 135 218 88 94 115 166 166 444 l18 95 95 47 c52 26 108 50 124 54 l29 7 -5 -154 c-3 -85 -3 -181 1 -214 l6 -60 107 240 c58 132 114 260 124 285 22 58 30 66 153 168 179 147 227 234 223 407 -1 75 3 115 17 160 12 38 22 105 25 181 5 85 14 146 30 202 14 44 30 115 36 158 7 44 18 94 26 112 7 18 54 72 103 120 72 70 91 96 101 132 18 68 7 183 -25 260 -36 85 -43 169 -20 245 9 32 45 120 81 196 95 203 98 224 99 544 0 240 -3 282 -23 380 -27 136 -27 182 -1 265 19 60 20 80 14 250 -5 146 -2 208 11 295 15 104 15 199 -1 255 -14 47 255 -332 402 -566 493 -789 782 -1560 908 -2425 14 -96 31 -236 37 -311 7 -76 15 -138 18 -138 11 0 79 189 105 287 50 199 59 280 59 558 0 295 -11 398 -74 715 -46 229 -112 475 -244 909 -53 172 -96 315 -96 318 0 17 40 -38 182 -250 235 -353 250 -371 488 -612 214 -217 265 -278 390 -465 107 -162 255 -352 321 -416 69 -65 152 -119 169 -109 24 15 8 100 -51 282 -379 1161 -1030 2197 -1945 3093 -448 438 -740 648 -1126 808 -451 188 -1094 281 -1731 252 -541 -25 -763 -80 -1092 -269 -569 -328 -1118 -804 -1338 -1161 -57 -94 -150 -287 -212 -445 -102 -258 -277 -825 -411 -1329 -16 -59 -34 -110 -39 -112 -6 -3 -146 43 -310 102 -702 250 -989 327 -1375 372 l-65 7 -2 105 c-25 1185 -268 2198 -769 3200 -285 568 -615 1041 -975 1397 -198 195 -344 302 -552 403 -135 66 -139 60 52 85 139 18 199 37 235 74 41 43 44 92 11 171 -28 68 -28 63 -9 232 l6 57 -65 64 c-57 56 -66 71 -78 121 -18 84 -26 90 -111 96 l-73 5 -3 113 c-1 61 -6 112 -11 112 -15 0 -95 -63 -144 -114 -27 -28 -83 -97 -124 -154 -42 -57 -78 -100 -82 -97 -3 4 -17 30 -31 58 -20 42 -30 52 -50 52 -25 0 -33 -9 -105 -126 -29 -47 -49 -51 -42 -8 22 123 66 518 61 549 -11 67 -65 99 -117 69z m4218 -13391 c-8 -162 -21 -291 -46 -468 -22 -157 -117 -691 -124 -698 -14 -14 -385 -156 -390 -150 -2 2 -13 35 -24 73 -26 84 -36 175 -27 239 7 42 11 49 44 63 179 78 346 173 330 188 -2 2 -38 -1 -81 -6 -86 -11 -140 -2 -145 24 -4 21 83 190 270 521 77 138 152 270 165 294 13 23 26 42 29 42 3 0 3 -55 -1 -122z"/></g></g></symbol>
+<symbol id="sp-dog" viewBox="-31 -31 1598 1006"><g transform="translate(1536,0) scale(-1,1)"><g transform="translate(0.000000,945.000000) scale(0.100000,-0.100000)"><path d="M2470 9436 c-68 -16 -170 -61 -625 -283 -618 -302 -709 -355 -833 -488 -124 -132 -153 -212 -191 -525 -12 -91 -26 -183 -33 -204 -30 -95 -440 -486 -626 -596 -121 -72 -162 -117 -162 -178 0 -16 14 -75 30 -131 68 -227 155 -351 295 -417 84 -40 296 -32 500 19 107 27 135 30 135 13 0 -19 -93 -103 -167 -151 -119 -78 -133 -99 -193 -297 -42 -138 -57 -228 -46 -272 13 -53 131 -59 227 -10 l52 26 101 -32 102 -32 174 62 c436 155 579 198 620 185 24 -8 40 -61 40 -136 0 -33 6 -63 15 -75 8 -10 15 -39 15 -63 0 -35 2 -41 14 -32 10 9 19 5 40 -15 14 -15 26 -34 26 -44 0 -9 26 -56 57 -105 l57 -87 40 46 41 45 78 -48 c43 -27 123 -68 178 -91 54 -23 110 -51 123 -61 17 -13 26 -15 34 -7 22 22 172 -39 218 -89 21 -23 27 -24 55 -14 27 9 35 8 51 -6 18 -16 20 -15 47 18 21 24 33 31 40 23 6 -5 20 -56 31 -112 10 -55 28 -131 39 -167 25 -80 28 -167 6 -185 -28 -23 -18 -40 24 -40 29 0 42 -6 54 -23 11 -17 31 -26 76 -34 79 -15 184 -67 221 -110 17 -18 30 -38 30 -44 0 -5 10 -13 23 -18 54 -21 172 -126 452 -402 165 -162 328 -315 363 -338 84 -57 130 -98 158 -143 15 -23 40 -44 67 -56 63 -28 112 -75 136 -133 25 -58 55 -248 70 -454 35 -451 44 -555 62 -700 26 -216 66 -442 95 -543 23 -80 24 -85 9 -150 -36 -152 -138 -447 -186 -532 -32 -57 -64 -70 -212 -86 -213 -23 -275 -50 -392 -168 -77 -77 -105 -133 -105 -210 0 -62 9 -87 47 -128 l25 -26 -27 -57 c-20 -39 -28 -73 -29 -113 -1 -55 0 -57 24 -54 42 6 89 5 235 -6 77 -6 385 -11 686 -12 l545 0 45 32 c82 59 101 83 154 193 28 61 79 147 113 192 33 45 72 100 86 122 19 30 32 40 48 38 17 -2 30 15 74 96 29 54 58 104 63 111 6 7 31 93 56 191 24 97 45 178 47 180 2 1 55 12 118 24 180 35 250 62 250 96 0 7 9 15 19 18 26 6 38 53 51 201 18 193 29 278 40 291 5 7 14 36 20 65 6 30 29 86 54 129 76 129 232 481 298 671 18 51 34 123 39 180 6 52 16 106 22 120 15 31 64 64 135 90 53 20 76 21 127 6 15 -5 25 2 40 27 29 46 213 139 286 143 33 2 60 10 73 22 12 11 53 33 91 51 39 18 106 53 150 78 166 96 189 104 309 114 180 15 260 28 380 63 157 47 189 51 220 31 28 -19 46 -13 46 16 0 44 128 106 345 169 61 17 145 42 187 56 91 28 115 22 144 -32 10 -19 24 -34 30 -34 6 0 37 22 68 50 74 64 84 70 175 86 111 19 185 17 313 -10 62 -14 145 -30 183 -36 87 -14 152 -43 230 -104 66 -52 103 -66 115 -45 21 33 173 -115 455 -446 208 -243 416 -455 635 -647 235 -206 282 -259 438 -488 99 -147 217 -286 304 -359 40 -34 130 -98 201 -143 242 -152 360 -249 523 -430 l116 -128 -4 -256 -3 -256 -28 -24 c-22 -19 -40 -24 -81 -24 -38 0 -65 -7 -97 -25 -24 -14 -72 -38 -105 -55 -96 -46 -151 -122 -140 -195 9 -54 69 -181 93 -193 10 -5 42 -12 72 -15 66 -8 76 -16 90 -73 29 -113 112 -232 179 -256 52 -18 717 -18 817 1 97 17 203 69 243 117 17 21 55 92 84 158 41 94 64 132 105 175 29 31 64 78 79 106 15 27 53 87 86 132 103 144 97 225 -30 421 -47 74 -128 259 -183 424 -47 141 -51 209 -16 246 19 21 22 33 20 100 -2 84 -22 161 -77 292 -45 107 -49 194 -12 316 33 111 38 171 26 313 -5 68 -8 126 -6 128 2 2 37 -12 77 -33 135 -68 181 -62 94 13 l-45 38 198 0 197 0 105 43 c58 24 122 54 142 67 l37 25 -22 23 c-17 19 -37 25 -90 31 -56 5 -152 29 -165 41 -1 1 27 51 63 111 36 60 65 113 65 117 0 5 -10 8 -22 7 -13 -1 -26 -2 -30 -1 -4 1 1 25 12 55 10 30 16 57 13 60 -4 3 -21 6 -40 6 -19 0 -34 5 -34 13 -1 6 -2 30 -3 52 l-1 40 -62 6 c-74 7 -157 45 -210 97 -36 36 -253 412 -253 440 0 16 11 15 38 -4 13 -9 25 -14 27 -12 2 2 -51 130 -119 284 -240 545 -281 676 -320 1022 -14 120 -32 240 -40 267 -48 157 -150 406 -207 503 -141 240 -163 280 -190 344 -16 37 -47 142 -69 232 -57 238 -94 318 -239 514 -80 108 -79 106 -47 98 44 -11 31 14 -48 89 -98 93 -159 166 -206 245 -21 36 -69 100 -107 143 -37 43 -113 131 -168 195 -115 134 -84 115 -525 324 -428 203 -535 241 -822 289 -220 36 -228 39 -228 80 0 29 -1 30 -31 24 l-32 -7 6 36 c7 44 11 44 -140 6 -132 -35 -169 -33 -159 5 8 32 -7 32 -112 6 -86 -22 -222 -41 -295 -41 -79 0 -190 -27 -442 -110 -132 -43 -346 -109 -475 -145 -129 -37 -276 -82 -326 -101 -172 -65 -274 -88 -472 -109 -325 -34 -711 -41 -1109 -19 -80 5 -152 1 -254 -11 -188 -23 -315 -18 -754 35 l-350 42 -70 57 c-124 100 -246 177 -335 211 -19 7 -95 42 -167 77 -119 58 -145 67 -250 84 -65 11 -230 40 -368 64 -439 78 -653 105 -834 105 -113 0 -137 5 -120 26 17 21 3 31 -53 38 -29 4 -94 18 -145 31 -60 17 -127 27 -195 29 -61 2 -121 11 -148 20 -25 9 -61 17 -80 18 -41 1 -83 24 -125 68 -46 49 -108 88 -181 116 -167 63 -668 105 -824 70z"/></g></g></symbol>
+<symbol id="sp-cat" viewBox="-31 -31 1598 1323"><g transform="translate(1536,0) scale(-1,1)"><g transform="translate(0.000000,1261.000000) scale(0.100000,-0.100000)"><path d="M11 12592 c-16 -30 -13 -77 8 -159 21 -82 38 -112 164 -303 100 -151 115 -179 181 -337 30 -71 62 -128 86 -155 l38 -43 -31 -33 -32 -34 30 -24 c28 -22 30 -29 30 -87 0 -63 -1 -66 -77 -179 -96 -145 -128 -209 -174 -344 -19 -59 -60 -156 -90 -215 -64 -129 -68 -161 -21 -189 17 -11 35 -21 39 -22 4 -2 1 -28 -7 -58 -9 -35 -15 -103 -15 -187 0 -114 4 -143 25 -210 33 -103 32 -140 -7 -226 -31 -70 -32 -75 -29 -205 3 -204 34 -294 131 -386 32 -31 68 -56 79 -56 13 0 34 -19 59 -52 114 -154 274 -239 446 -237 36 0 98 17 211 59 88 32 164 55 168 51 19 -18 87 -194 101 -262 24 -115 55 -369 66 -539 6 -85 15 -195 20 -245 5 -49 16 -229 25 -400 18 -354 28 -419 110 -704 45 -160 74 -233 175 -457 67 -146 126 -278 131 -293 23 -59 262 -948 294 -1091 40 -182 74 -403 149 -970 l55 -415 11 -470 c5 -258 15 -639 21 -845 6 -206 9 -568 7 -805 -4 -423 -4 -431 -27 -495 -45 -122 -60 -132 -221 -145 -47 -4 -97 -13 -111 -21 -46 -23 -244 -239 -277 -302 -37 -70 -54 -164 -40 -228 15 -67 68 -118 165 -158 45 -19 94 -43 110 -54 15 -10 48 -30 73 -42 44 -22 51 -23 235 -17 184 7 353 26 425 49 19 6 53 23 75 38 22 15 75 46 117 69 42 23 88 55 102 72 23 27 26 40 26 107 0 68 5 88 39 167 45 102 61 181 61 305 0 47 7 148 15 225 8 77 15 144 15 148 0 4 9 3 19 -3 36 -19 86 -12 111 15 l23 25 -18 78 c-11 49 -15 94 -11 118 4 21 10 224 15 449 12 550 33 736 132 1160 124 535 161 685 169 690 10 6 74 -155 124 -312 20 -61 47 -178 61 -260 25 -147 26 -152 23 -638 -2 -269 -1 -697 1 -950 3 -428 2 -468 -17 -580 -11 -66 -24 -151 -28 -188 -6 -62 -11 -73 -51 -120 -25 -29 -57 -77 -72 -107 -23 -49 -26 -66 -25 -160 1 -156 22 -220 95 -290 61 -60 148 -110 191 -110 14 0 61 7 103 16 71 15 82 15 134 0 75 -21 85 -20 205 8 55 14 162 29 237 34 187 14 212 28 231 129 9 50 8 74 -10 158 -12 55 -21 132 -20 170 1 61 -6 90 -56 230 l-56 160 29 160 c17 88 35 191 41 228 8 49 8 368 0 1100 -10 1023 -15 1180 -55 1680 -16 200 -16 210 25 404 22 104 98 428 107 457 5 18 15 19 252 13 300 -8 360 -21 647 -133 131 -51 357 -109 649 -165 925 -177 840 -154 1014 -284 263 -196 301 -219 492 -289 96 -35 230 -86 299 -114 242 -96 577 -207 744 -246 125 -30 206 -65 321 -140 98 -64 119 -92 180 -242 39 -94 45 -119 45 -181 0 -169 -8 -194 -199 -626 -98 -221 -196 -442 -216 -492 -48 -114 -66 -139 -118 -169 -69 -40 -106 -42 -179 -9 -53 23 -74 28 -135 26 -129 -4 -286 -55 -354 -115 -48 -42 -169 -195 -185 -234 -22 -51 -31 -209 -14 -258 15 -46 44 -67 211 -155 135 -71 136 -71 215 -71 43 0 110 7 147 15 68 14 70 14 119 -11 61 -31 127 -33 354 -9 229 24 269 38 377 127 l47 40 -5 -44 c-3 -24 -8 -58 -11 -75 -9 -60 12 -107 72 -162 30 -28 72 -55 92 -62 38 -11 173 -9 587 9 297 13 333 22 422 109 54 53 59 69 83 268 6 50 16 125 21 167 10 76 124 530 156 618 8 25 37 92 64 150 52 115 53 117 201 865 63 320 72 377 77 514 l6 155 80 -179 c99 -222 205 -381 512 -768 93 -117 325 -363 283 -299 -15 22 -17 32 -8 32 26 -1 97 -39 110 -59 21 -34 27 -24 21 34 -3 30 -4 55 -1 55 3 0 38 -41 78 -90 127 -158 162 -181 396 -266 152 -55 312 -121 483 -199 67 -31 125 -54 128 -52 2 3 -5 24 -17 47 -12 23 -20 46 -18 52 2 5 46 -18 97 -52 51 -34 95 -59 98 -57 2 3 -6 21 -18 41 -26 44 -27 44 121 15 232 -46 467 2 881 181 148 64 249 125 462 278 67 49 150 103 185 122 34 18 62 37 62 41 0 5 -16 9 -35 9 -19 0 -35 4 -35 10 0 5 23 40 50 78 113 155 165 373 125 526 -18 70 -77 162 -123 193 -40 26 -113 43 -190 43 -75 0 -123 -24 -292 -144 -74 -53 -193 -125 -265 -161 -124 -63 -137 -67 -280 -91 -82 -14 -193 -25 -245 -26 -86 -1 -105 3 -199 36 -196 70 -310 141 -449 278 -96 94 -148 168 -444 638 -226 357 -246 395 -341 620 -107 254 -82 174 -383 1220 -25 85 -63 253 -85 375 -73 399 -108 534 -255 975 -84 253 -151 390 -242 495 -38 44 -88 95 -111 113 -22 18 -135 135 -250 260 -275 300 -379 398 -505 480 -140 91 -351 196 -459 226 -212 61 -836 169 -1257 217 -165 19 -306 7 -505 -41 -352 -84 -385 -89 -700 -102 -311 -12 -356 -9 -780 43 -156 19 -564 101 -895 179 -254 61 -942 193 -1270 245 -330 52 -374 62 -615 147 -211 74 -321 125 -362 168 -71 73 -179 343 -234 582 -51 228 -178 690 -219 800 -22 59 -40 113 -40 121 0 17 -47 90 -98 151 -45 55 -51 78 -78 306 -18 155 -44 242 -116 385 -59 118 -250 409 -283 431 -12 8 -55 21 -96 30 -86 18 -126 11 -220 -37 -78 -39 -118 -76 -263 -244 -66 -77 -143 -164 -170 -192 l-49 -53 -111 0 c-126 0 -290 29 -451 79 -55 17 -140 40 -190 52 -110 26 -108 25 -328 166 -277 178 -457 274 -688 369 -136 55 -183 64 -198 36z m10160 -10258 c-22 -93 -62 -286 -91 -429 -28 -143 -57 -271 -63 -285 -11 -22 -21 -26 -77 -31 -61 -5 -182 -49 -237 -85 -13 -8 -23 -12 -23 -10 0 15 201 469 244 551 62 119 280 476 284 465 1 -4 -15 -83 -37 -176z"/></g></g></symbol>
+<symbol id="sp-rabbit" viewBox="-29 -31 1596 1372"><g transform="translate(1536,0) scale(-1,1)"><g transform="translate(0.000000,1310.000000) scale(0.100000,-0.100000)"><path d="M2690 13087 c-146 -43 -286 -161 -354 -301 -46 -96 -80 -224 -97 -376 -21 -177 -18 -877 4 -1090 50 -483 139 -903 276 -1307 32 -95 57 -173 55 -173 -2 0 -26 9 -54 20 -122 48 -177 46 -200 -9 -12 -30 -18 -34 -156 -98 -48 -22 -117 -85 -244 -222 -160 -173 -327 -303 -585 -457 -109 -65 -194 -138 -259 -223 -73 -95 -459 -678 -551 -831 -168 -280 -231 -431 -280 -663 -29 -137 -48 -181 -135 -316 -72 -112 -99 -194 -107 -316 -8 -131 4 -165 78 -222 33 -26 62 -57 65 -70 4 -16 -5 -48 -26 -94 -62 -135 -37 -162 259 -280 444 -175 652 -231 871 -233 l135 -1 140 49 c121 42 147 48 195 43 103 -9 212 -84 251 -171 28 -63 37 -117 54 -311 19 -226 31 -311 56 -387 18 -52 152 -314 336 -653 30 -55 79 -162 109 -239 121 -304 156 -346 458 -532 150 -92 319 -234 615 -515 112 -107 260 -247 329 -311 107 -100 129 -126 149 -175 124 -304 186 -676 163 -969 -28 -343 -128 -587 -324 -792 -99 -103 -183 -160 -378 -255 -174 -85 -250 -144 -292 -229 -59 -118 -16 -186 134 -217 86 -17 585 -69 793 -82 143 -9 223 -9 336 -1 232 18 318 55 416 179 91 116 152 269 275 688 50 172 104 300 276 655 73 151 155 333 183 403 97 243 150 327 253 400 100 71 338 183 478 225 97 29 197 22 333 -22 176 -58 604 -212 732 -262 255 -102 298 -129 465 -289 156 -151 211 -189 362 -250 157 -63 293 -94 683 -155 526 -82 668 -136 970 -369 43 -34 124 -87 180 -118 200 -111 285 -177 285 -222 0 -18 -7 -17 -137 10 -331 69 -481 114 -774 228 -234 91 -363 122 -534 128 -159 6 -219 -4 -359 -61 -178 -71 -367 -213 -431 -321 -29 -51 -64 -196 -65 -268 0 -130 65 -166 365 -202 167 -19 360 -19 605 1 272 22 397 15 811 -45 660 -97 717 -109 1099 -241 476 -165 714 -201 950 -145 220 53 392 214 451 425 23 81 16 259 -15 414 -46 228 -27 310 91 393 110 77 225 125 342 144 87 14 365 13 444 -2 87 -16 195 -14 238 5 20 8 76 45 125 81 49 37 114 80 144 95 43 21 236 97 348 135 9 3 -8 35 -52 98 l-65 93 157 11 c94 7 176 18 204 28 99 35 176 130 282 345 75 154 210 357 261 393 22 16 69 48 104 71 98 62 105 77 109 207 4 107 4 109 33 134 17 13 69 37 117 51 48 14 91 30 96 35 13 12 -136 80 -281 129 -505 169 -998 71 -1354 -267 -49 -47 -93 -83 -97 -79 -4 4 -7 188 -7 409 l-1 402 -27 101 c-160 611 -472 1198 -928 1744 -189 227 -574 596 -874 836 -239 192 -510 382 -770 539 -319 194 -827 425 -1185 540 -458 147 -1029 258 -1635 317 -179 18 -947 18 -1115 0 -335 -35 -656 -95 -909 -169 -389 -114 -352 -107 -586 -107 -241 -1 -341 16 -473 79 -160 76 -239 191 -333 488 -114 359 -330 868 -416 979 -15 20 -69 71 -120 112 -115 96 -133 132 -114 233 6 35 50 185 97 331 168 525 204 718 204 1118 0 200 -12 341 -45 514 -13 69 -36 193 -50 275 -68 397 -130 569 -247 686 -210 210 -447 222 -694 36 l-71 -54 -33 110 c-93 306 -220 511 -360 582 -65 33 -161 42 -230 22z"/></g></g></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-heat" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4B0F6B"/><stop offset=".35" stop-color="#C21C6F"/><stop offset=".65" stop-color="#FF6A1F"/><stop offset="1" stop-color="#FFD23F"/>
+    </linearGradient>
+    <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B98CFF"/><stop offset=".55" stop-color="#FF8FB1"/><stop offset="1" stop-color="#FFB46B"/>
+    </linearGradient>
+    <symbol id="i-mark" viewBox="290 300 540 480"><path d="M330 720 V520 a95 95 0 0 1 190 0 V720 M520 520 a95 95 0 0 1 190 0 V720" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round"/><circle cx="780" cy="420" r="36" fill="#FF6A1F"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 14 12"><path d="M7 11.5 1.6 6.4A3.2 3.2 0 0 1 7 2.3a3.2 3.2 0 0 1 5.4 4.1Z" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1" fill="currentColor"/><path d="M3.2 6V4.2a2.8 2.8 0 0 1 5.6 0V6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-play" viewBox="0 0 16 18"><path d="M1 1.8v14.4a1 1 0 0 0 1.5.86l12.3-7.2a1 1 0 0 0 0-1.72L2.5.94A1 1 0 0 0 1 1.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 9 14"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 9 14"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Moozy, back to top">
+      <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand-txt">moozy</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#mission">Mission</a>
+      <a href="#roadmap">The path</a>
+      <a href="#pilot">Free pilot</a>
+      <a href="#problem">Today&rsquo;s app</a>
+      <a href="#signals">Signals</a>
+      <a href="#environment">Environment</a>
+      <a href="#principles">Principles</a>
+      <a href="demo.html">Field test</a>
+      <a href="sponsors.html">Sponsors</a>
+    </nav>
+    <div class="nav-sub">
+      <a class="btn btn-sm" href="#waitlist">Join waitlist</a>
+      <button class="nav-menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+<div class="menu" id="menu">
+  <div class="wrap">
+    <ul>
+      <li class="menu-li"><a href="#mission">Mission</a></li>
+      <li class="menu-li"><a href="#roadmap">The path</a></li>
+      <li class="menu-li"><a href="#pilot">Free pilot</a></li>
+      <li class="menu-li"><a href="#problem">Today&rsquo;s app</a></li>
+      <li class="menu-li"><a href="#signals">Signals</a></li>
+      <li class="menu-li"><a href="demo.html">AI field test</a></li>
+      <li class="menu-li"><a href="sponsors.html">Sponsor Moozy</a></li>
+    </ul>
+    <div class="actions menu-li">
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <a class="link" href="mailto:trymoozy@gmail.com">trymoozy@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- Hero ================================================================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="dot dot-live" aria-hidden="true"></span>Wildlife AI &middot; early access</p>
+    <h1 class="t-hero rv">AI eyes on every animal. <span class="gray">Day and night.</span></h1>
+    <p class="t-lead rv">Moozy is building cameras and drones that learn what normal looks like for each animal, and alert a person the moment one drifts from it.</p>
+    <div class="actions rv">
+      <a class="btn" href="#pilot" data-pilot="hero">Free pilot for wildlife centers</a>
+      <a class="link" href="sponsors.html">Sponsor Moozy</a>
+    </div>
+    <p class="hero-for rv">For rescue, conservation and rewilding</p>
+    <a class="shot rv" href="demo.html" aria-label="Watch the AI field test on real trail-cam footage">
+      <img src="assets/demo/field-test-poster.jpg" width="1280" height="720" alt="Night trail-camera frame of two coyotes, each boxed and labeled by Moozy with an ID, an activity score and time on screen." fetchpriority="high">
+      <span class="shot-cap">
+        <p>See the AI on real trail-cam footage<span>32 of 40 animals found, 0 false alarms, on 55 clips from trail cameras near Seattle.</span></p>
+        <span class="shot-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- Mission ============================================================== -->
+<section class="sec sec-alt" id="mission">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The mission &middot; why Moozy exists</p>
+      <h2 class="t-xl">Watch over the wild.</h2>
+    </div>
+    <div class="mission-body">
+      <p class="t-lead rv">Animals hide pain. In a rehab ward or a release site, the first sign of trouble is a small change in behavior, and nobody can watch every animal around the clock.</p>
+      <p class="t-body rv">Moozy is building a fully autonomous monitoring system: AI cameras and drones that track each animal&rsquo;s behavior 24/7, learn what normal looks like for that one animal, and alert a person the moment something drifts. From the first night in intake to months after release.</p>
+    </div>
+    <ul class="stats">
+      <li class="card stat rv"><b>24/7</b><span>Eyes on every animal, without more staff</span></li>
+      <li class="card stat rv"><b>1:1</b><span>Each animal judged against its own normal</span></li>
+      <li class="card stat rv"><b>0</b><span>Cost for wildlife centers in the pilot</span></li>
+    </ul>
+    <div class="notes2">
+      <p class="card note rv"><b>The long-term goal</b>A network of Moozy conservation centers, one for each endangered species, that breed animals and return them to the wild, with every animal watched over by its own baseline.</p>
+      <p class="card note rv"><b>Where we are today</b>The cameras and drones are the destination, not the product yet. What works right now is step one, a one-tap daily check-in app that builds each animal&rsquo;s baseline. That baseline is what the AI will learn from.</p>
+    </div>
+  </div>
+</section>
+
+<!-- The path + free pilot ================================================ -->
+<section class="sec" id="roadmap">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The path &middot; four phases</p>
+      <h2 class="t-h2">From a one-tap check-in to an autonomous watch over the wild.</h2>
+    </div>
+    <ol class="gallery" id="phases" data-gallery>
+      <li class="card phase is-live rv">
+        <p class="phase-n">Phase 01 <span class="badge-s"><span class="dot" aria-hidden="true"></span>Live now</span></p>
+        <h3 class="t-h3">One-tap check-ins</h3>
+        <p class="t-small">Normal, Off or Worried, once a day per animal. Moozy builds each animal&rsquo;s own baseline and flags the day it drifts. Free to pilot today.</p>
+      </li>
+      <li class="card phase rv">
+        <p class="phase-n">Phase 02 <span class="badge-s">Next</span></p>
+        <h3 class="t-h3">AI cameras on farms</h3>
+        <p class="t-small">Low-cost cameras score activity, posture and feeding automatically, so the baseline fills itself in. No daily logging needed.</p>
+      </li>
+      <li class="card phase rv">
+        <p class="phase-n">Phase 03 <span class="badge-s">Building toward</span></p>
+        <h3 class="t-h3">24/7 wildlife rehab</h3>
+        <p class="t-small">Continuous monitoring from intake to release. Overnight alerts for the patient that stops eating or starts pacing, and evidence for the release decision.</p>
+      </li>
+      <li class="card phase rv">
+        <p class="phase-n">Phase 04 <span class="badge-s">The vision</span></p>
+        <h3 class="t-h3">Autonomous rewilding</h3>
+        <p class="t-small">Drones and camera networks at release sites follow released animals, track how they settle, and call in help when one is struggling. Then Moozy&rsquo;s own conservation centers, breeding endangered species for release.</p>
+      </li>
+    </ol>
+    <div class="gal-ctl gal-ctl-auto" data-gallery-ctl="phases">
+      <button class="gal-btn" type="button" data-dir="-1" aria-label="Previous phase"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="gal-btn" type="button" data-dir="1" aria-label="Next phase"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+
+    <div class="pilot rv" id="pilot">
+      <div>
+        <p class="eyebrow"><span class="dot dot-live" aria-hidden="true"></span>For wildlife centers &middot; free pilot</p>
+        <h2 class="t-h2">Run a free pilot at your center.</h2>
+        <p class="t-body">We&rsquo;re looking for 5 to 10 wildlife rehab centers and sanctuaries to shape Moozy with us. Free for nonprofits. Your team logs patients with one tap, and you get a direct line to the founder and a say in what the cameras learn to see first.</p>
+      </div>
+      <div class="pilot-act">
+        <a class="btn btn-light" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="roadmap">Email us about a pilot</a>
+        <p class="pilot-mail">trymoozy@gmail.com &middot; reply within a day</p>
+        <div class="pilot-alt">
+          <a class="link" href="#waitlist">Not a center? Join the waitlist</a>
+          <a class="link" href="sponsors.html">Want to back Moozy? Become a sponsor</a>
+          <a class="link" href="demo.html">See the AI on real trail-cam footage</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Today's app ========================================================== -->
+<section class="sec sec-alt" id="problem">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Phase 01 &middot; today&rsquo;s app</p>
+      <h2 class="t-xl">Average is a blind spot.</h2>
+      <p class="t-lead">The herd average is hiding the animal that&rsquo;s sick.</p>
+    </div>
+    <div class="problem">
+      <figure class="card dotplot" id="dotplot">
+        <svg viewBox="0 0 720 470" role="img" aria-labelledby="dotplot-t"><title id="dotplot-t">An illustrative spread of daily activity for a breed, with one dog's last 14 days clustered near 100 minutes. Today she logged 48 minutes: typical for the breed, 52 percent below her own baseline.</title></svg>
+      </figure>
+      <div class="problem-copy rv">
+        <strong>And Moozy is the record that finds it.</strong>
+        <p class="t-body">Breed charts and herd averages describe a population. Illness happens to an individual. A Bernese who has always walked less than the chart says isn&rsquo;t sick, and a poodle who drops to the chart&rsquo;s average might be. Moozy keeps a continuous lifecycle record for each animal, learns what normal looks like for that one animal, and flags the day it drifts.</p>
+        <a class="link" href="#baseline">How the baseline works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Baseline ============================================================= -->
+<section class="sec" id="baseline">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="t-h2">Every animal is judged by four numbers.</h2>
+    </div>
+    <div class="nums">
+      <div class="card stat rv"><small>&nbsp;</small><b>14</b><span>days in every baseline window</span></div>
+      <div class="card stat rv"><small>&nbsp;</small><b>3</b><span>entries before a baseline calibrates</span></div>
+      <div class="card stat rv"><small>Watch at</small><b>&minus;20%</b><span>below its own mean</span></div>
+      <div class="card stat rv"><small>Flag at</small><b>&minus;30%</b><span>below its own mean</span></div>
+    </div>
+
+    <div class="one">
+      <div class="one-1 rv" aria-hidden="true">1</div>
+      <div class="one-body rv">
+        <p class="t-xl">One baseline per animal.</p>
+        <strong>Not a breed average. Not a herd norm.</strong>
+        <p class="t-small">Its own previous 14 days. An entry is never part of its own baseline.</p>
+        <ul class="species-row" aria-label="Species with presets">
+          <li><svg aria-hidden="true"><use href="#sp-cattle"/></svg><span class="sr-only">Cattle</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-horse"/></svg><span class="sr-only">Horse</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-sheep"/></svg><span class="sr-only">Sheep</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-goat"/></svg><span class="sr-only">Goat</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-pig"/></svg><span class="sr-only">Pig</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-chicken"/></svg><span class="sr-only">Chicken</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-dog"/></svg><span class="sr-only">Dog</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-cat"/></svg><span class="sr-only">Cat</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-rabbit"/></svg><span class="sr-only">Rabbit</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="answer rv">
+      <p class="answer-pre">The answer is</p>
+      <h2 class="t-hero">Individual,</h2>
+      <p class="t-lead">a continuous, day-by-day lifecycle record that compares every entry with the same animal&rsquo;s previous 14 days, and says exactly why it raised a flag. Energy, activity, intake, wake time, behavior and anomalies, logged in under a minute.</p>
+      <a class="link" href="#signals">Try the live preview on a real record</a>
+    </div>
+  </div>
+</section>
+
+<!-- Signals ============================================================== -->
+<section class="sec sec-dark" id="signals">
+  <div class="wrap">
+    <div class="head head-c rv">
+      <p class="eyebrow">Signals</p>
+      <h2 class="t-h2">Every flag comes with a reason you can read.</h2>
+    </div>
+    <div class="words" aria-hidden="true">
+      <span data-level="nominal">Nominal</span>
+      <span data-level="watch">Watch</span>
+      <span data-level="flag">Flag</span>
+    </div>
+    <div class="demo rv" id="demo">
+      <div class="demo-head">
+        <span><b>MZY-0002</b> &middot; Dog &middot; Poodle (standard) &middot; FS &middot; 3 y</span>
+        <span class="demo-live"><i class="dot dot-live" aria-hidden="true"></i>Live preview</span>
+      </div>
+      <svg class="demo-chart" id="demo-chart" viewBox="0 0 640 290" role="img" aria-labelledby="demo-chart-t"><title id="demo-chart-t">Activity over the 13 logged days before today, with the baseline band, and today's value.</title></svg>
+      <div class="demo-controls">
+        <div class="ctl">
+          <div class="ctl-top"><label for="in-act">Activity today</label><output id="out-act" for="in-act">48 min</output></div>
+          <input type="range" id="in-act" min="0" max="160" step="1" value="48">
+        </div>
+        <fieldset class="ctl">
+          <legend><span>Energy</span> <span class="lw" id="lw-energy">Good</span></legend>
+          <div class="seg-row">
+            <label><input type="radio" name="energy" value="1"><span>1</span></label>
+            <label><input type="radio" name="energy" value="2"><span>2</span></label>
+            <label><input type="radio" name="energy" value="3"><span>3</span></label>
+            <label><input type="radio" name="energy" value="4" checked><span>4</span></label>
+            <label><input type="radio" name="energy" value="5"><span>5</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ctl">
+          <legend>Food eaten</legend>
+          <div class="seg-row">
+            <label><input type="radio" name="intake" value="full" checked><span>All</span></label>
+            <label><input type="radio" name="intake" value="partial"><span>Some</span></label>
+            <label><input type="radio" name="intake" value="low"><span>Little</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="demo-result" aria-live="polite">
+        <span class="badge" id="demo-badge" data-level="nominal">Nominal</span>
+        <ul class="notes" id="demo-notes"></ul>
+        <p class="demo-vs" id="demo-vs"></p>
+      </div>
+    </div>
+    <div class="sig-foot">
+      <p class="t-body rv">Each deviation carries a short, exact note, like <span class="mono-in">Much less active than usual &middot; &minus;42%</span>. Percentages are rounded before thresholds are applied, so the number in a note always agrees with the level it produced.</p>
+      <div class="rv">
+        <p class="t-body">Low intake flags from day one; energy and activity checks start once the window holds three entries.</p>
+        <p class="t-fine">The preview above runs Moozy&rsquo;s own rules on MZY-0002&rsquo;s sample record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Environment ========================================================== -->
+<section class="sec phone-hide" id="environment">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Environment</p>
+      <h2 class="t-xl">Every space must suit every resident.</h2>
+    </div>
+    <div class="env-copy">
+      <p class="t-lead rv">Temperature, humidity, CO&#8322;, ammonia and heat stress, checked against what each species &mdash; and each individual &mdash; needs.</p>
+      <p class="t-body rv">A shared space takes the highest minimum and the lowest maximum among its residents, names the animal whose limit binds, and calls a conflict outright when no range works. Each animal&rsquo;s page then shows its own time in range for the last 24 hours, which catches the afternoon spike a spot check misses.</p>
+    </div>
+    <div class="instruments">
+      <div class="card inst rv" id="resolver">
+        <div class="inst-head"><span>Instrument A</span><span>Shared space &middot; temperature</span></div>
+        <fieldset class="chips">
+          <legend>Residents</legend>
+          <label class="chip"><input type="checkbox" value="cattle"><span>Cattle</span></label>
+          <label class="chip"><input type="checkbox" value="horse"><span>Horse</span></label>
+          <label class="chip"><input type="checkbox" value="sheep"><span>Sheep</span></label>
+          <label class="chip"><input type="checkbox" value="goat"><span>Goat</span></label>
+          <label class="chip"><input type="checkbox" value="pig"><span>Pig</span></label>
+          <label class="chip"><input type="checkbox" value="chicken"><span>Chicken</span></label>
+          <label class="chip"><input type="checkbox" value="dog" checked><span>Dog</span></label>
+          <label class="chip"><input type="checkbox" value="cat"><span>Cat</span></label>
+          <label class="chip"><input type="checkbox" value="rabbit" checked><span>Rabbit</span></label>
+          <label class="chip"><input type="checkbox" value="chick"><span>Chicks &middot; week 1</span></label>
+        </fieldset>
+        <svg class="res-chart" id="res-chart" viewBox="0 0 560 220" role="img" aria-labelledby="res-t"><title id="res-t">Temperature ranges of the selected residents and the range that suits all of them.</title></svg>
+        <p class="res-out" id="res-out" aria-live="polite"></p>
+      </div>
+      <div class="card inst rv" id="thi">
+        <div class="inst-head"><span>Instrument B</span><span>Heat stress &middot; THI &middot; cattle</span></div>
+        <div class="thi-read">
+          <output class="thi-num" id="thi-num">71</output>
+          <div class="thi-side">
+            <span class="badge" id="thi-badge" data-level="watch">Watch</span>
+            <span id="thi-f">75.2 &deg;F</span>
+          </div>
+        </div>
+        <div class="thi-gauge" aria-hidden="true">
+          <div class="thi-zones"><i class="z-n"></i><i class="z-w"></i><i class="z-f"></i></div>
+          <i class="thi-needle" id="thi-needle"></i>
+          <div class="thi-ticks"><span>50</span><span>68</span><span>72</span><span>90</span></div>
+        </div>
+        <div class="ctl">
+          <label for="in-t">Temperature <output id="out-t">24.0 &deg;C</output></label>
+          <input type="range" id="in-t" min="0" max="40" step="0.5" value="24">
+        </div>
+        <div class="ctl">
+          <label for="in-rh">Relative humidity <output id="out-rh">60 %</output></label>
+          <input type="range" id="in-rh" min="0" max="100" step="1" value="60">
+        </div>
+        <p class="t-fine thi-formula">THI = T&deg;F &minus; (0.55 &minus; 0.0055 &middot; RH)(T&deg;F &minus; 58) &middot; NRC 1971 &middot; watch &ge; 68, flag &ge; 72</p>
+      </div>
+    </div>
+    <dl class="checks rv">
+      <div><dt>Temperature</dt><dd><b>Flag</b> outside the range</dd><dd><b>Watch</b> within 1 &deg;C of a limit</dd></div>
+      <div><dt>Humidity</dt><dd><b>Flag</b> outside the range</dd><dd><b>Watch</b> within 5 % RH of a limit</dd></div>
+      <div><dt>CO&#8322;</dt><dd><b>Flag</b> at or above the limit</dd><dd><b>Watch</b> at the watch level</dd></div>
+      <div><dt>Ammonia</dt><dd><b>Flag</b> at or above 25 ppm</dd><dd><b>Watch</b> at or above 10 ppm</dd></div>
+      <div><dt>THI &middot; cattle</dt><dd><b>Flag</b> at or above 72</dd><dd><b>Watch</b> at or above 68</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Species guide ======================================================== -->
+<section class="sec sec-alt phone-hide" id="species">
+  <div class="wrap">
+    <div class="species-head">
+      <div class="rv">
+        <h2 class="t-xl">Species guide.</h2>
+      </div>
+      <p class="t-body rv">Nine presets, each with its source. Starting points, not veterinary advice: confirm with your vet, then override per animal for breed, age, coat or health. Any species without a preset gets a generic indoor range and a prompt to set its own.</p>
+    </div>
+    <div class="sp rv" id="sp">
+      <div class="sp-row sp-th" aria-hidden="true">
+        <span>Code</span><span></span><span>Species</span><span class="sp-scale"><i>&minus;10</i><i>0</i><i>10</i><i>20</i><i>30</i><i>40 &deg;C</i></span><span>Temp.</span><span>Humidity</span><span>CO&#8322; watch / limit</span><span></span>
+      </div>
+      <div class="sp-item" id="sp-cattle-item" data-sp="cattle">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-cattle">
+          <span class="micro sp-code">005A</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-cattle"/></svg>
+          <span class="sp-name">Cattle <em>Bos taurus</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.100;--b:0.700"></i></span>
+          <span class="num sp-t">−5–25 °C</span>
+          <span class="num sp-h">40–80 %</span>
+          <span class="num sp-c">2,500 / 3,000 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-cattle"><div class="sp-detail-in">
+          <p class="sp-note">THI ≥ 68 is where heat stress begins in high-yield dairy cows.</p>
+          <p class="micro sp-src">Source &middot; Thermoneutral zone and THI heat-stress thresholds, dairy cattle</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>−5–25 °C</dd></div><div><dt>Humidity</dt><dd>40–80 %</dd></div><div><dt>CO₂</dt><dd>2,500 / 3,000 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-horse-item" data-sp="horse">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-horse">
+          <span class="micro sp-code">005B</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-horse"/></svg>
+          <span class="sp-name">Horse <em>Equus caballus</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.300;--b:0.700"></i></span>
+          <span class="num sp-t">5–25 °C</span>
+          <span class="num sp-h">40–80 %</span>
+          <span class="num sp-c">2,500 / 3,000 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-horse"><div class="sp-detail-in">
+          <p class="sp-note">With shelter, forage and water, acclimatized horses cope well below the minimum.</p>
+          <p class="micro sp-src">Source &middot; Thermoneutral zone, adult horse</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>5–25 °C</dd></div><div><dt>Humidity</dt><dd>40–80 %</dd></div><div><dt>CO₂</dt><dd>2,500 / 3,000 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-sheep-item" data-sp="sheep">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-sheep">
+          <span class="micro sp-code">005C</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-sheep"/></svg>
+          <span class="sp-name">Sheep <em>Ovis aries</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.300;--b:0.700"></i></span>
+          <span class="num sp-t">5–25 °C</span>
+          <span class="num sp-h">40–80 %</span>
+          <span class="num sp-c">2,500 / 3,000 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-sheep"><div class="sp-detail-in">
+          <p class="sp-note">Freshly shorn sheep need it markedly warmer.</p>
+          <p class="micro sp-src">Source &middot; Thermoneutral zone, fleeced adult sheep</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>5–25 °C</dd></div><div><dt>Humidity</dt><dd>40–80 %</dd></div><div><dt>CO₂</dt><dd>2,500 / 3,000 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-goat-item" data-sp="goat">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-goat">
+          <span class="micro sp-code">005D</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-goat"/></svg>
+          <span class="sp-name">Goat <em>Capra hircus</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.400;--b:0.740"></i></span>
+          <span class="num sp-t">10–27 °C</span>
+          <span class="num sp-h">40–80 %</span>
+          <span class="num sp-c">2,500 / 3,000 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-goat"><div class="sp-detail-in">
+          <p class="sp-note">Goats dislike draughts and wet bedding more than cold air.</p>
+          <p class="micro sp-src">Source &middot; Thermoneutral zone, adult goat</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>10–27 °C</dd></div><div><dt>Humidity</dt><dd>40–80 %</dd></div><div><dt>CO₂</dt><dd>2,500 / 3,000 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-pig-item" data-sp="pig">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-pig">
+          <span class="micro sp-code">005E</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-pig"/></svg>
+          <span class="sp-name">Pig <em>Sus domesticus</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.520;--b:0.640"></i></span>
+          <span class="num sp-t">16–22 °C</span>
+          <span class="num sp-h">40–70 %</span>
+          <span class="num sp-c">2,500 / 3,000 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-pig"><div class="sp-detail-in">
+          <p class="sp-note">Piglets need about 30 °C at birth. Pigs cannot sweat: provide cooling above the maximum.</p>
+          <p class="micro sp-src">Source &middot; Grower–finisher thermal comfort zone</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>16–22 °C</dd></div><div><dt>Humidity</dt><dd>40–70 %</dd></div><div><dt>CO₂</dt><dd>2,500 / 3,000 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-chicken-item" data-sp="chicken">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-chicken">
+          <span class="micro sp-code">005F</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-chicken"/></svg>
+          <span class="sp-name">Chicken <em>Gallus domesticus</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.520;--b:0.740"></i></span>
+          <span class="num sp-t">16–27 °C</span>
+          <span class="num sp-h">30–70 %</span>
+          <span class="num sp-c">2,500 / 3,000 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-chicken"><div class="sp-detail-in">
+          <p class="sp-note">Adult birds. Chicks need about 32–35 °C in week one, falling weekly.</p>
+          <p class="micro sp-src">Source &middot; Guide for the Care and Use of Laboratory Animals, 8th ed., Table 3.1</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>16–27 °C</dd></div><div><dt>Humidity</dt><dd>30–70 %</dd></div><div><dt>CO₂</dt><dd>2,500 / 3,000 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-dog-item" data-sp="dog">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-dog">
+          <span class="micro sp-code">005G</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-dog"/></svg>
+          <span class="sp-name">Dog <em>Canis familiaris</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.560;--b:0.780"></i></span>
+          <span class="num sp-t">18–29 °C</span>
+          <span class="num sp-h">30–70 %</span>
+          <span class="num sp-c">1,500 / 2,500 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-dog"><div class="sp-detail-in">
+          <p class="sp-note">Heavy-coated and flat-faced breeds tolerate heat poorly: lower the maximum for them.</p>
+          <p class="micro sp-src">Source &middot; Guide for the Care and Use of Laboratory Animals, 8th ed., Table 3.1</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>18–29 °C</dd></div><div><dt>Humidity</dt><dd>30–70 %</dd></div><div><dt>CO₂</dt><dd>1,500 / 2,500 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-cat-item" data-sp="cat">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-cat">
+          <span class="micro sp-code">005H</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-cat"/></svg>
+          <span class="sp-name">Cat <em>Felis catus</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.560;--b:0.780"></i></span>
+          <span class="num sp-t">18–29 °C</span>
+          <span class="num sp-h">30–70 %</span>
+          <span class="num sp-c">1,500 / 2,500 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-cat"><div class="sp-detail-in">
+          <p class="sp-note">Seniors and kittens need the warmer end of the range.</p>
+          <p class="micro sp-src">Source &middot; Guide for the Care and Use of Laboratory Animals, 8th ed., Table 3.1</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>18–29 °C</dd></div><div><dt>Humidity</dt><dd>30–70 %</dd></div><div><dt>CO₂</dt><dd>1,500 / 2,500 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+      <div class="sp-item" id="sp-rabbit-item" data-sp="rabbit">
+        <button class="sp-row" type="button" aria-expanded="false" aria-controls="sp-d-rabbit">
+          <span class="micro sp-code">005I</span>
+          <svg class="sp-ico" aria-hidden="true"><use href="#sp-rabbit"/></svg>
+          <span class="sp-name">Rabbit <em>Oryctolagus cuniculus</em></span>
+          <span class="sp-bar" aria-hidden="true"><i style="--a:0.520;--b:0.640"></i></span>
+          <span class="num sp-t">16–22 °C</span>
+          <span class="num sp-h">30–70 %</span>
+          <span class="num sp-c">1,500 / 2,500 <small>ppm</small></span>
+          <span class="sp-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="sp-detail" id="sp-d-rabbit"><div class="sp-detail-in">
+          <p class="sp-note">Heat-sensitive: sustained temperatures near 28 °C are dangerous.</p>
+          <p class="micro sp-src">Source &middot; Guide for the Care and Use of Laboratory Animals, 8th ed., Table 3.1</p>
+          <dl class="sp-mini micro"><div><dt>Temp.</dt><dd>16–22 °C</dd></div><div><dt>Humidity</dt><dd>30–70 %</dd></div><div><dt>CO₂</dt><dd>1,500 / 2,500 ppm</dd></div><div><dt>NH₃</dt><dd>10 / 25 ppm</dd></div></dl>
+        </div></div>
+      </div>
+    </div>
+    <p class="t-fine sp-foot">Ammonia guidance (watch 10, limit 25 ppm) applies to every species. Silhouettes: PhyloPic, CC0 1.0.</p>
+  </div>
+</section>
+
+<!-- Sensors ============================================================== -->
+<section class="sec phone-hide" id="sensors">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Sensors</p>
+      <h2 class="t-xl">No server. <span class="gray">The browser talks to the sensor.</span></h2>
+    </div>
+    <div class="sensors">
+      <article class="card sensor rv">
+        <span class="sensor-n">06A</span>
+        <h3 class="t-h3">Bluetooth</h3>
+        <p class="t-small">Pairs with any sensor exposing the standard Environmental Sensing service.</p>
+        <p class="spec">GATT 0x181A &middot; Chrome &amp; Edge on Windows, macOS, ChromeOS, Android</p>
+        <p class="spec">Xiaomi LYWSD03MMC on pvvx firmware &middot; ESP32</p>
+      </article>
+      <article class="card sensor rv">
+        <span class="sensor-n">06B</span>
+        <h3 class="t-h3">Wi&#8209;Fi / HTTP</h3>
+        <p class="t-small">Polls any URL that returns JSON and reads one number from it.</p>
+        <p class="spec">Home Assistant (recommended) &middot; Govee, SensorPush, Aqara, Shelly, Zigbee, Z-Wave</p>
+        <p class="spec">ESPHome /sensor/&lt;id&gt; &middot; any JSON + dot path</p>
+      </article>
+      <article class="card sensor rv">
+        <span class="sensor-n">06C</span>
+        <h3 class="t-h3">Manual</h3>
+        <p class="t-small">Type readings from any thermometer, hygrometer or gas meter. The right tool for an ammonia spot check in a barn.</p>
+        <p class="spec">Works on every device &middot; valid for 12 hours</p>
+      </article>
+      <article class="card sensor rv">
+        <span class="sensor-n">06D</span>
+        <h3 class="t-h3">Simulated</h3>
+        <p class="t-small">Demo sensors with a realistic daily cycle, so you can see the hub working before you buy hardware.</p>
+        <p class="spec">Remove them whenever you like</p>
+      </article>
+    </div>
+    <dl class="facts rv">
+      <div><dt>5</dt><dd>Minute reading buckets</dd></div>
+      <div><dt>14</dt><dd>Days of readings kept</dd></div>
+      <div><dt>~200<small>KB</small></dt><dd>Per sensor, in its own storage key</dd></div>
+      <div><dt>0</dt><dd>Bytes sent anywhere</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Principles =========================================================== -->
+<section class="sec sec-alt" id="principles">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Principles</p>
+      <h2 class="t-h2">What Moozy won&rsquo;t compromise on.</h2>
+    </div>
+    <div class="pr-track scroller" id="pr-track" data-gallery role="region" aria-label="Principles" tabindex="0">
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Baseline engine</span><span>01 / 05</span></div>
+        <blockquote><p><em>An entry is never part of its own baseline.</em> Today is compared with the days before it, so a bad day can&rsquo;t quietly lower the bar it is judged against.</p></blockquote>
+        <p class="pr-src">assets/js/baseline.js</p>
+      </article>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Signals</span><span>02 / 05</span></div>
+        <blockquote><p><em>The number in a note always agrees with the level it produced.</em> Percentages are rounded before thresholds are applied. A drop of 29.6% reads &minus;30%, and it flags.</p></blockquote>
+        <p class="pr-src">assets/js/baseline.js</p>
+      </article>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Environment</span><span>03 / 05</span></div>
+        <blockquote><p><em>A shared space must suit every resident.</em> Moozy takes the highest minimum and the lowest maximum, names the animal whose limit binds, and calls a conflict when no range works.</p></blockquote>
+        <p class="pr-src">assets/js/environment.js</p>
+      </article>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Interface</span><span>04 / 05</span></div>
+        <blockquote><p><em>Status is never color alone.</em> Nominal, Watch and Flag are always written out, charts read with the arrow keys, and every control is reachable from the keyboard.</p></blockquote>
+        <p class="pr-src">README &middot; Accessibility</p>
+      </article>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Data</span><span>05 / 05</span></div>
+        <blockquote><p><em>Nothing is sent anywhere.</em> Records live in the browser that made them. Export is the backup, and sensor access tokens are never included in it.</p></blockquote>
+        <p class="pr-src">assets/js/store.js</p>
+      </article>
+    </div>
+    <div class="gal-ctl" data-gallery-ctl="pr-track">
+      <button class="gal-btn" type="button" data-dir="-1" aria-label="Previous principle"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="gal-btn" type="button" data-dir="1" aria-label="Next principle"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- Close + waitlist ===================================================== -->
+<section class="sec close" id="close">
+  <div class="wrap">
+    <div class="close-lines rv">
+      <p>For the herd.</p>
+      <p>For the wild.</p>
+      <p>For the one that&rsquo;s off today.</p>
+    </div>
+    <p class="t-lead rv">Moozy starts with the people who know their animals by name, and grows into eyes that never close for the animals nobody can watch alone.</p>
+    <div class="actions rv">
+      <a class="btn" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="close">Free pilot for wildlife centers</a>
+      <a class="link" href="sponsors.html">Sponsor Moozy</a>
+    </div>
+
+    <!-- Waitlist · posts straight to Buttondown (list: herd), no server of ours.
+         Empty data-endpoint and action to close it; the form then says the
+         waitlist isn't open yet. -->
+    <div class="card wl rv" id="waitlist">
+      <div>
+        <p class="eyebrow"><span class="dot dot-live" aria-hidden="true"></span>Early access &middot; opening in waves</p>
+        <h2 class="t-h2">Get the first invite.</h2>
+        <p class="t-body">Moozy is in private pilots while the check-in app and the first camera work settle. Leave an email and you&rsquo;ll hear the day a spot opens, plus the big milestones on the way to cameras and drones. One email when it&rsquo;s your turn, nothing in between.</p>
+      </div>
+      <form class="wl-form" id="wl-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/herd" data-endpoint="https://buttondown.com/api/emails/embed-subscribe/herd" target="wl-sink" novalidate>
+        <label class="sr-only" for="wl-email">Email address</label>
+        <div class="wl-field">
+          <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.org" required aria-describedby="wl-note wl-status">
+          <button class="btn wl-btn" type="submit">Join the waitlist</button>
+        </div>
+        <div class="wl-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="tag" value="waitlist">
+        <input type="hidden" name="embed" value="1">
+        <p class="t-fine wl-note" id="wl-note">Used only to tell you when Moozy opens. Unsubscribe in one click.</p>
+        <p class="wl-status" id="wl-status" role="status" aria-live="polite"></p>
+        <button class="wl-reset" id="wl-reset" type="button" hidden>Use a different email</button>
+      </form>
+      <iframe name="wl-sink" title="Waitlist submission" class="wl-sink" tabindex="-1" aria-hidden="true"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-top">Moozy is a record-keeping tool, not veterinary advice. If an animal seems unwell, contact a vet.</p>
+    <div class="foot-grid">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#mission">Mission</a></li><li><a href="#roadmap">The path</a></li><li><a href="#pilot">Free pilot</a></li><li><a href="#problem">The problem</a></li><li><a href="#baseline">Baseline</a></li><li><a href="#signals">Signals</a></li>
+          <li><a href="#environment">Environment</a></li><li><a href="#species">Species guide</a></li><li><a href="#sensors">Sensors</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>The record</h3>
+        <ul>
+          <li>Per-animal baselines</li><li>Environment &amp; sensors</li><li>JSON export / import</li><li>No account, no server</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get involved</h3>
+        <ul>
+          <li><a href="#waitlist">Join the waitlist</a></li>
+          <li><a href="sponsors.html">Sponsor Moozy</a></li>
+          <li><a href="demo.html">See the AI field test</a></li>
+          <li><a href="mailto:trymoozy@gmail.com">trymoozy@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a class="foot-lock" href="internal/"><svg aria-hidden="true"><use href="#i-lock"/></svg>Internal &middot; owner only</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Credits</h3>
+        <p>Animal silhouettes from PhyloPic, dedicated to the public domain (CC0 1.0) by Mozillian, Andy Wilson, Katy Lawler, Steven Traver, Margot Michaud and Ferran Sayol.</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Moozy</span>
+      <span>Records stay in your browser</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script>/* Moozy · public site
+   No framework, no dependencies. One block per part of the page:
+   nav, phone menu, reveal, galleries, dot plot, signals preview (Moozy's real
+   baseline rules), environment instruments, species guide, waitlist.
+   Everything responds on press, animates only transform and opacity, and
+   steps back to plain fades when the visitor asks for reduced motion. */
+(() => {
+  'use strict';
+  window.__moozy = true;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const MINUS = '−';
+  const NS = 'http://www.w3.org/2000/svg';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => RM.matches;
+  const fmtPct = (p) => (p === 0 ? '0%' : (p > 0 ? '+' : MINUS) + Math.abs(p) + '%');
+  const fmtNum = (v, d = 0) => v.toFixed(d).replace('-', MINUS);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const svgEl = (tag, attrs, parent) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  };
+
+  /* ---------- Nav: hairline once scrolled, current section marked ---------- */
+  function initNav() {
+    const nav = $('#nav');
+    if (!nav) return;
+    const links = $$('.nav-links a[href^="#"]');
+    const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+    let raf = 0, scrolled = null, active = -2;
+    const update = () => {
+      raf = 0;
+      const s = scrollY > 4;
+      if (s !== scrolled) { scrolled = s; nav.classList.toggle('is-scrolled', s); }
+      const line = nav.offsetHeight + 24;
+      let idx = -1;
+      targets.forEach((t, i) => { if (t && t.offsetParent !== null && t.getBoundingClientRect().top <= line) idx = i; });
+      if (idx !== active) {
+        active = idx;
+        links.forEach((l, i) => (i === idx ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current')));
+      }
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
+  /* ---------- Phone menu: grows down out of the bar, folds back into it ---------- */
+  function initMenu() {
+    const btn = $('#menu-btn'), menu = $('#menu'), scrim = $('#menu-scrim');
+    if (!btn || !menu) return;
+    $$('.menu-li', menu).forEach((li, i) => li.style.setProperty('--i', i));
+    let last = null;
+    const isOpen = () => menu.classList.contains('on');
+    const open = () => {
+      last = document.activeElement;
+      menu.classList.add('on'); scrim.classList.add('on');
+      menu.removeAttribute('inert');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'Close menu');
+      document.documentElement.style.overflow = 'hidden';
+      const first = $('a', menu);
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
+    };
+    const close = (refocus) => {
+      menu.classList.remove('on'); scrim.classList.remove('on');
+      menu.setAttribute('inert', '');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+      document.documentElement.style.overflow = '';
+      if (refocus !== false && last) last.focus({ preventScroll: true });
+    };
+    menu.setAttribute('inert', '');
+    // Respond on press, not release: the menu starts moving under the finger.
+    btn.addEventListener('pointerdown', (e) => { if (e.button === 0) { e.preventDefault(); isOpen() ? close() : open(); } });
+    btn.addEventListener('click', (e) => { if (e.detail === 0) { isOpen() ? close() : open(); } }); // keyboard
+    scrim.addEventListener('click', () => close());
+    $$('a', menu).forEach((a) => a.addEventListener('click', () => close(false)));
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') {
+        const f = [btn, ...$$('a', menu)], first = f[0], end = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
+        else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
+      }
+    });
+    matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches && isOpen()) close(false); });
+  }
+
+  /* ---------- Reveal: each block settles in once ---------- */
+  function initReveal() {
+    const els = $$('.rv, .dotplot');
+    $$('.rv').forEach((el) => {
+      const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains('rv'));
+      const i = sibs.indexOf(el);
+      if (i > 0) el.style.setProperty('--d', Math.min(i, 5) * 0.07 + 's');
+    });
+    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+    els.forEach((e) => io.observe(e));
+  }
+
+  /* ---------- Galleries: previous / next buttons over native scroll-snap ----------
+     The browser's own scrolling gives momentum, snapping and the soft edge. */
+  function initGalleries() {
+    $$('[data-gallery]').forEach((g) => {
+      const ctl = document.querySelector(`[data-gallery-ctl="${g.id}"]`);
+      if (!ctl) return;
+      const prev = $('[data-dir="-1"]', ctl), next = $('[data-dir="1"]', ctl);
+      const step = () => { const c = g.firstElementChild; return c ? c.getBoundingClientRect().width + 12 : g.clientWidth * 0.8; };
+      const sync = () => {
+        const max = g.scrollWidth - g.clientWidth - 2;
+        prev.disabled = g.scrollLeft <= 2;
+        next.disabled = g.scrollLeft >= max;
+        ctl.hidden = max <= 0;
+      };
+      [prev, next].forEach((b) => b.addEventListener('click', () => {
+        g.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: reduced() ? 'auto' : 'smooth' });
+      }));
+      g.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+      addEventListener('resize', sync);
+      sync();
+    });
+  }
+
+  /* ---------- Today's app: the dot plot ---------- */
+  function initDotplot() {
+    const svg = $('#dotplot svg');
+    if (!svg) return;
+    const X0 = 40, STEP = 32;
+    const col = (v) => Math.round(v / 8);
+    const cx = (c) => X0 + c * STEP;
+    const xv = (v) => X0 + (v / 8) * STEP;
+    const POP_Y = 252, HER_Y = 386, GAP = 13;
+    const small = matchMedia('(max-width: 640px)').matches, LH = small ? 24 : 16;
+    // population (illustrative): normal, mean 56 min, sd 22
+    for (let c = 0; c <= 20; c++) {
+      const v = c * 8, n = Math.round(11 * Math.exp(-((v - 56) ** 2) / (2 * 22 * 22)));
+      for (let k = 0; k < n; k++) {
+        svgEl('circle', { class: 'dp-pop dp-a', cx: cx(c), cy: POP_Y - k * GAP, r: (4.7 * (1 - 0.5 * (k / 10))).toFixed(2), style: `--d:${(c * 0.03 + k * 0.025).toFixed(3)}s` }, svg);
+      }
+    }
+    svgEl('line', { class: 'dp-axis', x1: X0 - 12, x2: cx(20) + 12, y1: POP_Y + 12, y2: POP_Y + 12 }, svg);
+    // her 13 entries in the 14-day window (MZY-0002 sample record)
+    const HER = [110, 95, 120, 92, 68, 94, 105, 100, 115, 98, 108, 96, 104];
+    const stack = {};
+    HER.forEach((v, i) => {
+      const c = col(v), k = (stack[c] = (stack[c] || 0) + 1) - 1;
+      svgEl('circle', { class: 'dp-her dp-a', cx: cx(c), cy: HER_Y - k * GAP, r: 4.7, style: `--d:${(1 + i * 0.05).toFixed(2)}s` }, svg);
+    });
+    svgEl('line', { class: 'dp-axis', x1: X0 - 12, x2: cx(20) + 12, y1: HER_Y + 12, y2: HER_Y + 12 }, svg);
+    [0, 40, 80, 120, 160].forEach((v) => {
+      svgEl('line', { class: 'dp-axis', x1: xv(v), x2: xv(v), y1: HER_Y + 12, y2: HER_Y + 17 }, svg);
+      const tx = svgEl('text', { class: 'dp-tick', x: xv(v), y: HER_Y + (small ? 40 : 32), 'text-anchor': 'middle' }, svg);
+      tx.textContent = v + (v === 160 ? ' min' : '');
+    });
+    const mean = HER.reduce((a, b) => a + b, 0) / HER.length;
+    const late = svgEl('g', { class: 'dp-late' }, svg);
+    svgEl('line', { class: 'dp-mean', x1: xv(mean), x2: xv(mean), y1: 300, y2: HER_Y + 12 }, late);
+    const ml = svgEl('text', { class: 'dp-lab dp-lab-strong', x: xv(mean) + 8, y: 306 }, late); ml.textContent = 'Her μ ' + Math.round(mean) + ' min';
+    const lab = (x, y, s, cls = 'dp-lab') => { const e = svgEl('text', { class: cls, x, y }, svg); e.textContent = s; return e; };
+    lab(X0 - 12, 26, 'Illustrative breed spread', 'dp-lab dp-lab-strong');
+    lab(X0 - 12, 26 + LH, 'Activity, min / day');
+    lab(X0 - 12, HER_Y + (small ? 72 : 60), 'MZY-0002 · her 14-day window, 13 entries');
+    // today: 48 min. Typical for the breed, far below her own normal.
+    const T = 48, tx = xv(T);
+    const pct = Math.round(((T - mean) / mean) * 100);
+    svgEl('line', { class: 'dp-guide', x1: tx, x2: tx, y1: HER_Y - 10, y2: 82 }, late);
+    const tl = svgEl('text', { class: 'dp-lab dp-lab-strong', x: tx + 10, y: 78 }, late); tl.textContent = 'Today · 48 min';
+    const tl2 = svgEl('text', { class: 'dp-lab', x: tx + 10, y: 78 + LH }, late); tl2.textContent = 'Typical for the breed';
+    svgEl('circle', { class: 'dp-flag dp-a', cx: tx, cy: HER_Y, r: 5.2, style: '--d:1.8s' }, svg);
+    svgEl('circle', { class: 'dp-ring', cx: tx, cy: HER_Y, r: 10 }, late);
+    const big = svgEl('text', { class: 'dp-flag dp-big', x: tx + 18, y: HER_Y - (small ? 10 : 4) }, late); big.textContent = fmtPct(pct);
+    const big2 = svgEl('text', { class: 'dp-lab', x: tx + 18, y: HER_Y + (small ? 14 : 12) }, late); big2.textContent = 'for her';
+  }
+
+  /* ---------- Signals: Moozy's baseline rules, live on MZY-0002's record ----------
+     Same thresholds, rounding and wording as assets/js/baseline.js. */
+  function initDemo() {
+    const root = $('#demo');
+    if (!root) return;
+    const CONFIG = { flagDrop: 30, watchDrop: 20 };
+    const RANK = { nominal: 0, watch: 1, flag: 2 };
+    // [daysAgo, energy, activity]: the 13 entries in the 14 days before today
+    const HIST = [[14, 5, 110], [13, 4, 95], [12, 5, 120], [11, 4, 92], [10, 3, 68], [9, 4, 94], [8, 5, 105], [7, 4, 100], [6, 5, 115], [5, 4, 98], [4, 5, 108], [3, 4, 96], [2, 5, 104]];
+    const summarize = (vals) => {
+      const n = vals.length, mean = vals.reduce((a, b) => a + b, 0) / n;
+      const sd = Math.sqrt(vals.reduce((a, v) => a + (v - mean) ** 2, 0) / (n - 1));
+      return { n, mean, sd };
+    };
+    const base = { n: HIST.length, energy: summarize(HIST.map((h) => h[1])), activity: summarize(HIST.map((h) => h[2])) };
+    const levelForPct = (p) => (p <= -CONFIG.flagDrop ? 'flag' : p <= -CONFIG.watchDrop ? 'watch' : 'nominal');
+    function evaluate(e) {
+      const notes = [];
+      if (e.intake === 'low') notes.push({ level: 'flag', text: 'Barely ate' });
+      else if (e.intake === 'partial') notes.push({ level: 'watch', text: 'Ate only some of the food' });
+      const WORDS = {
+        activity: { flag: 'Much less active than usual', watch: 'Less active than usual' },
+        energy: { flag: 'Much lower energy than usual', watch: 'Lower energy than usual' },
+      };
+      for (const key of ['activity', 'energy']) {
+        const mean = base[key].mean;
+        const pct = Math.round(((e[key] - mean) / mean) * 100);
+        const level = levelForPct(pct);
+        if (level !== 'nominal') notes.push({ level, text: `${WORDS[key][level]} · ${fmtPct(pct)}` });
+      }
+      notes.sort((a, b) => RANK[b.level] - RANK[a.level]);
+      return { level: notes.length ? notes[0].level : 'nominal', notes };
+    }
+
+    const svg = $('#demo-chart'), act = $('#in-act'), out = $('#out-act');
+    const badge = $('#demo-badge'), notesEl = $('#demo-notes'), vs = $('#demo-vs');
+    const words = $$('.words span');
+    const PX0 = 46, PX1 = 600, PY0 = 18, PY1 = 246, MAX = 160;
+    const sx = (i) => PX0 + (i / 13) * (PX1 - PX0);
+    const sy = (v) => PY1 - (clamp(v, 0, MAX) / MAX) * (PY1 - PY0);
+    const A = base.activity;
+    const narrow = matchMedia('(max-width: 640px)').matches;
+    const COL = { nominal: '#30d158', watch: '#ff9f0a', flag: '#ff453a' };
+    [0, 40, 80, 120, 160].forEach((v) => {
+      svgEl('line', { class: 'dc-grid', x1: PX0, x2: PX1, y1: sy(v), y2: sy(v) }, svg);
+      const tx = svgEl('text', { class: 'dc-tick', x: PX0 - 10, y: sy(v) + 4, 'text-anchor': 'end' }, svg); tx.textContent = v;
+    });
+    const mt = svgEl('text', { class: 'dc-tick', x: PX0 - 10, y: PY0 - (narrow ? 22 : 8), 'text-anchor': 'end' }, svg); mt.textContent = 'min';
+    svgEl('rect', { class: 'dc-band', x: PX0, width: PX1 - PX0, y: sy(A.mean + A.sd), height: sy(A.mean - A.sd) - sy(A.mean + A.sd), rx: 4 }, svg);
+    svgEl('line', { class: 'dc-mean', x1: PX0, x2: PX1, y1: sy(A.mean), y2: sy(A.mean) }, svg);
+    svgEl('line', { class: 'dc-watch', x1: PX0, x2: PX1, y1: sy(A.mean * 0.8), y2: sy(A.mean * 0.8) }, svg);
+    svgEl('line', { class: 'dc-flag', x1: PX0, x2: PX1, y1: sy(A.mean * 0.7), y2: sy(A.mean * 0.7) }, svg);
+    const rl = (y, s, fill) => { const e = svgEl('text', { class: 'dc-lab', x: PX1 + 8, y: y + 4, fill }, svg); e.textContent = s; };
+    rl(sy(A.mean), 'μ', 'rgba(255,255,255,.7)');
+    rl(sy(A.mean * 0.8), MINUS + '20', COL.watch);
+    rl(sy(A.mean * 0.7), MINUS + '30', COL.flag);
+    HIST.forEach((h, i) => {
+      if (narrow ? i % 4 === 0 && i < 12 : i % 2 === 0) { const e = svgEl('text', { class: 'dc-tick', x: sx(i), y: PY1 + 24, 'text-anchor': 'middle' }, svg); e.textContent = 'D' + MINUS + h[0]; }
+    });
+    const tlab = svgEl('text', { class: 'dc-tick', x: sx(13), y: PY1 + 24, 'text-anchor': 'middle', fill: '#f5f5f7' }, svg); tlab.textContent = 'Today';
+    svgEl('polyline', { class: 'dc-line', points: HIST.map((h, i) => `${sx(i)},${sy(h[2])}`).join(' ') }, svg);
+    HIST.forEach((h, i) => svgEl('circle', { class: 'dc-pt', cx: sx(i), cy: sy(h[2]), r: 3.4 }, svg));
+    const live = svgEl('g', {}, svg);
+    const conn = svgEl('line', { class: 'dc-today-line', x1: sx(12), y1: sy(HIST[12][2]), x2: sx(13) }, live);
+    const halo = svgEl('circle', { class: 'dc-halo', cx: sx(13), r: 18 }, live);
+    const dot = svgEl('circle', { class: 'dc-today', cx: sx(13), r: 7 }, live);
+    const vl = svgEl('text', { class: 'dc-lab', x: sx(13) - 16, 'text-anchor': 'end' }, live);
+
+    const ENERGY = ['', 'very low', 'low', 'moderate', 'good', 'high'];
+    const dur = (m) => { const r = Math.round(m / 5) * 5, h = Math.floor(r / 60), mm = r % 60; return h ? `${h} h${mm ? ` ${mm} min` : ''}` : `${mm} min`; };
+    vs.textContent = `Her usual: ${ENERGY[Math.round(base.energy.mean)]} energy, about ${dur(A.mean)} active · from ${base.n} check-ins`;
+    const lw = $('#lw-energy');
+
+    const state = { activity: 48, energy: 4, intake: 'full' };
+    let lastLevel = '';
+    function update() {
+      const ev = evaluate(state);
+      const y = sy(state.activity), c = COL[ev.level];
+      [halo, dot].forEach((e) => e.setAttribute('cy', y));
+      dot.setAttribute('stroke', c); halo.setAttribute('fill', c);
+      conn.setAttribute('y2', y); conn.setAttribute('stroke', c);
+      vl.setAttribute('y', y + 4); vl.setAttribute('fill', c);
+      const pct = Math.round(((state.activity - A.mean) / A.mean) * 100);
+      vl.textContent = `${state.activity} min · ${fmtPct(pct)}`;
+      act.value = state.activity;
+      act.style.setProperty('--p', (state.activity / MAX) * 100 + '%');
+      out.textContent = state.activity + ' min';
+      if (lw) lw.textContent = ENERGY[state.energy].replace(/^./, (ch) => ch.toUpperCase());
+      if (ev.level !== lastLevel) {
+        lastLevel = ev.level;
+        badge.dataset.level = ev.level;
+        badge.textContent = ev.level === 'nominal' ? 'Nominal' : ev.level === 'watch' ? 'Watch' : 'Flag';
+        words.forEach((w) => w.classList.toggle('on', w.dataset.level === ev.level));
+      }
+      notesEl.innerHTML = ev.notes.length
+        ? ev.notes.map((n) => `<li data-level="${n.level}">${esc(n.text)}</li>`).join('')
+        : '<li data-level="nominal">Her usual self</li>';
+    }
+
+    let intro = null;
+    const cancelIntro = () => { if (intro) { cancelAnimationFrame(intro); intro = null; } };
+    act.addEventListener('input', () => { cancelIntro(); state.activity = Number(act.value); update(); });
+    $$('input[name="energy"]', root).forEach((r) => r.addEventListener('change', () => { cancelIntro(); state.energy = Number(r.value); update(); }));
+    $$('input[name="intake"]', root).forEach((r) => r.addEventListener('change', () => { cancelIntro(); state.intake = r.value; update(); }));
+    // Drag today's point: it stays under the finger, 1:1, from wherever it was grabbed.
+    let drag = null;
+    const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+    svg.addEventListener('pointerdown', (e) => {
+      const q = toSvg(e);
+      if (q.x < sx(12) + 10) return;
+      if (e.pointerType === 'touch' && e.target !== halo && e.target !== dot) return;
+      cancelIntro();
+      const onPoint = e.target === halo || e.target === dot;
+      drag = { offset: onPoint ? q.y - sy(state.activity) : 0 };
+      svg.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      if (!onPoint) { state.activity = Math.round(clamp(((PY1 - q.y) / (PY1 - PY0)) * MAX, 0, MAX)); update(); }
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const q = toSvg(e);
+      state.activity = Math.round(clamp(((PY1 - (q.y - drag.offset)) / (PY1 - PY0)) * MAX, 0, MAX));
+      update();
+    });
+    const end = () => { drag = null; };
+    svg.addEventListener('pointerup', end);
+    svg.addEventListener('pointercancel', end);
+
+    if (reduced() || !('IntersectionObserver' in window)) { update(); return; }
+    // Intro: a normal day slides into a flagged one. Any touch takes over at once.
+    state.activity = 104; update();
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now() + 500, from = 104, to = 48, len = 2600;
+      const tick = (now) => {
+        const p = clamp((now - t0) / len, 0, 1), k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        state.activity = Math.round(lerp(from, to, k)); update();
+        intro = p < 1 ? requestAnimationFrame(tick) : null;
+      };
+      intro = requestAnimationFrame(tick);
+    }, { threshold: 0.45 });
+    io.observe(root);
+  }
+
+  /* ---------- Environment: shared-space resolver and THI ---------- */
+  const PRESETS = {
+    cattle: { label: 'Cattle', min: -5, max: 25 }, horse: { label: 'Horse', min: 5, max: 25 },
+    sheep: { label: 'Sheep', min: 5, max: 25 }, goat: { label: 'Goat', min: 10, max: 27 },
+    pig: { label: 'Pig', min: 16, max: 22 }, chicken: { label: 'Chicken', min: 16, max: 27 },
+    dog: { label: 'Dog', min: 18, max: 29 }, cat: { label: 'Cat', min: 18, max: 29 },
+    rabbit: { label: 'Rabbit', min: 16, max: 22 }, chick: { label: 'Chicks, week 1', min: 32, max: 35, plural: true },
+  };
+  const deg = (v) => fmtNum(v) + ' °C';
+  const range = (a, b) => `${fmtNum(a)}–${b} °C`;
+
+  function initResolver() {
+    const root = $('#resolver');
+    if (!root) return;
+    const inputs = $$('input', root), svg = $('#res-chart'), out = $('#res-out');
+    const title = svg.querySelector('title');
+    const X0 = 96, X1 = 540, T0 = -10, T1 = 40;
+    const x = (t) => X0 + ((t - T0) / (T1 - T0)) * (X1 - X0);
+    const names = (list) => {
+      const n = list.map((p) => p.label);
+      return n.length < 3 ? n.join(' and ') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+    };
+    function draw() {
+      const sel = inputs.filter((i) => i.checked).map((i) => PRESETS[i.value]);
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (title) svg.appendChild(title);
+      svg.insertAdjacentHTML('beforeend', '<defs><pattern id="hatch-flag" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(215,0,21,.08)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d70015" stroke-width="1.2"/></pattern></defs>');
+      const n = Math.max(1, sel.length);
+      const AX = 14 + n * 26 + 30;
+      svg.setAttribute('viewBox', `0 0 560 ${AX + 26}`);
+      for (let t = T0; t <= T1; t += 10) {
+        svgEl('line', { class: 'rc-grid', x1: x(t), x2: x(t), y1: 6, y2: AX }, svg);
+        const e = svgEl('text', { class: 'rc-tick', x: x(t), y: AX + 18, 'text-anchor': 'middle' }, svg); e.textContent = fmtNum(t) + (t === T1 ? ' °C' : '');
+      }
+      svgEl('line', { class: 'rc-axis', x1: X0, x2: X1, y1: AX, y2: AX }, svg);
+      if (!sel.length) { out.textContent = 'Pick at least one resident.'; return; }
+      const hi = Math.max(...sel.map((p) => p.min)), lo = Math.min(...sel.map((p) => p.max));
+      const top = 14, rowH = 26, ok = hi <= lo;
+      const bandTop = top - 4, bandH = sel.length * rowH + 4;
+      if (ok) svgEl('rect', { class: 'rc-ok', x: x(hi), width: Math.max(1, x(lo) - x(hi)), y: bandTop, height: bandH, rx: 4 }, svg);
+      else svgEl('rect', { class: 'rc-bad', x: x(lo), width: x(hi) - x(lo), y: bandTop, height: bandH }, svg);
+      sel.forEach((p, i) => {
+        const y = top + i * rowH, bh = 8;
+        const bind = p.min === hi || p.max === lo;
+        svgEl('rect', { class: bind ? 'rc-bar rc-bar-bind' : 'rc-bar', x: x(p.min), width: x(p.max) - x(p.min), y: y + rowH / 2 - bh / 2, height: bh, rx: 4 }, svg);
+        const t = svgEl('text', { class: 'rc-name', x: X0 - 12, y: y + rowH / 2 + 4, 'text-anchor': 'end' }, svg); t.textContent = p.label;
+      });
+      const minBy = sel.filter((p) => p.min === hi), maxBy = sel.filter((p) => p.max === lo);
+      if (ok) {
+        const l = svgEl('text', { class: 'rc-ok-lab', x: (x(hi) + x(lo)) / 2, y: bandTop + bandH + 14, 'text-anchor': 'middle' }, svg);
+        l.textContent = range(hi, lo);
+        out.innerHTML = sel.length === 1
+          ? `Allowed <b>${range(hi, lo)}</b>, straight from the ${esc(sel[0].label)} preset.`
+          : `Allowed <b>${range(hi, lo)}</b>. The minimum is set by ${esc(names(minBy))}, the maximum by ${esc(names(maxBy))}.`;
+      } else {
+        const verb = (list, s, p) => (list.length > 1 || list[0].plural ? p : s);
+        out.innerHTML = `<b class="bad">Conflict.</b> ${esc(names(minBy))} ${verb(minBy, 'needs', 'need')} at least ${deg(hi)}; ${esc(names(maxBy))} ${verb(maxBy, 'tolerates', 'tolerate')} at most ${deg(lo)}. No range works, so Moozy says so instead of guessing.`;
+      }
+    }
+    inputs.forEach((i) => i.addEventListener('change', draw));
+    draw();
+  }
+
+  function initTHI() {
+    const tIn = $('#in-t'), rhIn = $('#in-rh');
+    if (!tIn) return;
+    const num = $('#thi-num'), badge = $('#thi-badge'), f = $('#thi-f'), needle = $('#thi-needle');
+    const outT = $('#out-t'), outRH = $('#out-rh');
+    const thi = (tC, rh) => { const tF = (tC * 9) / 5 + 32; return Math.round((tF - (0.55 - 0.0055 * rh) * (tF - 58)) * 10) / 10; };
+    function update() {
+      const t = Number(tIn.value), rh = Number(rhIn.value), v = thi(t, rh);
+      const lvl = v >= 72 ? 'flag' : v >= 68 ? 'watch' : 'nominal';
+      num.textContent = fmtNum(v, 1);
+      badge.dataset.level = lvl; badge.textContent = lvl === 'flag' ? 'Flag' : lvl === 'watch' ? 'Watch' : 'Nominal';
+      f.textContent = `${fmtNum((t * 9) / 5 + 32, 1)} °F · ${rh} % RH`;
+      needle.style.setProperty('--x', clamp((v - 50) / 40, 0, 1) * 100 + '%');
+      outT.textContent = fmtNum(t, 1) + ' °C'; outRH.textContent = rh + ' %';
+      tIn.style.setProperty('--p', (t / 40) * 100 + '%'); rhIn.style.setProperty('--p', rh + '%');
+    }
+    tIn.addEventListener('input', update); rhIn.addEventListener('input', update);
+    update();
+  }
+
+  /* ---------- Species guide: rows open in place ---------- */
+  function initSpecies() {
+    const sp = $('#sp');
+    if (!sp) return;
+    const toggle = (item, open) => {
+      const o = open == null ? !item.classList.contains('open') : open;
+      item.classList.toggle('open', o);
+      $('.sp-row', item).setAttribute('aria-expanded', String(o));
+    };
+    $$('.sp-item', sp).forEach((it) => $('.sp-row', it).addEventListener('click', () => toggle(it)));
+    const fromHash = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('sp-item')) toggle(t, true); };
+    addEventListener('hashchange', fromHash); fromHash();
+  }
+
+  /* ---------- Waitlist ----------
+     Posts straight to the email provider (no server of ours). The endpoint
+     lives in data-endpoint on the form. fetch keeps the visitor on the page;
+     without JS the form still posts into a hidden frame. */
+  function initWaitlist() {
+    const form = $('#wl-form');
+    if (!form) return;
+    const email = $('#wl-email', form), status = $('#wl-status', form), btn = $('.wl-btn', form);
+    const endpoint = (form.dataset.endpoint || '').trim();
+    if (endpoint) form.action = endpoint;
+    const RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const reset = $('#wl-reset', form);
+    const KEY = 'herd-waitlist';
+    const say = (state, msg) => { form.dataset.state = state; status.textContent = msg; };
+    const mask = (v) => { const [u, d] = v.split('@'); return u.slice(0, 1) + '•••@' + d; };
+    const remember = (v) => { try { localStorage.setItem(KEY, JSON.stringify({ who: mask(v), at: Date.now() })); } catch (_) {} };
+    const recall = () => {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return null;
+        if (raw === '1') return { who: '' };
+        const o = JSON.parse(raw);
+        return o && typeof o === 'object' ? o : null;
+      } catch (_) { return null; }
+    };
+    const joined = (on) => {
+      document.documentElement.classList.toggle('wl-joined', on);
+      if (reset) reset.hidden = !on;
+    };
+    const showJoined = (who) => {
+      say('done', who
+        ? 'You’re on the waitlist as ' + who + '. We’ll email you when a spot opens.'
+        : 'You’re on the waitlist. We’ll email you when a spot opens.');
+      joined(true);
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = email.value.trim();
+      if (form.elements.website && form.elements.website.value) return; // bot
+      if (!RE.test(v)) { say('error', 'That email doesn’t look right. Check it and try again.'); email.focus(); return; }
+      if (!endpoint) { say('error', 'The waitlist isn’t open yet. Check back soon.'); return; }
+      btn.disabled = true; say('busy', 'Adding you…');
+      try {
+        const body = new FormData(form);
+        body.delete('website');
+        await fetch(endpoint, { method: 'POST', body, mode: 'no-cors' });
+        remember(v);
+        say('done', 'Almost there. Open the email from Moozy and tap the confirm link to keep your spot.');
+        joined(true);
+      } catch (_) {
+        say('error', 'Couldn’t reach the waitlist. Check your connection and try again.');
+      } finally { btn.disabled = false; }
+    });
+    email.addEventListener('input', () => { if (form.dataset.state === 'error') say('', ''); });
+    if (reset) reset.addEventListener('click', () => {
+      try { localStorage.removeItem(KEY); } catch (_) {}
+      joined(false); say('', ''); email.value = ''; email.focus();
+    });
+    const saved = recall();
+    if (saved) showJoined(saved.who || '');
+  }
+
+  initNav();
+  initMenu();
+  initReveal();
+  initGalleries();
+  initDotplot();
+  initDemo();
+  initResolver();
+  initTHI();
+  initSpecies();
+  initWaitlist();
+})();
+</script>
+</body>
+</html>

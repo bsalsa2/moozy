@@ -6,6 +6,7 @@
    steps back to plain fades when the visitor asks for reduced motion. */
 (() => {
   'use strict';
+  window.__moozy = true;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
