@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moozy — AI eyes on every animal, for wildlife rescue and rewilding</title>
 <meta name="description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
-<meta name="theme-color" content="#07100B">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moozy — AI eyes on every animal, for wildlife rescue and rewilding">
 <meta property="og:description" content="Moozy is building an autonomous AI system of cameras and drones that watches animal behavior 24/7 for wildlife rescue, conservation and rewilding. It starts today with one-tap check-ins that learn each animal&rsquo;s own normal.">
@@ -22,10 +24,7 @@
 <meta name="twitter:image" content="https://bsalsa2.github.io/moozy/assets/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Moozy","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://bsalsa2.github.io/moozy/","description":"Per-animal health records that flag when an animal drifts from its own 14-day baseline in energy, activity and appetite, plus living-space monitoring for temperature, humidity, CO2, ammonia and heat stress. Presets for 9 species from cats to cattle."}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..500&family=Martian+Mono:wdth,wght@75..112.5,200..600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=9e41c7a0">
+<link rel="stylesheet" href="assets/site.css?v=a11e0001">
 <script>document.documentElement.classList.add('js');</script>
 <script data-goatcounter="https://bsalsa02.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -61,278 +60,292 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
     <symbol id="i-lock" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1" fill="currentColor"/><path d="M3.2 6V4.2a2.8 2.8 0 0 1 5.6 0V6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   </defs>
 </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-play" viewBox="0 0 16 18"><path d="M1 1.8v14.4a1 1 0 0 0 1.5.86l12.3-7.2a1 1 0 0 0 0-1.72L2.5.94A1 1 0 0 0 1 1.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 9 14"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 9 14"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav" data-tone="dark">
-  <a class="brand" href="#top" aria-label="Moozy, back to top">
-    <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
-    <span class="brand-txt">moozy<small>Wildlife AI</small></span>
-  </a>
-  <div class="nav-mid">
-  <nav class="nav-index" aria-label="Sections">
-    <div class="nav-col"><a href="#mission"><i>01</i>Mission</a><a href="#roadmap"><i>02</i>The path</a></div>
-    <div class="nav-col"><a href="#pilot"><i>03</i>Free pilot</a><a href="#problem"><i>04</i>Today&rsquo;s app</a></div>
-    <div class="nav-col"><a href="#signals"><i>05</i>Signals</a><a href="#environment"><i>06</i>Environment</a></div>
-    <div class="nav-col"><a href="#principles"><i>07</i>Principles</a><a href="sponsors.html"><i>08</i>Sponsors</a></div>
-  </nav>
-  <div class="nav-status" aria-hidden="true">
-    <div class="nav-cell"><small>You are in</small><span id="nav-section">Intro</span></div>
-  </div>
-  </div>
-  <button class="nav-sheet" id="sheet-open" type="button" aria-expanded="false" aria-controls="sheet"><span class="nsb-n" id="sheet-n" aria-hidden="true"></span><span>Sections</span></button>
-  <a class="nav-cta nav-cta-wl" href="#waitlist" aria-label="Join the waitlist"><span>Join waitlist</span><b aria-hidden="true">+</b></a>
-  <a class="nav-cta" href="sponsors.html" aria-label="Sponsor Moozy"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>Sponsor</span></a>
-</header>
-
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-scrim" data-close></div>
-  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
-    <div class="sheet-drag">
-      <i class="sheet-grab" aria-hidden="true"></i>
-      <div class="sheet-head"><p class="micro" id="sheet-t">Jump to a section</p><button class="sheet-x" type="button" data-close aria-label="Close">&times;</button></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Moozy, back to top">
+      <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand-txt">moozy</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#mission">Mission</a>
+      <a href="#roadmap">The path</a>
+      <a href="#pilot">Free pilot</a>
+      <a href="#problem">Today&rsquo;s app</a>
+      <a href="#signals">Signals</a>
+      <a href="#environment">Environment</a>
+      <a href="#principles">Principles</a>
+      <a href="demo.html">Field test</a>
+      <a href="sponsors.html">Sponsors</a>
+    </nav>
+    <div class="nav-sub">
+      <a class="btn btn-sm" href="#waitlist">Join waitlist</a>
+      <button class="nav-menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
-    <ol class="sheet-list">
-        <li><a href="#mission"><span>01</span>Mission</a></li>
-        <li><a href="#roadmap"><span>02</span>The path</a></li>
-        <li><a href="#pilot"><span>03</span>Free pilot</a></li>
-        <li><a href="#problem"><span>04</span>Today&rsquo;s app</a></li>
-        <li><a href="#signals"><span>05</span>Signals</a></li>
-        <li><a href="#environment"><span>06</span>Environment</a></li>
-        <li><a href="#species"><span>07</span>Species guide</a></li>
-        <li><a href="sponsors.html"><span>08</span>Sponsor Moozy</a></li>
-    </ol>
-    <a class="sheet-cta sheet-cta-wl" href="#waitlist">Join the waitlist <b aria-hidden="true">+</b></a>
-    <a class="sheet-cta" href="sponsors.html"><svg aria-hidden="true"><use href="#i-heart"/></svg>Sponsor Moozy</a>
+  </div>
+</header>
+<div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+<div class="menu" id="menu">
+  <div class="wrap">
+    <ul>
+      <li class="menu-li"><a href="#mission">Mission</a></li>
+      <li class="menu-li"><a href="#roadmap">The path</a></li>
+      <li class="menu-li"><a href="#pilot">Free pilot</a></li>
+      <li class="menu-li"><a href="#problem">Today&rsquo;s app</a></li>
+      <li class="menu-li"><a href="#signals">Signals</a></li>
+      <li class="menu-li"><a href="demo.html">AI field test</a></li>
+      <li class="menu-li"><a href="sponsors.html">Sponsor Moozy</a></li>
+    </ul>
+    <div class="actions menu-li">
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <a class="link" href="mailto:trymoozy@gmail.com">trymoozy@gmail.com</a>
+    </div>
   </div>
 </div>
 
 <main id="main">
 
-<!-- 000 · HERO ============================================================ -->
-<section class="hero hero-v2" id="top" data-tone="dark" data-name="Intro">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="sec-head hero-head">
-      <span class="micro hero-kicker"><span class="dot dot-live" aria-hidden="true"></span>Wildlife AI &middot; early access</span>
-      <span class="sec-name">For rescue, conservation and rewilding</span>
+<!-- Hero ================================================================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="dot dot-live" aria-hidden="true"></span>Wildlife AI &middot; early access</p>
+    <h1 class="t-hero rv">AI eyes on every animal. <span class="gray">Day and night.</span></h1>
+    <p class="t-lead rv">Moozy is building cameras and drones that learn what normal looks like for each animal, and alert a person the moment one drifts from it.</p>
+    <div class="actions rv">
+      <a class="btn" href="#pilot" data-pilot="hero">Free pilot for wildlife centers</a>
+      <a class="link" href="sponsors.html">Sponsor Moozy</a>
     </div>
-    <h1 class="display hero-title" data-split><span>AI eyes on</span><span>every animal.</span><span>Day and night.</span></h1>
-    <div class="hero-foot">
-      <p class="lead hero-lead" data-reveal>Moozy is building cameras and drones that learn what normal looks like for each animal, and alert a person the moment one drifts from it.</p>
-      <div class="hero-actions" data-reveal>
-        <a class="pill pill-solid" href="#pilot" data-pilot="hero"><span>Free pilot for<br>wildlife centers</span><b aria-hidden="true">+</b></a>
-        <a class="pill" href="sponsors.html"><span>Sponsor<br>Moozy</span><b aria-hidden="true">+</b></a>
-      </div>
+    <p class="hero-for rv">For rescue, conservation and rewilding</p>
+    <a class="shot rv" href="demo.html" aria-label="Watch the AI field test on real trail-cam footage">
+      <img src="assets/demo/field-test-poster.jpg" width="1280" height="720" alt="Night trail-camera frame of two coyotes, each boxed and labeled by Moozy with an ID, an activity score and time on screen." fetchpriority="high">
+      <span class="shot-cap">
+        <p>See the AI on real trail-cam footage<span>32 of 40 animals found, 0 false alarms, on 55 clips from trail cameras near Seattle.</span></p>
+        <span class="shot-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- Mission ============================================================== -->
+<section class="sec sec-alt" id="mission">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The mission &middot; why Moozy exists</p>
+      <h2 class="t-xl">Watch over the wild.</h2>
+    </div>
+    <div class="mission-body">
+      <p class="t-lead rv">Animals hide pain. In a rehab ward or a release site, the first sign of trouble is a small change in behavior, and nobody can watch every animal around the clock.</p>
+      <p class="t-body rv">Moozy is building a fully autonomous monitoring system: AI cameras and drones that track each animal&rsquo;s behavior 24/7, learn what normal looks like for that one animal, and alert a person the moment something drifts. From the first night in intake to months after release.</p>
+    </div>
+    <ul class="stats">
+      <li class="card stat rv"><b>24/7</b><span>Eyes on every animal, without more staff</span></li>
+      <li class="card stat rv"><b>1:1</b><span>Each animal judged against its own normal</span></li>
+      <li class="card stat rv"><b>0</b><span>Cost for wildlife centers in the pilot</span></li>
+    </ul>
+    <div class="notes2">
+      <p class="card note rv"><b>The long-term goal</b>A network of Moozy conservation centers, one for each endangered species, that breed animals and return them to the wild, with every animal watched over by its own baseline.</p>
+      <p class="card note rv"><b>Where we are today</b>The cameras and drones are the destination, not the product yet. What works right now is step one, a one-tap daily check-in app that builds each animal&rsquo;s baseline. That baseline is what the AI will learn from.</p>
     </div>
   </div>
 </section>
 
-<!-- 0A · MISSION ========================================================= -->
-<section class="sec sec-mission" id="mission" data-tone="dark" data-name="Mission">
+<!-- The path + free pilot ================================================ -->
+<section class="sec" id="roadmap">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">The mission</span><span class="hatch" aria-hidden="true"></span><span class="sec-name">Why Moozy exists</span></div>
-    <div class="mission">
-      <h2 class="display mission-word" data-split><span>Watch</span><span>over the</span><span>wild.</span></h2>
-      <div class="mission-copy">
-        <p class="lead" data-reveal>Animals hide pain. In a rehab ward or a release site, the first sign of trouble is a small change in behavior, and nobody can watch every animal around the clock.</p>
-        <p class="body" data-reveal>Moozy is building a fully autonomous monitoring system: AI cameras and drones that track each animal&rsquo;s behavior 24/7, learn what normal looks like for that one animal, and alert a person the moment something drifts. From the first night in intake to months after release.</p>
-        <ul class="mission-stats" data-reveal>
-          <li><b class="num">24/7</b><span class="micro">Eyes on every animal, without more staff</span></li>
-          <li><b class="num">1:1</b><span class="micro">Each animal judged against its own normal</span></li>
-          <li><b class="num">0</b><span class="micro">Cost for wildlife centers in the pilot</span></li>
-        </ul>
-        <p class="mission-honest mission-goal small" data-reveal><b>The long-term goal:</b> a network of Moozy conservation centers, one for each endangered species, that breed animals and return them to the wild, with every animal watched over by its own baseline.</p>
-        <p class="mission-honest small" data-reveal><b>Where we are today:</b> the cameras and drones are the destination, not the product yet. What works right now is step one, a one-tap daily check-in app that builds each animal&rsquo;s baseline. That baseline is what the AI will learn from.</p>
-      </div>
+    <div class="head rv">
+      <p class="eyebrow">The path &middot; four phases</p>
+      <h2 class="t-h2">From a one-tap check-in to an autonomous watch over the wild.</h2>
     </div>
-  </div>
-</section>
-
-<!-- 0B · ROADMAP ========================================================= -->
-<section class="sec sec-roadmap" id="roadmap" data-tone="light" data-name="The path">
-  <div class="wrap">
-    <div class="sec-head"><span class="tag">The path</span><span class="hatch" aria-hidden="true"></span><span class="sec-name">Four phases</span></div>
-    <h2 class="headline roadmap-title" data-reveal>From a one-tap check-in to an autonomous watch over the wild.</h2>
-    <ol class="phases">
-      <li class="phase is-live" data-reveal>
-        <p class="micro phase-n">Phase 01 <span class="phase-badge">Live now</span></p>
-        <h3>One-tap check-ins</h3>
-        <p class="small">Normal, Off or Worried, once a day per animal. Moozy builds each animal&rsquo;s own baseline and flags the day it drifts. Free to pilot today.</p>
+    <ol class="gallery" id="phases" data-gallery>
+      <li class="card phase is-live rv">
+        <p class="phase-n">Phase 01 <span class="badge-s"><span class="dot" aria-hidden="true"></span>Live now</span></p>
+        <h3 class="t-h3">One-tap check-ins</h3>
+        <p class="t-small">Normal, Off or Worried, once a day per animal. Moozy builds each animal&rsquo;s own baseline and flags the day it drifts. Free to pilot today.</p>
       </li>
-      <li class="phase" data-reveal>
-        <p class="micro phase-n">Phase 02 <span class="phase-badge">Next</span></p>
-        <h3>AI cameras on farms</h3>
-        <p class="small">Low-cost cameras score activity, posture and feeding automatically, so the baseline fills itself in. No daily logging needed.</p>
+      <li class="card phase rv">
+        <p class="phase-n">Phase 02 <span class="badge-s">Next</span></p>
+        <h3 class="t-h3">AI cameras on farms</h3>
+        <p class="t-small">Low-cost cameras score activity, posture and feeding automatically, so the baseline fills itself in. No daily logging needed.</p>
       </li>
-      <li class="phase" data-reveal>
-        <p class="micro phase-n">Phase 03 <span class="phase-badge">Building toward</span></p>
-        <h3>24/7 wildlife rehab</h3>
-        <p class="small">Continuous monitoring from intake to release. Overnight alerts for the patient that stops eating or starts pacing, and evidence for the release decision.</p>
+      <li class="card phase rv">
+        <p class="phase-n">Phase 03 <span class="badge-s">Building toward</span></p>
+        <h3 class="t-h3">24/7 wildlife rehab</h3>
+        <p class="t-small">Continuous monitoring from intake to release. Overnight alerts for the patient that stops eating or starts pacing, and evidence for the release decision.</p>
       </li>
-      <li class="phase" data-reveal>
-        <p class="micro phase-n">Phase 04 <span class="phase-badge">The vision</span></p>
-        <h3>Autonomous rewilding</h3>
-        <p class="small">Drones and camera networks at release sites follow released animals, track how they settle, and call in help when one is struggling. Then Moozy&rsquo;s own conservation centers, breeding endangered species for release.</p>
+      <li class="card phase rv">
+        <p class="phase-n">Phase 04 <span class="badge-s">The vision</span></p>
+        <h3 class="t-h3">Autonomous rewilding</h3>
+        <p class="t-small">Drones and camera networks at release sites follow released animals, track how they settle, and call in help when one is struggling. Then Moozy&rsquo;s own conservation centers, breeding endangered species for release.</p>
       </li>
     </ol>
+    <div class="gal-ctl gal-ctl-auto" data-gallery-ctl="phases">
+      <button class="gal-btn" type="button" data-dir="-1" aria-label="Previous phase"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="gal-btn" type="button" data-dir="1" aria-label="Next phase"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
 
-    <div class="pilot" id="pilot" data-reveal>
-      <div class="pilot-copy">
-        <p class="micro pilot-tag"><span class="dot dot-live" aria-hidden="true"></span>For wildlife centers &middot; free pilot</p>
-        <h2 class="pilot-title">Run a free pilot at your center.</h2>
-        <p class="body">We&rsquo;re looking for 5 to 10 wildlife rehab centers and sanctuaries to shape Moozy with us. Free for nonprofits. Your team logs patients with one tap, and you get a direct line to the founder and a say in what the cameras learn to see first.</p>
+    <div class="pilot rv" id="pilot">
+      <div>
+        <p class="eyebrow"><span class="dot dot-live" aria-hidden="true"></span>For wildlife centers &middot; free pilot</p>
+        <h2 class="t-h2">Run a free pilot at your center.</h2>
+        <p class="t-body">We&rsquo;re looking for 5 to 10 wildlife rehab centers and sanctuaries to shape Moozy with us. Free for nonprofits. Your team logs patients with one tap, and you get a direct line to the founder and a say in what the cameras learn to see first.</p>
       </div>
       <div class="pilot-act">
-        <a class="pilot-btn" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="roadmap">Email us about a pilot <b aria-hidden="true">&rarr;</b></a>
-        <p class="micro pilot-mail">trymoozy@gmail.com &middot; reply within a day</p>
-        <a class="pilot-alt micro" href="#waitlist">Not a center? Join the waitlist</a>
-        <a class="pilot-alt micro" href="sponsors.html">Want to back Moozy? Become a sponsor</a>
+        <a class="btn btn-light" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="roadmap">Email us about a pilot</a>
+        <p class="pilot-mail">trymoozy@gmail.com &middot; reply within a day</p>
+        <div class="pilot-alt">
+          <a class="link" href="#waitlist">Not a center? Join the waitlist</a>
+          <a class="link" href="sponsors.html">Want to back Moozy? Become a sponsor</a>
+          <a class="link" href="demo.html">See the AI on real trail-cam footage</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 001 · PROBLEM ========================================================= -->
-<section class="sec sec-problem" id="problem" data-tone="light" data-name="The problem">
-  <div class="rails" aria-hidden="true"><i></i><i></i><i></i></div>
+<!-- Today's app ========================================================== -->
+<section class="sec sec-alt" id="problem">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="pips" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="sec-name">Phase 01 &middot; today&rsquo;s app</span>
+    <div class="head rv">
+      <p class="eyebrow">Phase 01 &middot; today&rsquo;s app</p>
+      <h2 class="t-xl">Average is a blind spot.</h2>
+      <p class="t-lead">The herd average is hiding the animal that&rsquo;s sick.</p>
     </div>
     <div class="problem">
-      <figure class="dotplot" id="dotplot">
+      <figure class="card dotplot" id="dotplot">
         <svg viewBox="0 0 720 470" role="img" aria-labelledby="dotplot-t"><title id="dotplot-t">An illustrative spread of daily activity for a breed, with one dog's last 14 days clustered near 100 minutes. Today she logged 48 minutes: typical for the breed, 52 percent below her own baseline.</title></svg>
       </figure>
-      <h2 class="display problem-word" data-split><span>Average</span><span>is a</span><span>blind spot</span></h2>
-      <p class="headline problem-headline" data-reveal>The herd average is hiding the animal that&rsquo;s sick.</p>
-      <div class="problem-copy" data-reveal>
-        <span class="pulse" aria-hidden="true"></span>
-        <p class="caps">And Moozy is the record that finds it.</p>
-        <p class="body">Breed charts and herd averages describe a population. Illness happens to an individual. A Bernese who has always walked less than the chart says isn&rsquo;t sick, and a poodle who drops to the chart&rsquo;s average might be. Moozy keeps a continuous lifecycle record for each animal, learns what normal looks like for that one animal, and flags the day it drifts.</p>
-        <a class="pill" href="#baseline"><span>How the baseline<br>works</span><b aria-hidden="true">+</b></a>
+      <div class="problem-copy rv">
+        <strong>And Moozy is the record that finds it.</strong>
+        <p class="t-body">Breed charts and herd averages describe a population. Illness happens to an individual. A Bernese who has always walked less than the chart says isn&rsquo;t sick, and a poodle who drops to the chart&rsquo;s average might be. Moozy keeps a continuous lifecycle record for each animal, learns what normal looks like for that one animal, and flags the day it drifts.</p>
+        <a class="link" href="#baseline">How the baseline works</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 002 · BASELINE ======================================================== -->
-<section class="sec sec-baseline" id="baseline" data-tone="light" data-name="Baseline">
+<!-- Baseline ============================================================= -->
+<section class="sec" id="baseline">
   <div class="wrap">
-    <div class="stats" data-reveal>
-      <div class="stats-lead"><span class="pulse" aria-hidden="true"></span><p>Every animal is judged by four numbers:</p></div>
-      <div class="stat"><small aria-hidden="true">&nbsp;</small><b class="num" data-count="14">14</b><span>days in every baseline window</span></div>
-      <div class="stat"><small aria-hidden="true">&nbsp;</small><b class="num" data-count="3">3</b><span>entries before a baseline calibrates</span></div>
-      <div class="stat"><small>Watch at</small><b class="num">&minus;20%</b><span>below its own mean</span></div>
-      <div class="stat"><small>Flag at</small><b class="num">&minus;30%</b><span>below its own mean</span></div>
+    <div class="head rv">
+      <h2 class="t-h2">Every animal is judged by four numbers.</h2>
+    </div>
+    <div class="nums">
+      <div class="card stat rv"><small>&nbsp;</small><b>14</b><span>days in every baseline window</span></div>
+      <div class="card stat rv"><small>&nbsp;</small><b>3</b><span>entries before a baseline calibrates</span></div>
+      <div class="card stat rv"><small>Watch at</small><b>&minus;20%</b><span>below its own mean</span></div>
+      <div class="card stat rv"><small>Flag at</small><b>&minus;30%</b><span>below its own mean</span></div>
     </div>
 
     <div class="one">
-      <div class="one-ring" data-reveal>
-        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="url(#g-ring)" stroke-width="1.2"/></svg>
-        <b class="num" data-count="1">1</b>
-      </div>
-      <div class="one-body">
-        <p class="lead-xl" data-reveal>One baseline per animal.</p>
-        <div class="one-row" data-reveal>
-          <p class="caps">Not a breed average. Not a herd norm.</p>
-          <p class="small">Its own previous 14 days. An entry is never part of its own baseline.</p>
-        </div>
-        <ul class="species-row" aria-label="Species with presets"><li><svg aria-hidden="true"><use href="#sp-cattle"/></svg><span class="sr-only">Cattle</span></li><li><svg aria-hidden="true"><use href="#sp-horse"/></svg><span class="sr-only">Horse</span></li><li><svg aria-hidden="true"><use href="#sp-sheep"/></svg><span class="sr-only">Sheep</span></li><li><svg aria-hidden="true"><use href="#sp-goat"/></svg><span class="sr-only">Goat</span></li><li><svg aria-hidden="true"><use href="#sp-pig"/></svg><span class="sr-only">Pig</span></li><li><svg aria-hidden="true"><use href="#sp-chicken"/></svg><span class="sr-only">Chicken</span></li><li><svg aria-hidden="true"><use href="#sp-dog"/></svg><span class="sr-only">Dog</span></li><li><svg aria-hidden="true"><use href="#sp-cat"/></svg><span class="sr-only">Cat</span></li><li><svg aria-hidden="true"><use href="#sp-rabbit"/></svg><span class="sr-only">Rabbit</span></li></ul>
+      <div class="one-1 rv" aria-hidden="true">1</div>
+      <div class="one-body rv">
+        <p class="t-xl">One baseline per animal.</p>
+        <strong>Not a breed average. Not a herd norm.</strong>
+        <p class="t-small">Its own previous 14 days. An entry is never part of its own baseline.</p>
+        <ul class="species-row" aria-label="Species with presets">
+          <li><svg aria-hidden="true"><use href="#sp-cattle"/></svg><span class="sr-only">Cattle</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-horse"/></svg><span class="sr-only">Horse</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-sheep"/></svg><span class="sr-only">Sheep</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-goat"/></svg><span class="sr-only">Goat</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-pig"/></svg><span class="sr-only">Pig</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-chicken"/></svg><span class="sr-only">Chicken</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-dog"/></svg><span class="sr-only">Dog</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-cat"/></svg><span class="sr-only">Cat</span></li>
+          <li><svg aria-hidden="true"><use href="#sp-rabbit"/></svg><span class="sr-only">Rabbit</span></li>
+        </ul>
       </div>
     </div>
 
-    <div class="answer">
-      <div class="rails rails-in" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="caps-lg" data-reveal>The answer is</p>
-      <h2 class="display answer-word" data-split><span>Individual,</span></h2>
-      <p class="lead answer-lead" data-reveal>a continuous, day-by-day lifecycle record that compares every entry with the same animal&rsquo;s previous 14 days, and says exactly why it raised a flag. Energy, activity, intake, wake time, behavior and anomalies, logged in under a minute.</p>
-      <a class="pill pill-wide" href="#signals" data-reveal><span>Try the live preview<br>on a real record</span><b aria-hidden="true">+</b></a>
+    <div class="answer rv">
+      <p class="answer-pre">The answer is</p>
+      <h2 class="t-hero">Individual,</h2>
+      <p class="t-lead">a continuous, day-by-day lifecycle record that compares every entry with the same animal&rsquo;s previous 14 days, and says exactly why it raised a flag. Energy, activity, intake, wake time, behavior and anomalies, logged in under a minute.</p>
+      <a class="link" href="#signals">Try the live preview on a real record</a>
     </div>
   </div>
 </section>
 
-<!-- 003 · SIGNALS ========================================================= -->
-<section class="sec sec-signals" id="signals" data-tone="dark" data-name="Signals">
+<!-- Signals ============================================================== -->
+<section class="sec sec-dark" id="signals">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="sec-name">Signals</span>
+    <div class="head head-c rv">
+      <p class="eyebrow">Signals</p>
+      <h2 class="t-h2">Every flag comes with a reason you can read.</h2>
     </div>
-    <div class="signals">
-      <div class="signals-words" aria-hidden="true">
-        <span data-level="nominal">Nominal</span>
-        <span data-level="watch">Watch</span>
-        <span data-level="flag">Flag</span>
+    <div class="words" aria-hidden="true">
+      <span data-level="nominal">Nominal</span>
+      <span data-level="watch">Watch</span>
+      <span data-level="flag">Flag</span>
+    </div>
+    <div class="demo rv" id="demo">
+      <div class="demo-head">
+        <span><b>MZY-0002</b> &middot; Dog &middot; Poodle (standard) &middot; FS &middot; 3 y</span>
+        <span class="demo-live"><i class="dot dot-live" aria-hidden="true"></i>Live preview</span>
       </div>
-      <div class="demo" id="demo">
-        <div class="demo-head">
-          <span class="micro"><b>MZY-0002</b> &middot; Dog &middot; Poodle (standard) &middot; FS &middot; 3 y</span>
-          <span class="micro demo-live"><i class="dot dot-live"></i>Live preview</span>
+      <svg class="demo-chart" id="demo-chart" viewBox="0 0 640 290" role="img" aria-labelledby="demo-chart-t"><title id="demo-chart-t">Activity over the 13 logged days before today, with the baseline band, and today's value.</title></svg>
+      <div class="demo-controls">
+        <div class="ctl">
+          <div class="ctl-top"><label for="in-act">Activity today</label><output id="out-act" for="in-act">48 min</output></div>
+          <input type="range" id="in-act" min="0" max="160" step="1" value="48">
         </div>
-        <svg class="demo-chart" id="demo-chart" viewBox="0 0 640 300" role="img" aria-labelledby="demo-chart-t"><title id="demo-chart-t">Activity over the 13 logged days before today, with the baseline band, and today's value.</title></svg>
-        <div class="demo-controls">
-          <div class="ctl ctl-act">
-            <label class="micro" for="in-act">Activity today</label>
-            <output class="num" id="out-act" for="in-act">48 min</output>
-            <input type="range" id="in-act" min="0" max="160" step="1" value="48">
+        <fieldset class="ctl">
+          <legend><span>Energy</span> <span class="lw" id="lw-energy">Good</span></legend>
+          <div class="seg-row">
+            <label><input type="radio" name="energy" value="1"><span>1</span></label>
+            <label><input type="radio" name="energy" value="2"><span>2</span></label>
+            <label><input type="radio" name="energy" value="3"><span>3</span></label>
+            <label><input type="radio" name="energy" value="4" checked><span>4</span></label>
+            <label><input type="radio" name="energy" value="5"><span>5</span></label>
           </div>
-          <fieldset class="ctl seg">
-            <legend class="micro">Energy <span class="lw" id="lw-energy">Good</span></legend>
-            <div class="seg-row">
-              <label><input type="radio" name="energy" value="1"><span>1</span></label>
-              <label><input type="radio" name="energy" value="2"><span>2</span></label>
-              <label><input type="radio" name="energy" value="3"><span>3</span></label>
-              <label><input type="radio" name="energy" value="4" checked><span>4</span></label>
-              <label><input type="radio" name="energy" value="5"><span>5</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="ctl seg">
-            <legend class="micro">Food eaten</legend>
-            <div class="seg-row">
-              <label><input type="radio" name="intake" value="full" checked><span>All</span></label>
-              <label><input type="radio" name="intake" value="partial"><span>Some</span></label>
-              <label><input type="radio" name="intake" value="low"><span>Little</span></label>
-            </div>
-          </fieldset>
-        </div>
-        <div class="demo-result" id="demo-result" aria-live="polite">
-          <span class="badge" id="demo-badge" data-level="nominal">Nominal</span>
-          <ul class="notes" id="demo-notes"></ul>
-          <p class="micro demo-vs" id="demo-vs"></p>
-        </div>
+        </fieldset>
+        <fieldset class="ctl">
+          <legend>Food eaten</legend>
+          <div class="seg-row">
+            <label><input type="radio" name="intake" value="full" checked><span>All</span></label>
+            <label><input type="radio" name="intake" value="partial"><span>Some</span></label>
+            <label><input type="radio" name="intake" value="low"><span>Little</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="demo-result" aria-live="polite">
+        <span class="badge" id="demo-badge" data-level="nominal">Nominal</span>
+        <ul class="notes" id="demo-notes"></ul>
+        <p class="demo-vs" id="demo-vs"></p>
       </div>
     </div>
-    <div class="signals-foot">
-      <p class="headline" data-reveal>Every flag comes with a reason you can read.</p>
-      <div class="signals-foot-r" data-reveal>
-        <p class="body">Each deviation carries a short, exact note, like <span class="mono-in">Much less active than usual &middot; &minus;42%</span>. Percentages are rounded before thresholds are applied, so the number in a note always agrees with the level it produced. Low intake flags from day one; energy and activity checks start once the window holds three entries.</p>
-        <p class="micro demo-src">The preview above runs Moozy&rsquo;s own rules on MZY-0002&rsquo;s sample record.</p>
+    <div class="sig-foot">
+      <p class="t-body rv">Each deviation carries a short, exact note, like <span class="mono-in">Much less active than usual &middot; &minus;42%</span>. Percentages are rounded before thresholds are applied, so the number in a note always agrees with the level it produced.</p>
+      <div class="rv">
+        <p class="t-body">Low intake flags from day one; energy and activity checks start once the window holds three entries.</p>
+        <p class="t-fine">The preview above runs Moozy&rsquo;s own rules on MZY-0002&rsquo;s sample record.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 004 · ENVIRONMENT ===================================================== -->
-<section class="sec sec-env" id="environment" data-tone="dark" data-name="Environment">
-  <canvas class="env-canvas" aria-hidden="true"></canvas>
-  <div class="env-shade" aria-hidden="true"></div>
+<!-- Environment ========================================================== -->
+<section class="sec phone-hide" id="environment">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="sec-name">Environment</span>
+    <div class="head rv">
+      <p class="eyebrow">Environment</p>
+      <h2 class="t-xl">Every space must suit every resident.</h2>
     </div>
-    <div class="env-top">
-      <h2 class="display env-title" data-split><span>Every space</span><span>must suit</span><span>every</span><span>resident.</span></h2>
-      <div class="env-copy" data-reveal>
-        <p class="lead">Temperature, humidity, CO&#8322;, ammonia and heat stress, checked against what each species &mdash; and each individual &mdash; needs.</p>
-        <p class="body">A shared space takes the highest minimum and the lowest maximum among its residents, names the animal whose limit binds, and calls a conflict outright when no range works. Each animal&rsquo;s page then shows its own time in range for the last 24 hours, which catches the afternoon spike a spot check misses.</p>
-      </div>
+    <div class="env-copy">
+      <p class="t-lead rv">Temperature, humidity, CO&#8322;, ammonia and heat stress, checked against what each species &mdash; and each individual &mdash; needs.</p>
+      <p class="t-body rv">A shared space takes the highest minimum and the lowest maximum among its residents, names the animal whose limit binds, and calls a conflict outright when no range works. Each animal&rsquo;s page then shows its own time in range for the last 24 hours, which catches the afternoon spike a spot check misses.</p>
     </div>
-
     <div class="instruments">
-      <div class="inst" id="resolver">
-        <div class="inst-head"><span class="micro">Instrument A</span><span class="micro">Shared space &middot; temperature</span></div>
+      <div class="card inst rv" id="resolver">
+        <div class="inst-head"><span>Instrument A</span><span>Shared space &middot; temperature</span></div>
         <fieldset class="chips">
-          <legend class="micro">Residents</legend>
+          <legend>Residents</legend>
           <label class="chip"><input type="checkbox" value="cattle"><span>Cattle</span></label>
           <label class="chip"><input type="checkbox" value="horse"><span>Horse</span></label>
           <label class="chip"><input type="checkbox" value="sheep"><span>Sheep</span></label>
@@ -342,60 +355,57 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
           <label class="chip"><input type="checkbox" value="dog" checked><span>Dog</span></label>
           <label class="chip"><input type="checkbox" value="cat"><span>Cat</span></label>
           <label class="chip"><input type="checkbox" value="rabbit" checked><span>Rabbit</span></label>
-          <label class="chip chip-alt"><input type="checkbox" value="chick"><span>Chicks &middot; week 1</span></label>
+          <label class="chip"><input type="checkbox" value="chick"><span>Chicks &middot; week 1</span></label>
         </fieldset>
         <svg class="res-chart" id="res-chart" viewBox="0 0 560 220" role="img" aria-labelledby="res-t"><title id="res-t">Temperature ranges of the selected residents and the range that suits all of them.</title></svg>
         <p class="res-out" id="res-out" aria-live="polite"></p>
       </div>
-
-      <div class="inst" id="thi">
-        <div class="inst-head"><span class="micro">Instrument B</span><span class="micro">Heat stress &middot; THI &middot; cattle</span></div>
+      <div class="card inst rv" id="thi">
+        <div class="inst-head"><span>Instrument B</span><span>Heat stress &middot; THI &middot; cattle</span></div>
         <div class="thi-read">
-          <output class="thi-num num" id="thi-num">71</output>
+          <output class="thi-num" id="thi-num">71</output>
           <div class="thi-side">
             <span class="badge" id="thi-badge" data-level="watch">Watch</span>
-            <span class="micro" id="thi-f">75.2 &deg;F</span>
+            <span id="thi-f">75.2 &deg;F</span>
           </div>
         </div>
         <div class="thi-gauge" aria-hidden="true">
           <div class="thi-zones"><i class="z-n"></i><i class="z-w"></i><i class="z-f"></i></div>
           <i class="thi-needle" id="thi-needle"></i>
-          <div class="thi-ticks micro"><span>50</span><span>68</span><span>72</span><span>90</span></div>
+          <div class="thi-ticks"><span>50</span><span>68</span><span>72</span><span>90</span></div>
         </div>
         <div class="ctl">
-          <label class="micro" for="in-t">Temperature <output id="out-t">24.0 &deg;C</output></label>
+          <label for="in-t">Temperature <output id="out-t">24.0 &deg;C</output></label>
           <input type="range" id="in-t" min="0" max="40" step="0.5" value="24">
         </div>
         <div class="ctl">
-          <label class="micro" for="in-rh">Relative humidity <output id="out-rh">60 %</output></label>
+          <label for="in-rh">Relative humidity <output id="out-rh">60 %</output></label>
           <input type="range" id="in-rh" min="0" max="100" step="1" value="60">
         </div>
-        <p class="micro thi-formula">THI = T&deg;F &minus; (0.55 &minus; 0.0055 &middot; RH)(T&deg;F &minus; 58) &middot; NRC 1971 &middot; watch &ge; 68, flag &ge; 72</p>
+        <p class="t-fine thi-formula">THI = T&deg;F &minus; (0.55 &minus; 0.0055 &middot; RH)(T&deg;F &minus; 58) &middot; NRC 1971 &middot; watch &ge; 68, flag &ge; 72</p>
       </div>
     </div>
-
-    <dl class="checks" data-reveal>
-      <div><dt class="micro">Temperature</dt><dd><b>Flag</b> outside the range</dd><dd><b>Watch</b> within 1 &deg;C of a limit</dd></div>
-      <div><dt class="micro">Humidity</dt><dd><b>Flag</b> outside the range</dd><dd><b>Watch</b> within 5 % RH of a limit</dd></div>
-      <div><dt class="micro">CO&#8322;</dt><dd><b>Flag</b> at or above the limit</dd><dd><b>Watch</b> at the watch level</dd></div>
-      <div><dt class="micro">Ammonia</dt><dd><b>Flag</b> at or above 25 ppm</dd><dd><b>Watch</b> at or above 10 ppm</dd></div>
-      <div><dt class="micro">THI &middot; cattle</dt><dd><b>Flag</b> at or above 72</dd><dd><b>Watch</b> at or above 68</dd></div>
+    <dl class="checks rv">
+      <div><dt>Temperature</dt><dd><b>Flag</b> outside the range</dd><dd><b>Watch</b> within 1 &deg;C of a limit</dd></div>
+      <div><dt>Humidity</dt><dd><b>Flag</b> outside the range</dd><dd><b>Watch</b> within 5 % RH of a limit</dd></div>
+      <div><dt>CO&#8322;</dt><dd><b>Flag</b> at or above the limit</dd><dd><b>Watch</b> at the watch level</dd></div>
+      <div><dt>Ammonia</dt><dd><b>Flag</b> at or above 25 ppm</dd><dd><b>Watch</b> at or above 10 ppm</dd></div>
+      <div><dt>THI &middot; cattle</dt><dd><b>Flag</b> at or above 72</dd><dd><b>Watch</b> at or above 68</dd></div>
     </dl>
   </div>
 </section>
 
-<!-- 005 · SPECIES ========================================================= -->
-<section class="sec sec-species" id="species" data-tone="light" data-name="Species guide">
+<!-- Species guide ======================================================== -->
+<section class="sec sec-alt phone-hide" id="species">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="sec-name">Species guide</span>
-    </div>
     <div class="species-head">
-      <h2 class="display" data-split><span>Species</span><span>guide</span></h2>
-      <p class="body" data-reveal>Nine presets, each with its source. Starting points, not veterinary advice: confirm with your vet, then override per animal for breed, age, coat or health. Any species without a preset gets a generic indoor range and a prompt to set its own.</p>
+      <div class="rv">
+        <h2 class="t-xl">Species guide.</h2>
+      </div>
+      <p class="t-body rv">Nine presets, each with its source. Starting points, not veterinary advice: confirm with your vet, then override per animal for breed, age, coat or health. Any species without a preset gets a generic indoor range and a prompt to set its own.</p>
     </div>
-    <div class="sp" id="sp">
-      <div class="sp-row sp-th micro" aria-hidden="true">
+    <div class="sp rv" id="sp">
+      <div class="sp-row sp-th" aria-hidden="true">
         <span>Code</span><span></span><span>Species</span><span class="sp-scale"><i>&minus;10</i><i>0</i><i>10</i><i>20</i><i>30</i><i>40 &deg;C</i></span><span>Temp.</span><span>Humidity</span><span>CO&#8322; watch / limit</span><span></span>
       </div>
       <div class="sp-item" id="sp-cattle-item" data-sp="cattle">
@@ -552,183 +562,172 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
         </div></div>
       </div>
     </div>
-    <p class="micro sp-foot">Ammonia guidance (watch 10, limit 25 ppm) applies to every species. Silhouettes: PhyloPic, CC0 1.0.</p>
+    <p class="t-fine sp-foot">Ammonia guidance (watch 10, limit 25 ppm) applies to every species. Silhouettes: PhyloPic, CC0 1.0.</p>
   </div>
-  <div class="sp-ghost" id="sp-ghost" aria-hidden="true"><svg><use href="#sp-cattle"/></svg></div>
 </section>
 
-<!-- 006 · SENSORS ========================================================= -->
-<section class="sec sec-sensors" id="sensors" data-tone="light" data-name="Sensors">
+<!-- Sensors ============================================================== -->
+<section class="sec phone-hide" id="sensors">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sec-name">Sensors</span>
+    <div class="head rv">
+      <p class="eyebrow">Sensors</p>
+      <h2 class="t-xl">No server. <span class="gray">The browser talks to the sensor.</span></h2>
     </div>
-    <h2 class="display sensors-title" data-split><span>No server.</span><span>The browser</span><span>talks to the</span><span>sensor.</span></h2>
     <div class="sensors">
-      <article class="sensor" data-reveal>
-        <span class="micro sensor-n">06A</span>
-        <h3>Bluetooth</h3>
-        <p class="body">Pairs with any sensor exposing the standard Environmental Sensing service.</p>
-        <p class="micro spec">GATT 0x181A &middot; Chrome &amp; Edge on Windows, macOS, ChromeOS, Android</p>
-        <p class="micro spec">Xiaomi LYWSD03MMC on pvvx firmware &middot; ESP32</p>
+      <article class="card sensor rv">
+        <span class="sensor-n">06A</span>
+        <h3 class="t-h3">Bluetooth</h3>
+        <p class="t-small">Pairs with any sensor exposing the standard Environmental Sensing service.</p>
+        <p class="spec">GATT 0x181A &middot; Chrome &amp; Edge on Windows, macOS, ChromeOS, Android</p>
+        <p class="spec">Xiaomi LYWSD03MMC on pvvx firmware &middot; ESP32</p>
       </article>
-      <article class="sensor" data-reveal>
-        <span class="micro sensor-n">06B</span>
-        <h3>Wi&#8209;Fi / HTTP</h3>
-        <p class="body">Polls any URL that returns JSON and reads one number from it.</p>
-        <p class="micro spec">Home Assistant (recommended) &middot; Govee, SensorPush, Aqara, Shelly, Zigbee, Z-Wave</p>
-        <p class="micro spec">ESPHome /sensor/&lt;id&gt; &middot; any JSON + dot path</p>
+      <article class="card sensor rv">
+        <span class="sensor-n">06B</span>
+        <h3 class="t-h3">Wi&#8209;Fi / HTTP</h3>
+        <p class="t-small">Polls any URL that returns JSON and reads one number from it.</p>
+        <p class="spec">Home Assistant (recommended) &middot; Govee, SensorPush, Aqara, Shelly, Zigbee, Z-Wave</p>
+        <p class="spec">ESPHome /sensor/&lt;id&gt; &middot; any JSON + dot path</p>
       </article>
-      <article class="sensor" data-reveal>
-        <span class="micro sensor-n">06C</span>
-        <h3>Manual</h3>
-        <p class="body">Type readings from any thermometer, hygrometer or gas meter. The right tool for an ammonia spot check in a barn.</p>
-        <p class="micro spec">Works on every device &middot; valid for 12 hours</p>
+      <article class="card sensor rv">
+        <span class="sensor-n">06C</span>
+        <h3 class="t-h3">Manual</h3>
+        <p class="t-small">Type readings from any thermometer, hygrometer or gas meter. The right tool for an ammonia spot check in a barn.</p>
+        <p class="spec">Works on every device &middot; valid for 12 hours</p>
       </article>
-      <article class="sensor" data-reveal>
-        <span class="micro sensor-n">06D</span>
-        <h3>Simulated</h3>
-        <p class="body">Demo sensors with a realistic daily cycle, so you can see the hub working before you buy hardware.</p>
-        <p class="micro spec">Remove them whenever you like</p>
+      <article class="card sensor rv">
+        <span class="sensor-n">06D</span>
+        <h3 class="t-h3">Simulated</h3>
+        <p class="t-small">Demo sensors with a realistic daily cycle, so you can see the hub working before you buy hardware.</p>
+        <p class="spec">Remove them whenever you like</p>
       </article>
     </div>
-    <dl class="facts" data-reveal>
-      <div><dt class="num" data-count="5">5</dt><dd class="micro">Minute reading buckets</dd></div>
-      <div><dt class="num" data-count="14">14</dt><dd class="micro">Days of readings kept</dd></div>
-      <div><dt class="num">~200<small>KB</small></dt><dd class="micro">Per sensor, in its own storage key</dd></div>
-      <div><dt class="num" data-count="0">0</dt><dd class="micro">Bytes sent anywhere</dd></div>
+    <dl class="facts rv">
+      <div><dt>5</dt><dd>Minute reading buckets</dd></div>
+      <div><dt>14</dt><dd>Days of readings kept</dd></div>
+      <div><dt>~200<small>KB</small></dt><dd>Per sensor, in its own storage key</dd></div>
+      <div><dt>0</dt><dd>Bytes sent anywhere</dd></div>
     </dl>
   </div>
 </section>
 
-<!-- 007 · PRINCIPLES ====================================================== -->
-<section class="sec-principles" id="principles" data-tone="light" data-name="Principles">
-  <div class="pr-pin">
-    <div class="wrap pr-head">
-      <h2 class="headline">What Moozy won&rsquo;t compromise on</h2>
-      <span class="micro pr-hint">Keep going &rarr;</span>
+<!-- Principles =========================================================== -->
+<section class="sec sec-alt" id="principles">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Principles</p>
+      <h2 class="t-h2">What Moozy won&rsquo;t compromise on.</h2>
     </div>
-    <div class="pr-track" id="pr-track" role="region" aria-label="Principles" tabindex="0">
-      <article class="pr-card">
-        <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 01/05 ]</span></div>
+    <div class="pr-track scroller" id="pr-track" data-gallery role="region" aria-label="Principles" tabindex="0">
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Baseline engine</span><span>01 / 05</span></div>
         <blockquote><p><em>An entry is never part of its own baseline.</em> Today is compared with the days before it, so a bad day can&rsquo;t quietly lower the bar it is judged against.</p></blockquote>
-        <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/baseline.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Baseline engine ]</span>
+        <p class="pr-src">assets/js/baseline.js</p>
       </article>
-      <article class="pr-card">
-        <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 02/05 ]</span></div>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Signals</span><span>02 / 05</span></div>
         <blockquote><p><em>The number in a note always agrees with the level it produced.</em> Percentages are rounded before thresholds are applied. A drop of 29.6% reads &minus;30%, and it flags.</p></blockquote>
-        <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/baseline.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Signals ]</span>
+        <p class="pr-src">assets/js/baseline.js</p>
       </article>
-      <article class="pr-card">
-        <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 03/05 ]</span></div>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Environment</span><span>03 / 05</span></div>
         <blockquote><p><em>A shared space must suit every resident.</em> Moozy takes the highest minimum and the lowest maximum, names the animal whose limit binds, and calls a conflict when no range works.</p></blockquote>
-        <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/environment.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Environment ]</span>
+        <p class="pr-src">assets/js/environment.js</p>
       </article>
-      <article class="pr-card">
-        <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 04/05 ]</span></div>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Interface</span><span>04 / 05</span></div>
         <blockquote><p><em>Status is never color alone.</em> Nominal, Watch and Flag are always written out, charts read with the arrow keys, and every control is reachable from the keyboard.</p></blockquote>
-        <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>README &middot; Accessibility</p>
-        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Interface ]</span>
+        <p class="pr-src">README &middot; Accessibility</p>
       </article>
-      <article class="pr-card">
-        <div class="pr-meta micro"><span>[ Principle ]</span><span>[ 05/05 ]</span></div>
+      <article class="card pr-card">
+        <div class="pr-meta"><span>Data</span><span>05 / 05</span></div>
         <blockquote><p><em>Nothing is sent anywhere.</em> Records live in the browser that made them. Export is the backup, and sensor access tokens are never included in it.</p></blockquote>
-        <p class="pr-src micro"><span class="pulse" aria-hidden="true"></span>assets/js/store.js</p>
-        <span class="pr-side micro" aria-hidden="true">[ Moozy &middot; Data ]</span>
+        <p class="pr-src">assets/js/store.js</p>
       </article>
     </div>
-    <div class="wrap pr-progress" aria-hidden="true"><i id="pr-bar"></i></div>
+    <div class="gal-ctl" data-gallery-ctl="pr-track">
+      <button class="gal-btn" type="button" data-dir="-1" aria-label="Previous principle"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="gal-btn" type="button" data-dir="1" aria-label="Next principle"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
   </div>
 </section>
 
-<!-- 009 · CLOSE =========================================================== -->
-<section class="sec sec-close" id="close" data-tone="dark" data-name="For every animal">
+<!-- Close + waitlist ===================================================== -->
+<section class="sec close" id="close">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sec-name">For every animal</span>
+    <div class="close-lines rv">
+      <p>For the herd.</p>
+      <p>For the wild.</p>
+      <p>For the one that&rsquo;s off today.</p>
     </div>
-    <div class="close-lines">
-      <p class="display close-line" data-drift="-1">For the herd.</p>
-      <p class="display close-line" data-drift="1">For the wild.</p>
-      <p class="display close-line close-last" data-drift="-1">For the one that&rsquo;s off today.</p>
-    </div>
-    <div class="close-foot">
-      <p class="lead" data-reveal>Moozy starts with the people who know their animals by name, and grows into eyes that never close for the animals nobody can watch alone.</p>
-      <div class="close-ctas" data-reveal>
-        <a class="pill" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="close"><span>Free pilot for<br>wildlife centers</span><b aria-hidden="true">+</b></a>
-        <a class="pill" href="sponsors.html"><span>Sponsor<br>Moozy</span><b aria-hidden="true">+</b></a>
-      </div>
+    <p class="t-lead rv">Moozy starts with the people who know their animals by name, and grows into eyes that never close for the animals nobody can watch alone.</p>
+    <div class="actions rv">
+      <a class="btn" href="mailto:trymoozy@gmail.com?subject=Free%20Moozy%20pilot%20for%20our%20wildlife%20center&amp;body=Hi%20Moozy%20team%2C%0A%0AWe%E2%80%99re%20%5Bcenter%20name%5D%20in%20%5Blocation%5D.%20We%20care%20for%20about%20%5Bnumber%5D%20animals%20at%20a%20time%20and%20would%20like%20to%20try%20the%20free%20pilot.%0A%0A" data-pilot="close">Free pilot for wildlife centers</a>
+      <a class="link" href="sponsors.html">Sponsor Moozy</a>
     </div>
 
     <!-- Waitlist · posts straight to Buttondown (list: herd), no server of ours.
          Empty data-endpoint and action to close it; the form then says the
          waitlist isn't open yet. -->
-    <div class="wl" id="waitlist">
-      <div class="wl-glow" aria-hidden="true"></div>
-      <div class="wl-glass" data-reveal>
-        <div class="wl-copy">
-          <p class="micro wl-tag"><span class="dot dot-live" aria-hidden="true"></span>Early access &middot; opening in waves</p>
-          <h2 class="wl-title">Get the first invite.</h2>
-          <p class="body">Moozy is in private pilots while the check-in app and the first camera work settle. Leave an email and you&rsquo;ll hear the day a spot opens, plus the big milestones on the way to cameras and drones. One email when it&rsquo;s your turn, nothing in between.</p>
-        </div>
-        <form class="wl-form" id="wl-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/herd" data-endpoint="https://buttondown.com/api/emails/embed-subscribe/herd" target="wl-sink" novalidate>
-          <label class="sr-only" for="wl-email">Email address</label>
-          <div class="wl-field">
-            <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.org" required aria-describedby="wl-note wl-status">
-            <button class="wl-btn" type="submit"><span>Join the waitlist</span><b aria-hidden="true">+</b></button>
-          </div>
-          <div class="wl-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-          <input type="hidden" name="tag" value="waitlist">
-          <input type="hidden" name="embed" value="1">
-          <p class="micro wl-note" id="wl-note">Used only to tell you when Moozy opens. Unsubscribe in one click.</p>
-          <p class="wl-status" id="wl-status" role="status" aria-live="polite"></p>
-          <button class="wl-reset micro" id="wl-reset" type="button" hidden>Use a different email</button>
-        </form>
-        <iframe name="wl-sink" title="Waitlist submission" class="wl-sink" tabindex="-1" aria-hidden="true"></iframe>
+    <div class="card wl rv" id="waitlist">
+      <div>
+        <p class="eyebrow"><span class="dot dot-live" aria-hidden="true"></span>Early access &middot; opening in waves</p>
+        <h2 class="t-h2">Get the first invite.</h2>
+        <p class="t-body">Moozy is in private pilots while the check-in app and the first camera work settle. Leave an email and you&rsquo;ll hear the day a spot opens, plus the big milestones on the way to cameras and drones. One email when it&rsquo;s your turn, nothing in between.</p>
       </div>
+      <form class="wl-form" id="wl-form" method="post" action="https://buttondown.com/api/emails/embed-subscribe/herd" data-endpoint="https://buttondown.com/api/emails/embed-subscribe/herd" target="wl-sink" novalidate>
+        <label class="sr-only" for="wl-email">Email address</label>
+        <div class="wl-field">
+          <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.org" required aria-describedby="wl-note wl-status">
+          <button class="btn wl-btn" type="submit">Join the waitlist</button>
+        </div>
+        <div class="wl-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="tag" value="waitlist">
+        <input type="hidden" name="embed" value="1">
+        <p class="t-fine wl-note" id="wl-note">Used only to tell you when Moozy opens. Unsubscribe in one click.</p>
+        <p class="wl-status" id="wl-status" role="status" aria-live="polite"></p>
+        <button class="wl-reset" id="wl-reset" type="button" hidden>Use a different email</button>
+      </form>
+      <iframe name="wl-sink" title="Waitlist submission" class="wl-sink" tabindex="-1" aria-hidden="true"></iframe>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot" data-tone="dark" data-name="Colophon">
+<footer class="foot">
   <div class="wrap">
-    <svg class="foot-word" viewBox="0 0 1440 480" aria-hidden="true"><text x="-15.6" y="367.4">moozy</text></svg>
+    <p class="foot-top">Moozy is a record-keeping tool, not veterinary advice. If an animal seems unwell, contact a vet.</p>
     <div class="foot-grid">
       <div>
-        <p class="micro">Explore</p>
+        <h3>Explore</h3>
         <ul>
           <li><a href="#mission">Mission</a></li><li><a href="#roadmap">The path</a></li><li><a href="#pilot">Free pilot</a></li><li><a href="#problem">The problem</a></li><li><a href="#baseline">Baseline</a></li><li><a href="#signals">Signals</a></li>
           <li><a href="#environment">Environment</a></li><li><a href="#species">Species guide</a></li><li><a href="#sensors">Sensors</a></li>
         </ul>
       </div>
       <div>
-        <p class="micro">The record</p>
-        <ul class="plain">
+        <h3>The record</h3>
+        <ul>
           <li>Per-animal baselines</li><li>Environment &amp; sensors</li><li>JSON export / import</li><li>No account, no server</li>
         </ul>
       </div>
       <div>
-        <p class="micro">Get involved</p>
+        <h3>Get involved</h3>
         <ul>
           <li><a href="#waitlist">Join the waitlist</a></li>
           <li><a href="sponsors.html">Sponsor Moozy</a></li>
+          <li><a href="demo.html">See the AI field test</a></li>
           <li><a href="mailto:trymoozy@gmail.com">trymoozy@gmail.com</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a class="foot-lock" href="internal/"><svg aria-hidden="true"><use href="#i-lock"/></svg>Internal &middot; owner only</a></li>
         </ul>
       </div>
       <div>
-        <p class="micro">Credits</p>
-        <p class="small">Moozy is a record-keeping tool, not veterinary advice. If an animal seems unwell, contact a vet.</p>
-        <p class="small">Animal silhouettes from PhyloPic, dedicated to the public domain (CC0 1.0) by Mozillian, Andy Wilson, Katy Lawler, Steven Traver, Margot Michaud and Ferran Sayol.</p>
+        <h3>Credits</h3>
+        <p>Animal silhouettes from PhyloPic, dedicated to the public domain (CC0 1.0) by Mozillian, Andy Wilson, Katy Lawler, Steven Traver, Margot Michaud and Ferran Sayol.</p>
       </div>
     </div>
-    <div class="foot-base micro">
+    <div class="foot-base">
       <span>&copy; 2026 Moozy</span>
       <span>Records stay in your browser</span>
       <a href="#top">Back to top &uarr;</a>
@@ -736,7 +735,6 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='wl-fo
   </div>
 </footer>
 
-<script src="assets/site.js?v=3b8d6f21" defer></script>
-<a class="wl-float" href="#waitlist" aria-label="Join the waitlist"><span>Join the waitlist</span><b aria-hidden="true">+</b></a>
+<script src="assets/site.js?v=a11e0001" defer></script>
 </body>
 </html>

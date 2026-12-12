@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moozy field test — AI on real trail-cam footage</title>
+<meta name="description" content="We ran Moozy on 55 real trail-camera clips. It found the animal in 32 of 40, followed each one and scored how much it moved. Here is what it caught, and what it can't do yet.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bsalsa2.github.io/moozy/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moozy">
+<meta property="og:url" content="https://bsalsa2.github.io/moozy/demo.html">
+<meta property="og:title" content="Moozy field test — AI on real trail-cam footage">
+<meta property="og:description" content="It found the animal in 32 of 40 clips, with 0 false alarms in 15 empty ones.">
+<meta property="og:image" content="https://bsalsa2.github.io/moozy/assets/demo/field-test-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bsalsa2.github.io/moozy/assets/demo/field-test-poster.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=a11e0001">
+<script data-goatcounter="https://bsalsa02.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-mark" viewBox="290 300 540 480"><path d="M330 720 V520 a95 95 0 0 1 190 0 V720 M520 520 a95 95 0 0 1 190 0 V720" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round"/><circle cx="780" cy="420" r="36" fill="#FF6A1F"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="Moozy home">
+      <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand-txt">moozy</span>
+    </a>
+    <div class="sub-links">
+      <a class="link sub-back" href="./">Back to the site</a>
+      <a class="btn btn-sm" href="mailto:trymoozy@gmail.com?subject=Moozy%20field%20test">Email us</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow rv">Field test &middot; December 2026</p>
+    <h1 class="t-hero rv">We pointed Moozy at <span class="gray">real trail cams.</span></h1>
+    <p class="t-lead rv">No new hardware. 55 short clips from backyard trail cameras near Seattle: bears, bobcats, coyotes, deer, owls, and empty nights with nothing in them. Moozy looked for every animal, followed it, and scored how much it moved.</p>
+    <div class="ft-video rv">
+      <video controls muted playsinline preload="metadata" poster="assets/demo/field-test-poster.jpg">
+        <source src="assets/demo/moozy-field-test.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="t-fine ft-cap">47 seconds &middot; no sound &middot; boxes, IDs and scores drawn by Moozy</p>
+  </div>
+</section>
+
+<section class="sub-sec sec-alt" aria-labelledby="res-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Results</p>
+    <h2 class="t-h2 rv" id="res-t" style="margin-top:12px">What it caught</h2>
+    <div class="ft-nums">
+      <div class="card ft-num rv"><b>32<small> / 40</small></b><p>clips with an animal where Moozy found it.</p></div>
+      <div class="card ft-num rv"><b>0<small> / 15</small></b><p>empty clips where it raised a false alarm.</p></div>
+      <div class="card ft-num rv"><b>35</b><p>animals followed, each with its own ID, time on screen and activity score.</p></div>
+    </div>
+    <table class="ft-table rv">
+      <thead><tr><th>Animal</th><th>Found</th><th>Clips</th></tr></thead>
+      <tbody>
+        <tr><td>Black bear</td><td class="n"><span class="ft-bar" style="width:80px"></span><span class="ft-bar miss" style="width:0px"></span>2 of 2</td><td class="n">2</td></tr>
+        <tr><td>Deer</td><td class="n"><span class="ft-bar" style="width:80px"></span><span class="ft-bar miss" style="width:0px"></span>6 of 6</td><td class="n">6</td></tr>
+        <tr><td>Heron</td><td class="n"><span class="ft-bar" style="width:80px"></span><span class="ft-bar miss" style="width:0px"></span>3 of 3</td><td class="n">3</td></tr>
+        <tr><td>River otter</td><td class="n"><span class="ft-bar" style="width:80px"></span><span class="ft-bar miss" style="width:0px"></span>2 of 2</td><td class="n">2</td></tr>
+        <tr><td>Coyote</td><td class="n"><span class="ft-bar" style="width:70px"></span><span class="ft-bar miss" style="width:10px"></span>7 of 8</td><td class="n">8</td></tr>
+        <tr><td>Owl</td><td class="n"><span class="ft-bar" style="width:60px"></span><span class="ft-bar miss" style="width:20px"></span>3 of 4</td><td class="n">4</td></tr>
+        <tr><td>Raccoon</td><td class="n"><span class="ft-bar" style="width:53px"></span><span class="ft-bar miss" style="width:27px"></span>4 of 6</td><td class="n">6</td></tr>
+        <tr><td>Bobcat</td><td class="n"><span class="ft-bar" style="width:48px"></span><span class="ft-bar miss" style="width:32px"></span>3 of 5</td><td class="n">5</td></tr>
+        <tr><td>Rabbit</td><td class="n"><span class="ft-bar" style="width:40px"></span><span class="ft-bar miss" style="width:40px"></span>2 of 4</td><td class="n">4</td></tr>
+      </tbody>
+    </table>
+    <p class="t-small" style="margin-top:18px">Missed: 2 bobcats, 2 raccoons, 2 rabbits, 1 owl and 1 coyote, all in night clips. The 55 clips were picked at random within each animal, not hand-picked.</p>
+  </div>
+</section>
+
+<section class="sub-sec" aria-labelledby="how-t">
+  <div class="wrap">
+    <p class="eyebrow rv">How it works</p>
+    <h2 class="t-h2 rv" id="how-t" style="margin-top:12px">From a camera frame to a warning</h2>
+    <ol class="ft-steps">
+      <li class="rv"><h3 class="t-h3">Find</h3><p>An open camera-trap detector marks every animal in each frame, day or infrared night.</p><span class="who open">Open model &middot; MegaDetector</span></li>
+      <li class="rv"><h3 class="t-h3">Follow</h3><p>Moozy gives each animal one ID and keeps it as the animal moves across the frame.</p><span class="who">Moozy</span></li>
+      <li class="rv"><h3 class="t-h3">Score</h3><p>Moozy measures how far each animal moves per second and how long it stays.</p><span class="who">Moozy</span></li>
+      <li class="rv"><h3 class="t-h3">Compare</h3><p>Moozy&rsquo;s baseline compares each animal to its own last 14 days and flags a drop of 20&ndash;30% or more. This part already runs in the app today, from daily check-ins.</p><span class="who">Moozy &middot; in the app now</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sub-sec sec-alt" aria-labelledby="not-t">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Honest notes</p>
+      <h2 class="t-h2" id="not-t" style="margin-top:12px">What it can&rsquo;t do yet</h2>
+    </div>
+    <ul class="ft-list rv">
+      <li>It says &ldquo;animal&rdquo;, not which species. Names on this page come from the people who labeled the clips.</li>
+      <li>It can&rsquo;t yet tell one coyote from another across different days. Following the same individual over weeks is the next step, and what a 14-day baseline needs.</li>
+      <li>Small animals far away at night are the hardest. All eight misses were infrared clips where the animal was tiny, far off or barely visible.</li>
+      <li>It looked at one frame per second of 10-second clips, on an ordinary computer with no graphics card, not a live feed yet.</li>
+      <li>The detector is an open model built by the conservation community, not trained by Moozy.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sub-sec" aria-labelledby="next-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Next</p>
+    <h2 class="t-h2 rv" id="next-t" style="margin-top:12px;max-width:20ch">Already have cameras up? Let Moozy watch them.</h2>
+    <p class="t-body rv" style="margin-top:20px;max-width:36em">If you run a wildlife rescue or sanctuary with cameras already in your enclosures, send us a short clip. We&rsquo;ll run it through Moozy for free and send back what it found. Sponsors help us put the first cameras where there are none.</p>
+    <div class="actions rv" style="margin-top:32px">
+      <a class="btn" href="mailto:trymoozy@gmail.com?subject=Moozy%20free%20camera%20test">Send us a clip</a>
+      <a class="link" href="sponsors.html">Sponsor Moozy</a>
+    </div>
+    <p class="t-fine ft-credits">Footage: Seattle(ish) Camera Traps, from LILA BC, shared under the Community Data License Agreement (permissive, version 1.0). Clips of people were left out. Detector: MegaDetector v4.1, open source (MIT license). Tracking, activity scores and baseline: Moozy.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-base" style="border-top:0;padding-top:0">
+    <span>&copy; 2026 Moozy</span>
+    <span class="foot-mini">
+      <a href="./">Home</a>
+      <a href="./#pilot">Free pilot for wildlife centers</a>
+      <a href="sponsors.html">Sponsor Moozy</a>
+      <a href="mailto:trymoozy@gmail.com">trymoozy@gmail.com</a>
+      <a href="privacy.html">Privacy</a>
+    </span>
+  </div>
+</footer>
+<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Hairline under the bar once the page scrolls. */
+(function () { var n = document.getElementById('nav'); if (!n) return; var f = function () { n.classList.toggle('is-scrolled', scrollY > 4); }; addEventListener('scroll', f, { passive: true }); f(); })();
+/* Content settles in once, on its way into view. */
+(function () { var els = document.querySelectorAll('.rv'); if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; } var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }); els.forEach(function (e) { io.observe(e); }); })();
+</script>
+</body>
+</html>
