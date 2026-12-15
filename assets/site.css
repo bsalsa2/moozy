@@ -1277,3 +1277,8 @@ html[data-theme="sand"] .bar-in.lg::after { background: radial-gradient(120px ci
   .pp-next { margin-top: 64px; }
 }
 .pp:has(+ .pp-tail) { padding-bottom: 24px; }
+/* the closing vision block sits above every other story layer and is the only one that takes taps */
+.story-on .d-stage > :not(.d-vision) { pointer-events: none; }
+.story-on .d-vision { z-index: 5; pointer-events: auto; }
+.story-on .d-vision a.btn { position: relative; z-index: 1; touch-action: manipulation; }
+@media (max-width: 560px) { .story-on .d-vision { top: max(150px, 30svh); } }
