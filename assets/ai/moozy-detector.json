@@ -1,0 +1,82 @@
+{
+ "kind": "moozy-detector",
+ "labels": [
+  "background",
+  "bear",
+  "bird",
+  "bobcat",
+  "cat",
+  "coyote",
+  "deer",
+  "dog",
+  "fox",
+  "opossum",
+  "rabbit",
+  "raccoon",
+  "skunk",
+  "squirrel",
+  "vehicle"
+ ],
+ "names": {
+  "bear": "Black bear",
+  "bird": "Bird",
+  "bobcat": "Bobcat",
+  "cat": "Cat",
+  "coyote": "Coyote",
+  "deer": "Deer",
+  "dog": "Dog",
+  "fox": "Fox",
+  "opossum": "Opossum",
+  "rabbit": "Rabbit",
+  "raccoon": "Raccoon",
+  "skunk": "Skunk",
+  "squirrel": "Squirrel",
+  "vehicle": "Vehicle"
+ },
+ "model": "MOBILENET_MULTI_AVG_I384",
+ "total_epochs": 21,
+ "history": [
+  {
+   "when": "2026-12-10T05:10Z",
+   "where": "github",
+   "epochs": 1,
+   "train_minutes": 11.8,
+   "AP": 0.1577,
+   "AP50": 0.2098
+  },
+  {
+   "when": "2026-12-10T08:02Z",
+   "where": "github",
+   "epochs": 12,
+   "train_minutes": 135.1,
+   "AP": 0.4198,
+   "AP50": 0.6834
+  },
+  {
+   "when": "2026-12-10T17:44Z",
+   "where": "github",
+   "model": "MOBILENET_MULTI_AVG_I384",
+   "epochs": 8,
+   "train_minutes": 226.3,
+   "AP": 0.5305,
+   "AP50": 0.7859
+  }
+ ],
+ "metrics": {
+  "AP": 0.5305,
+  "AP50": 0.7859,
+  "AP75": 0.5721,
+  "APs": 0.1168,
+  "APm": 0.3405,
+  "APl": 0.6197,
+  "ARmax1": 0.6026,
+  "ARmax10": 0.6352,
+  "ARmax100": 0.6356,
+  "ARs": 0.1833,
+  "ARm": 0.461,
+  "ARl": 0.7016
+ },
+ "train_photos": 5755,
+ "val_photos": 818,
+ "data": "ENA24 and Caltech Camera Traps via LILA BC, Community Data License Agreement (permissive 1.0)"
+}
